@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data.json"
 TZ = ZoneInfo("Europe/Madrid")
 RPCS = [
-    "https://api.mainnet-beta.solana.com",
     "https://solana-rpc.publicnode.com",
+    "https://api.mainnet-beta.solana.com",
     "https://solana.drpc.org",
 ]
 JUPITER_PRICE = "https://lite-api.jup.ag/price/v3?ids={ids}"
@@ -576,8 +576,8 @@ APP_JS = """
   "use strict";
   var D = window.__DAWN__ || {};
   var RPCS = [
-    "https://api.mainnet-beta.solana.com",
     "https://solana-rpc.publicnode.com",
+    "https://api.mainnet-beta.solana.com",
     "https://solana.drpc.org"
   ];
   var TOKEN_PROGRAMS = [
@@ -610,13 +610,14 @@ APP_JS = """
         year: "numeric",
         hour: "2-digit",
         minute: "2-digit",
+        second: "2-digit",
         hour12: false
       }).formatToParts(new Date());
       var get = function (t) {
         var p = parts.find(function (x) { return x.type === t; });
         return p ? p.value : "";
       };
-      return get("day") + " " + get("month") + " " + get("year") + ", " + get("hour") + ":" + get("minute") + " Madrid";
+      return get("day") + " " + get("month") + " " + get("year") + ", " + get("hour") + ":" + get("minute") + ":" + get("second") + " Madrid";
     } catch (e) {
       return D.updated || "";
     }
@@ -753,7 +754,7 @@ APP_JS = """
       if (right) right.textContent = "Pause at " + money(pauseAt);
     }
 
-    if (upd && state.updated) upd.textContent = "Updated " + state.updated;
+    if (upd && state.updated) upd.textContent = (state._live ? "Live, updated " : "Updated ") + state.updated;
     renderCoins(state);
   }
 
@@ -806,7 +807,7 @@ APP_JS = """
         if ("baseline_deposit" in j) D.baseline_deposit = j.baseline_deposit;
         if ("deposited_total" in j) D.deposited_total = j.deposited_total;
         if (j.stop_loss_pct) D.stop_loss_pct = j.stop_loss_pct;
-        if (j.updated) D.updated = j.updated;
+        if (j.updated && !D._live) D.updated = j.updated;
         if (j.fallback && typeof j.fallback.balance_usd === "number" && !D._live) {
           D.balance_usd = j.fallback.balance_usd;
           D.sol = j.fallback.sol;
@@ -935,10 +936,17 @@ APP_JS = """
     }).catch(function () { /* keep build-time holdings */ });
   }
 
-  render(D);
-  loadDataJson().then(function () {
+  function refreshAll() {
     return Promise.all([loadLive(), loadHoldings()]);
+  }
+  render(D);
+  loadDataJson().then(refreshAll);
+  setInterval(function () { if (!document.hidden) refreshAll(); }, 30000);
+  setInterval(function () { if (!document.hidden) loadDataJson(); }, 120000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) loadDataJson().then(refreshAll);
   });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) loadDataJson().then(refreshAll); });
 })();
 """.lstrip()
 
