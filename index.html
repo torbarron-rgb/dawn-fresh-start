@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fresh start</title>
+<meta name="theme-color" content="#0b0c0e">
+<meta name="description" content="A simple tracker for a fresh start on 3 Dec 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315171b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f4f5f6'/%3E%3C/svg%3E">
+<style>:root{
+  --bg:#0b0c0e;--card:#15171b;--ink:#f4f5f6;--mute:#8b9098;--mute2:#5c6169;
+  --line:#24272d;--up:#3dd68c;--dn:#f07171;--wait:#e8c27a;--track:#26292f;
+  --tick:#6b7078;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+main{max-width:430px;margin:0 auto;padding:28px 20px 40px}
+.kicker{font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.hero{margin-bottom:8px}
+.big{font-size:64px;font-weight:750;letter-spacing:-2.2px;line-height:1;margin:0 0 10px}
+.status{font-size:16px;font-weight:600;margin:0 0 6px;color:var(--ink)}
+.status.wait{color:var(--wait)}
+.fresh{font-size:12px;color:var(--mute2);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;margin-bottom:14px}
+h2{font-size:13px;font-weight:650;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
+.pnl-val{font-size:32px;font-weight:750;letter-spacing:-.8px;line-height:1.1;margin:4px 0 8px}
+.pnl-val.mute{color:var(--mute)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.sub{font-size:13px;color:var(--mute);margin:0}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{
+  padding:10px 0;border-top:1px solid var(--line);
+  font-size:15px;line-height:1.4;font-weight:500;
+}
+.rules li:first-child{border-top:0;padding-top:2px}
+.trader-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.trader-name{font-size:22px;font-weight:750;letter-spacing:-.4px;margin:2px 0 4px}
+.badge{
+  flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--mute);background:#1e2126;border:1px solid var(--line);
+  border-radius:99px;padding:5px 9px;margin-top:4px;
+}
+.backups{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.backups .lbl{font-size:12px;font-weight:600;color:var(--mute);margin:0 0 4px}
+.backups p{margin:0;font-size:15px;font-weight:550}
+.meter-wrap{margin-top:6px}
+.track{position:relative;height:8px;background:var(--track);border-radius:99px;overflow:visible;margin:12px 0 10px}
+.track>i{display:block;height:100%;width:0;background:var(--mute2);border-radius:99px;min-width:0}
+.meter.inactive .track>i{width:0;background:transparent}
+.meter.active .track>i{background:var(--up)}
+.meter.danger .track>i{background:var(--dn)}
+.tick{
+  position:absolute;top:-4px;width:2px;height:16px;background:var(--tick);
+  border-radius:2px;transform:translateX(-1px);pointer-events:none;
+}
+.meter.inactive .tick{opacity:.45}
+.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mute)}
+.meter-labels .right{text-align:right;white-space:nowrap}
+.foot{text-align:center;color:var(--mute2);font-size:12px;margin:10px 0 0}
+@media(min-width:480px){
+  main{padding:40px 24px 48px}
+  .big{font-size:72px}
+  .pnl-val{font-size:36px}
+}</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Balance</p>
+  <section class="hero">
+    <div class="big" id="total">$0.00</div>
+    <p class="status wait" id="status">Waiting for funds</p>
+    <p class="fresh">Fresh start: 3 Dec 2026</p>
+  </section>
+
+  <section class="card">
+    <h2>Since restart</h2>
+    <div class="pnl-val mute" id="pnl">—</div>
+    <p class="sub" id="pnl-sub">Starts after the first deposit. Deposits don’t count as profit.</p>
+  </section>
+
+  <section class="card">
+    <h2>The Rules</h2>
+    <ul class="rules">
+      <li>Trades $20+ so fees stay tiny.</li>
+      <li>Copy one careful trader, test small first.</li>
+      <li>Max 20% in any one coin.</li>
+      <li>No brand-new coins.</li>
+      <li>Pause everything at −30%.</li>
+      <li>Never chase losses.</li>
+      <li>Only money you’re OK losing.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>The trader</h2>
+    <div class="trader-row">
+      <div>
+        <div class="trader-name">@leo</div>
+        <p class="sub" id="trader-role">Candidate, not live yet</p>
+      </div>
+      <span class="badge" id="trader-status">Not started</span>
+    </div>
+    <div class="backups">
+      <p class="lbl">Backups</p>
+      <p>@colossalresurrection · @inyourwalls</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Stop-loss</h2>
+    <div class="meter inactive" id="meter" role="img" aria-label="Stop-loss meter, inactive until funded">
+      <div class="track">
+        <i id="fill" style="width:0"></i>
+        <span class="tick" id="tick" style="left:70%"></span>
+      </div>
+      <div class="meter-labels">
+        <span id="meter-left">Inactive until funded</span>
+        <span class="right" id="meter-right">−30% pause</span>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot" id="upd">Updated 3 Dec 2026, 14:10 Madrid</p>
+</main>
+<script>window.__DAWN__={"wallet":"7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP","usdc_mint":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v","sol_mint":"So11111111111111111111111111111111111111112","baseline_deposit":null,"deposited_total":0.0,"stop_loss_pct":30,"balance_usd":0.0,"sol":0,"usdc":0,"sol_price":63.826274745848465,"usdc_price":0.9989450199243577,"updated":"3 Dec 2026, 14:10 Madrid","fresh_start_label":"Fresh start: 3 Dec 2026"};</script>
+<script src="app.js?v=20261203-1410"></script>
+</body>
+</html>
