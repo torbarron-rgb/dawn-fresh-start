@@ -23,11 +23,14 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data.json"
 TZ = ZoneInfo("Europe/Madrid")
+# Build-time RPCs: mainnet-beta first (indexed account scans work from the box).
+# The page itself prefers publicnode + getMultipleAccounts; see APP_JS.
 RPCS = [
-    "https://solana-rpc.publicnode.com",
     "https://api.mainnet-beta.solana.com",
+    "https://solana-rpc.publicnode.com",
     "https://solana.drpc.org",
 ]
+USDC_ATA = "6niyiQ4NKLcfFH8SKrpxgsjgQD168vdNxUhZEGbGCZS6"
 JUPITER_PRICE = "https://lite-api.jup.ag/price/v3?ids={ids}"
 JUPITER_TOKEN = "https://lite-api.jup.ag/tokens/v2/search?query={mint}"
 # Official Token and Token-2022 programs (Token-2022 id is the published
@@ -109,25 +112,85 @@ def first_rpc(method: str, params: list):
     raise RuntimeError(f"all RPCs failed: {last}")
 
 
-def token_accounts_by_owner(wallet: str) -> list[dict]:
-    """Aggregate SPL balances across the Token and Token-2022 programs."""
-    totals: dict[str, float] = {}
+def fetch_token_account_entries(wallet: str) -> list[dict]:
+    """Every token account under the wallet, both Token and Token-2022."""
+    rows: list[dict] = []
+    seen: set[str] = set()
     for prog in TOKEN_PROGRAMS:
         accounts = first_rpc(
             "getTokenAccountsByOwner",
             [wallet, {"programId": prog}, {"encoding": "jsonParsed"}],
         )
         for entry in accounts.get("value") or []:
+            pubkey = entry.get("pubkey")
             info = (
                 (((entry.get("account") or {}).get("data") or {}).get("parsed") or {}).get("info")
                 or {}
             )
+            token_amount = info.get("tokenAmount") or {}
             mint = info.get("mint")
-            amount = (info.get("tokenAmount") or {}).get("uiAmount")
-            if not mint or amount is None:
+            if not pubkey or not mint or pubkey in seen:
                 continue
-            totals[mint] = totals.get(mint, 0.0) + float(amount)
+            seen.add(pubkey)
+            decimals = token_amount.get("decimals")
+            amount = token_amount.get("uiAmount")
+            if amount is None and token_amount.get("amount") is not None:
+                try:
+                    amount = float(token_amount["amount"]) / (10 ** int(decimals or 0))
+                except (TypeError, ValueError, ZeroDivisionError):
+                    amount = 0.0
+            rows.append(
+                {
+                    "pubkey": pubkey,
+                    "mint": mint,
+                    "decimals": int(decimals) if decimals is not None else 0,
+                    "amount": 0.0 if amount is None else float(amount),
+                }
+            )
+    return rows
+
+
+def token_accounts_by_owner(wallet: str, entries: list[dict] | None = None) -> list[dict]:
+    """Aggregate SPL balances across the Token and Token-2022 programs."""
+    entries = entries if entries is not None else fetch_token_account_entries(wallet)
+    totals: dict[str, float] = {}
+    for row in entries:
+        mint = row.get("mint")
+        if not mint:
+            continue
+        totals[mint] = totals.get(mint, 0.0) + float(row.get("amount") or 0)
     return [{"mint": mint, "amount": amount} for mint, amount in totals.items()]
+
+
+def catalog_from_entries(entries: list[dict], usdc_mint: str) -> list[dict]:
+    catalog = [
+        {"pubkey": row["pubkey"], "mint": row["mint"], "decimals": int(row.get("decimals") or 0)}
+        for row in entries
+        if row.get("pubkey") and row.get("mint")
+    ]
+    if not any(item["pubkey"] == USDC_ATA for item in catalog):
+        catalog.append({"pubkey": USDC_ATA, "mint": usdc_mint, "decimals": 6})
+    return catalog
+
+
+def refresh_token_accounts(data: dict) -> dict:
+    """Bake token account pubkeys so the page can refresh via getMultipleAccounts."""
+    wallet = data["wallet"]
+    usdc_mint = data["usdc_mint"]
+    try:
+        entries = fetch_token_account_entries(wallet)
+        data["token_accounts"] = catalog_from_entries(entries, usdc_mint)
+        data["_token_balances"] = [
+            {"mint": row["mint"], "amount": float(row.get("amount") or 0)} for row in entries
+        ]
+    except (urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError, OSError, KeyError, TypeError, ValueError) as exc:
+        print(f"warning: could not refresh token account catalog ({exc}); keeping existing catalog")
+        existing = list(data.get("token_accounts") or [])
+        data["token_accounts"] = catalog_from_entries(
+            [{"pubkey": row.get("pubkey"), "mint": row.get("mint"), "decimals": row.get("decimals")} for row in existing],
+            usdc_mint,
+        )
+    return data
 
 
 def token_meta(mint: str) -> dict:
@@ -199,7 +262,8 @@ def refresh_holdings(data: dict) -> dict:
     solscan = f"https://solscan.io/account/{wallet}"
     cash = float((data.get("fallback") or {}).get("balance_usd") or 0)
     try:
-        accounts = token_accounts_by_owner(wallet)
+        cached = data.get("_token_balances")
+        accounts = cached if cached is not None else token_accounts_by_owner(wallet)
         candidates = [row for row in accounts if row["mint"] != usdc_mint and row["amount"] > 0]
         coins = []
         if candidates:
@@ -478,6 +542,8 @@ def render_html(data: dict, ver: str) -> str:
             "empty": holdings.get("empty") or "No coins yet. Waiting for @leo's first buy.",
         },
         "coins_empty": holdings.get("empty") or "No coins yet. Waiting for @leo's first buy.",
+        "token_accounts": data.get("token_accounts") or [],
+        "usdc_ata": USDC_ATA,
     }
     baked = json.dumps(payload, separators=(",", ":"))
 
@@ -580,11 +646,8 @@ APP_JS = """
     "https://api.mainnet-beta.solana.com",
     "https://solana.drpc.org"
   ];
-  var TOKEN_PROGRAMS = [
-    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
-  ];
   var DUST_USD = 0.05;
+  var USDC_ATA = "6niyiQ4NKLcfFH8SKrpxgsjgQD168vdNxUhZEGbGCZS6";
 
   function $(id) { return document.getElementById(id); }
 
@@ -780,6 +843,41 @@ APP_JS = """
     return chain;
   }
 
+  function chunk(arr, n) {
+    var out = [];
+    for (var i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n));
+    return out;
+  }
+
+  function parseUiAmount(acc, meta) {
+    if (!acc) return 0;
+    var info = acc.data && acc.data.parsed && acc.data.parsed.info;
+    var ta = info && info.tokenAmount;
+    if (!ta) return 0;
+    if (ta.uiAmount != null && isFinite(Number(ta.uiAmount))) return Number(ta.uiAmount) || 0;
+    if (ta.amount != null) {
+      var dec = ta.decimals != null ? Number(ta.decimals) : (meta && meta.decimals) || 0;
+      var raw = Number(ta.amount);
+      if (!isFinite(raw)) return 0;
+      return raw / Math.pow(10, dec || 0);
+    }
+    return 0;
+  }
+
+  function getMultipleAccounts(pubkeys) {
+    var keys = (pubkeys || []).filter(Boolean);
+    if (!keys.length) return Promise.resolve([]);
+    return Promise.all(chunk(keys, 100).map(function (batch) {
+      return firstRpc("getMultipleAccounts", [batch, { encoding: "jsonParsed" }]);
+    })).then(function (results) {
+      var values = [];
+      results.forEach(function (res) {
+        ((res && res.value) || []).forEach(function (item) { values.push(item); });
+      });
+      return values;
+    });
+  }
+
   function tokenMeta(mint) {
     return fetch("https://lite-api.jup.ag/tokens/v2/search?query=" + encodeURIComponent(mint), { cache: "no-store" })
       .then(function (r) {
@@ -793,6 +891,7 @@ APP_JS = """
       .catch(function () { return null; });
   }
 
+
   function loadDataJson() {
     return fetch("data.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (res) {
@@ -804,6 +903,10 @@ APP_JS = """
         if (j.wallet) D.wallet = j.wallet;
         if (j.usdc_mint) D.usdc_mint = j.usdc_mint;
         if (j.sol_mint) D.sol_mint = j.sol_mint;
+        if (j.usdc_ata) USDC_ATA = j.usdc_ata;
+        if (Array.isArray(j.token_accounts) && j.token_accounts.length) {
+          D.token_accounts = j.token_accounts;
+        }
         if ("baseline_deposit" in j) D.baseline_deposit = j.baseline_deposit;
         if ("deposited_total" in j) D.deposited_total = j.deposited_total;
         if (j.stop_loss_pct) D.stop_loss_pct = j.stop_loss_pct;
@@ -824,17 +927,30 @@ APP_JS = """
       .catch(function () { /* baked-in fallback is enough */ });
   }
 
+  function usdcAccounts() {
+    var usdcMint = D.usdc_mint;
+    var list = (D.token_accounts || []).filter(function (a) {
+      return a && a.pubkey && a.mint === usdcMint;
+    });
+    if (!list.some(function (a) { return a.pubkey === USDC_ATA; })) {
+      list = list.concat([{ pubkey: USDC_ATA, mint: usdcMint, decimals: 6 }]);
+    }
+    return list;
+  }
+
   function loadLive() {
     var wallet = D.wallet;
     var usdcMint = D.usdc_mint;
     var solMint = D.sol_mint;
     if (!wallet || !usdcMint || !solMint) return Promise.resolve();
 
+    var accounts = usdcAccounts();
+    var pubkeys = accounts.map(function (a) { return a.pubkey; });
     var priceUrl = "https://lite-api.jup.ag/price/v3?ids=" + encodeURIComponent(solMint) + "," + encodeURIComponent(usdcMint);
 
     return Promise.all([
       firstRpc("getBalance", [wallet]),
-      firstRpc("getTokenAccountsByOwner", [wallet, { mint: usdcMint }, { encoding: "jsonParsed" }]),
+      getMultipleAccounts(pubkeys),
       fetch(priceUrl, { cache: "no-store" }).then(function (r) {
         if (!r.ok) throw new Error("price " + r.status);
         return r.json();
@@ -843,13 +959,8 @@ APP_JS = """
       var lamports = (parts[0] && parts[0].value) || 0;
       var sol = Number(lamports) / 1e9;
       var usdc = 0;
-      var accounts = (parts[1] && parts[1].value) || [];
-      accounts.forEach(function (entry) {
-        var amt = entry && entry.account && entry.account.data && entry.account.data.parsed
-          && entry.account.data.parsed.info && entry.account.data.parsed.info.tokenAmount
-          && entry.account.data.parsed.info.tokenAmount.uiAmount;
-        if (amt != null) usdc += Number(amt) || 0;
-      });
+      var infos = parts[1] || [];
+      infos.forEach(function (acc, i) { usdc += parseUiAmount(acc, accounts[i]); });
       var prices = parts[2] || {};
       var solPrice = prices[solMint] && prices[solMint].usdPrice;
       var usdcPrice = prices[usdcMint] && prices[usdcMint].usdPrice;
@@ -866,25 +977,20 @@ APP_JS = """
   }
 
   function loadHoldings() {
-    var wallet = D.wallet;
     var usdcMint = D.usdc_mint;
-    if (!wallet || !usdcMint) return Promise.resolve();
+    var accounts = (D.token_accounts || []).filter(function (a) { return a && a.pubkey; });
+    if (!usdcMint || !accounts.length) return Promise.resolve();
 
-    return Promise.all(TOKEN_PROGRAMS.map(function (prog) {
-      return firstRpc("getTokenAccountsByOwner", [wallet, { programId: prog }, { encoding: "jsonParsed" }]);
-    })).then(function (results) {
+    return getMultipleAccounts(accounts.map(function (a) { return a.pubkey; })).then(function (infos) {
       var totals = {};
-      results.forEach(function (res) {
-        var accounts = (res && res.value) || [];
-        accounts.forEach(function (entry) {
-          var info = entry && entry.account && entry.account.data && entry.account.data.parsed
-            && entry.account.data.parsed.info;
-          if (!info) return;
-          var mint = info.mint;
-          var amt = info.tokenAmount && info.tokenAmount.uiAmount;
-          if (!mint || amt == null) return;
-          totals[mint] = (totals[mint] || 0) + (Number(amt) || 0);
-        });
+      infos.forEach(function (acc, i) {
+        var meta = accounts[i] || {};
+        var info = acc && acc.data && acc.data.parsed && acc.data.parsed.info;
+        var mint = (info && info.mint) || meta.mint;
+        if (!mint || mint === usdcMint) return;
+        var amt = parseUiAmount(acc, meta);
+        if (!amt) return;
+        totals[mint] = (totals[mint] || 0) + amt;
       });
       var candidates = Object.keys(totals).filter(function (mint) {
         return mint !== usdcMint && totals[mint] > 0;
@@ -971,8 +1077,10 @@ Record the first deposit after 3 Dec 2026 in `baseline_deposit` and `deposited_t
 
 def main() -> None:
     data = load()
+    data = refresh_token_accounts(data)
     data = refresh_fallback(data)
     data = refresh_holdings(data)
+    data.pop("_token_balances", None)
     DATA_PATH.write_text(json.dumps(data, indent=2) + "\n")
     ver = version_tag(data)
     (ROOT / "index.html").write_text(render_html(data, ver))
@@ -987,6 +1095,7 @@ def main() -> None:
         f"built {ROOT / 'index.html'}  "
         f"balance={fb.get('balance_usd')}  "
         f"coins={len(coins)}  "
+        f"accounts={len(data.get('token_accounts') or [])}  "
         f"updated={data.get('updated')}  v={ver}"
     )
 

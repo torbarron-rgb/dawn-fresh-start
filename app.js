@@ -6,11 +6,8 @@
     "https://api.mainnet-beta.solana.com",
     "https://solana.drpc.org"
   ];
-  var TOKEN_PROGRAMS = [
-    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
-  ];
   var DUST_USD = 0.05;
+  var USDC_ATA = "6niyiQ4NKLcfFH8SKrpxgsjgQD168vdNxUhZEGbGCZS6";
 
   function $(id) { return document.getElementById(id); }
 
@@ -206,6 +203,41 @@
     return chain;
   }
 
+  function chunk(arr, n) {
+    var out = [];
+    for (var i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n));
+    return out;
+  }
+
+  function parseUiAmount(acc, meta) {
+    if (!acc) return 0;
+    var info = acc.data && acc.data.parsed && acc.data.parsed.info;
+    var ta = info && info.tokenAmount;
+    if (!ta) return 0;
+    if (ta.uiAmount != null && isFinite(Number(ta.uiAmount))) return Number(ta.uiAmount) || 0;
+    if (ta.amount != null) {
+      var dec = ta.decimals != null ? Number(ta.decimals) : (meta && meta.decimals) || 0;
+      var raw = Number(ta.amount);
+      if (!isFinite(raw)) return 0;
+      return raw / Math.pow(10, dec || 0);
+    }
+    return 0;
+  }
+
+  function getMultipleAccounts(pubkeys) {
+    var keys = (pubkeys || []).filter(Boolean);
+    if (!keys.length) return Promise.resolve([]);
+    return Promise.all(chunk(keys, 100).map(function (batch) {
+      return firstRpc("getMultipleAccounts", [batch, { encoding: "jsonParsed" }]);
+    })).then(function (results) {
+      var values = [];
+      results.forEach(function (res) {
+        ((res && res.value) || []).forEach(function (item) { values.push(item); });
+      });
+      return values;
+    });
+  }
+
   function tokenMeta(mint) {
     return fetch("https://lite-api.jup.ag/tokens/v2/search?query=" + encodeURIComponent(mint), { cache: "no-store" })
       .then(function (r) {
@@ -219,6 +251,7 @@
       .catch(function () { return null; });
   }
 
+
   function loadDataJson() {
     return fetch("data.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (res) {
@@ -230,6 +263,10 @@
         if (j.wallet) D.wallet = j.wallet;
         if (j.usdc_mint) D.usdc_mint = j.usdc_mint;
         if (j.sol_mint) D.sol_mint = j.sol_mint;
+        if (j.usdc_ata) USDC_ATA = j.usdc_ata;
+        if (Array.isArray(j.token_accounts) && j.token_accounts.length) {
+          D.token_accounts = j.token_accounts;
+        }
         if ("baseline_deposit" in j) D.baseline_deposit = j.baseline_deposit;
         if ("deposited_total" in j) D.deposited_total = j.deposited_total;
         if (j.stop_loss_pct) D.stop_loss_pct = j.stop_loss_pct;
@@ -250,17 +287,30 @@
       .catch(function () { /* baked-in fallback is enough */ });
   }
 
+  function usdcAccounts() {
+    var usdcMint = D.usdc_mint;
+    var list = (D.token_accounts || []).filter(function (a) {
+      return a && a.pubkey && a.mint === usdcMint;
+    });
+    if (!list.some(function (a) { return a.pubkey === USDC_ATA; })) {
+      list = list.concat([{ pubkey: USDC_ATA, mint: usdcMint, decimals: 6 }]);
+    }
+    return list;
+  }
+
   function loadLive() {
     var wallet = D.wallet;
     var usdcMint = D.usdc_mint;
     var solMint = D.sol_mint;
     if (!wallet || !usdcMint || !solMint) return Promise.resolve();
 
+    var accounts = usdcAccounts();
+    var pubkeys = accounts.map(function (a) { return a.pubkey; });
     var priceUrl = "https://lite-api.jup.ag/price/v3?ids=" + encodeURIComponent(solMint) + "," + encodeURIComponent(usdcMint);
 
     return Promise.all([
       firstRpc("getBalance", [wallet]),
-      firstRpc("getTokenAccountsByOwner", [wallet, { mint: usdcMint }, { encoding: "jsonParsed" }]),
+      getMultipleAccounts(pubkeys),
       fetch(priceUrl, { cache: "no-store" }).then(function (r) {
         if (!r.ok) throw new Error("price " + r.status);
         return r.json();
@@ -269,13 +319,8 @@
       var lamports = (parts[0] && parts[0].value) || 0;
       var sol = Number(lamports) / 1e9;
       var usdc = 0;
-      var accounts = (parts[1] && parts[1].value) || [];
-      accounts.forEach(function (entry) {
-        var amt = entry && entry.account && entry.account.data && entry.account.data.parsed
-          && entry.account.data.parsed.info && entry.account.data.parsed.info.tokenAmount
-          && entry.account.data.parsed.info.tokenAmount.uiAmount;
-        if (amt != null) usdc += Number(amt) || 0;
-      });
+      var infos = parts[1] || [];
+      infos.forEach(function (acc, i) { usdc += parseUiAmount(acc, accounts[i]); });
       var prices = parts[2] || {};
       var solPrice = prices[solMint] && prices[solMint].usdPrice;
       var usdcPrice = prices[usdcMint] && prices[usdcMint].usdPrice;
@@ -292,25 +337,20 @@
   }
 
   function loadHoldings() {
-    var wallet = D.wallet;
     var usdcMint = D.usdc_mint;
-    if (!wallet || !usdcMint) return Promise.resolve();
+    var accounts = (D.token_accounts || []).filter(function (a) { return a && a.pubkey; });
+    if (!usdcMint || !accounts.length) return Promise.resolve();
 
-    return Promise.all(TOKEN_PROGRAMS.map(function (prog) {
-      return firstRpc("getTokenAccountsByOwner", [wallet, { programId: prog }, { encoding: "jsonParsed" }]);
-    })).then(function (results) {
+    return getMultipleAccounts(accounts.map(function (a) { return a.pubkey; })).then(function (infos) {
       var totals = {};
-      results.forEach(function (res) {
-        var accounts = (res && res.value) || [];
-        accounts.forEach(function (entry) {
-          var info = entry && entry.account && entry.account.data && entry.account.data.parsed
-            && entry.account.data.parsed.info;
-          if (!info) return;
-          var mint = info.mint;
-          var amt = info.tokenAmount && info.tokenAmount.uiAmount;
-          if (!mint || amt == null) return;
-          totals[mint] = (totals[mint] || 0) + (Number(amt) || 0);
-        });
+      infos.forEach(function (acc, i) {
+        var meta = accounts[i] || {};
+        var info = acc && acc.data && acc.data.parsed && acc.data.parsed.info;
+        var mint = (info && info.mint) || meta.mint;
+        if (!mint || mint === usdcMint) return;
+        var amt = parseUiAmount(acc, meta);
+        if (!amt) return;
+        totals[mint] = (totals[mint] || 0) + amt;
       });
       var candidates = Object.keys(totals).filter(function (mint) {
         return mint !== usdcMint && totals[mint] > 0;
