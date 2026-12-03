@@ -30,13 +30,13 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 21.214875,
-    "sol_price": 65.38903691388768,
-    "usdc_price": 0.9992865134154297,
-    "balance_usd": 21.466432,
-    "checked_at": "3 Dec 2026, 15:00 Madrid",
-    "checked_at_iso": "2026-12-03T15:00:18+01:00",
+    "sol_price": 66.00609537680384,
+    "usdc_price": 0.9993464132453157,
+    "balance_usd": 21.470219,
+    "checked_at": "3 Dec 2026, 15:02 Madrid",
+    "checked_at_iso": "2026-12-03T15:02:53+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "3 Dec 2026, 15:00 Madrid",
+  "updated": "3 Dec 2026, 15:02 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures."
 }

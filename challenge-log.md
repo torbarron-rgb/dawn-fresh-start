@@ -1,0 +1,1 @@
+- 3 Dec 2026 15:03 Madrid: SOL 0.004079, USDC 21.2149, no new fills/tokens, value ~$21.47, P/L +$0.45 vs $21.02 (+2.1%). @leo live. No action.
