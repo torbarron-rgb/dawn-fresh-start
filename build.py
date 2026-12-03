@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the Dawn fresh-start tracker from data.json.
 
-Writes index.html, app.js, and refreshes fallback balances in data.json
-when the public RPC and Jupiter price APIs respond.
+Writes index.html, app.js, and refreshes fallback balances and token
+holdings in data.json when the public RPC and Jupiter APIs respond.
 
 Usage:
   python3 /workspace/dawn-fresh/build.py
@@ -28,7 +28,15 @@ RPCS = [
     "https://solana-rpc.publicnode.com",
     "https://solana.drpc.org",
 ]
-JUPITER = "https://lite-api.jup.ag/price/v3?ids={sol},{usdc}"
+JUPITER_PRICE = "https://lite-api.jup.ag/price/v3?ids={ids}"
+JUPITER_TOKEN = "https://lite-api.jup.ag/tokens/v2/search?query={mint}"
+# Official Token and Token-2022 programs (Token-2022 id is the published
+# Solana program address, not a typo'd variant).
+TOKEN_PROGRAMS = [
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+]
+DUST_USD = 0.05
 
 
 def now_madrid() -> datetime:
@@ -45,6 +53,17 @@ def money(n: float) -> str:
     return f"{sign}${abs(n):,.2f}"
 
 
+def fmt_chg(chg) -> str:
+    n = float(chg)
+    if n > 0:
+        sign = "+"
+    elif n < 0:
+        sign = "−"
+    else:
+        sign = ""
+    return f"{sign}{abs(n):.1f}%"
+
+
 def esc(s) -> str:
     return (
         str(s)
@@ -57,6 +76,15 @@ def esc(s) -> str:
 
 def load() -> dict:
     return json.loads(DATA_PATH.read_text())
+
+
+def http_get_json(url: str, timeout: int = 15):
+    req = urllib.request.Request(
+        url,
+        headers={"Accept": "application/json", "User-Agent": "dawn-fresh-tracker/1.0"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode())
 
 
 def rpc_call(url: str, method: str, params: list, timeout: int = 15) -> dict:
@@ -81,6 +109,44 @@ def first_rpc(method: str, params: list):
     raise RuntimeError(f"all RPCs failed: {last}")
 
 
+def token_accounts_by_owner(wallet: str) -> list[dict]:
+    """Aggregate SPL balances across the Token and Token-2022 programs."""
+    totals: dict[str, float] = {}
+    for prog in TOKEN_PROGRAMS:
+        accounts = first_rpc(
+            "getTokenAccountsByOwner",
+            [wallet, {"programId": prog}, {"encoding": "jsonParsed"}],
+        )
+        for entry in accounts.get("value") or []:
+            info = (
+                (((entry.get("account") or {}).get("data") or {}).get("parsed") or {}).get("info")
+                or {}
+            )
+            mint = info.get("mint")
+            amount = (info.get("tokenAmount") or {}).get("uiAmount")
+            if not mint or amount is None:
+                continue
+            totals[mint] = totals.get(mint, 0.0) + float(amount)
+    return [{"mint": mint, "amount": amount} for mint, amount in totals.items()]
+
+
+def token_meta(mint: str) -> dict:
+    try:
+        data = http_get_json(JUPITER_TOKEN.format(mint=mint))
+    except (urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError, OSError, KeyError, TypeError, ValueError):
+        return {}
+    if not isinstance(data, list) or not data:
+        return {}
+    row = next((item for item in data if item and item.get("id") == mint), data[0]) or {}
+    stats = row.get("stats24h") if isinstance(row.get("stats24h"), dict) else {}
+    return {
+        "symbol": (row.get("symbol") or "").strip(),
+        "name": (row.get("name") or "").strip(),
+        "icon": (row.get("icon") or "").strip(),
+        "change_24h": stats.get("priceChange"),
+    }
+
+
 def refresh_fallback(data: dict) -> dict:
     """Update baked-in USDC + native SOL balances. Leave deposits untouched."""
     wallet = data["wallet"]
@@ -102,9 +168,7 @@ def refresh_fallback(data: dict) -> dict:
             amount = (info.get("tokenAmount") or {}).get("uiAmount")
             if amount is not None:
                 usdc += float(amount)
-        jup_url = JUPITER.format(sol=sol_mint, usdc=usdc_mint)
-        with urllib.request.urlopen(jup_url, timeout=15) as resp:
-            prices = json.loads(resp.read().decode())
+        prices = http_get_json(JUPITER_PRICE.format(ids=f"{sol_mint},{usdc_mint}"))
         sol_price = float(prices[sol_mint]["usdPrice"])
         usdc_price = float(prices[usdc_mint]["usdPrice"])
         balance_usd = sol * sol_price + usdc * usdc_price
@@ -123,6 +187,80 @@ def refresh_fallback(data: dict) -> dict:
     except (urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError, OSError, KeyError, TypeError, ValueError) as exc:
         print(f"warning: could not refresh live balances ({exc}); keeping existing fallback")
         data["updated"] = fmt_updated()
+    return data
+
+
+def refresh_holdings(data: dict) -> dict:
+    """Snapshot non-cash SPL tokens worth at least $0.05. Ignore pricedust and unpriced leftovers."""
+    wallet = data["wallet"]
+    usdc_mint = data["usdc_mint"]
+    handle = ((data.get("trader") or {}).get("handle") or "@leo")
+    empty = f"No coins yet. Waiting for {handle}'s first buy."
+    solscan = f"https://solscan.io/account/{wallet}"
+    cash = float((data.get("fallback") or {}).get("balance_usd") or 0)
+    try:
+        accounts = token_accounts_by_owner(wallet)
+        candidates = [row for row in accounts if row["mint"] != usdc_mint and row["amount"] > 0]
+        coins = []
+        if candidates:
+            ids = ",".join(row["mint"] for row in candidates)
+            prices = http_get_json(JUPITER_PRICE.format(ids=ids)) or {}
+            for row in candidates:
+                info = prices.get(row["mint"]) or {}
+                usd_price = info.get("usdPrice")
+                if usd_price is None:
+                    continue
+                usd = float(row["amount"]) * float(usd_price)
+                if usd < DUST_USD:
+                    continue
+                meta = token_meta(row["mint"])
+                change = info.get("priceChange24h")
+                if change is None:
+                    change = meta.get("change_24h")
+                try:
+                    change = float(change) if change is not None else None
+                except (TypeError, ValueError):
+                    change = None
+                symbol = meta.get("symbol") or (row["mint"][:4] + "…")
+                name = meta.get("name") or ""
+                coins.append(
+                    {
+                        "mint": row["mint"],
+                        "symbol": symbol,
+                        "name": name,
+                        "amount": row["amount"],
+                        "usd": round(usd, 6),
+                        "change_24h": None if change is None else round(change, 4),
+                        "icon": meta.get("icon") or "",
+                        "url": f"https://dexscreener.com/solana/{row['mint']}",
+                    }
+                )
+            coins.sort(key=lambda item: item["usd"], reverse=True)
+        data["holdings"] = {
+            "cash_usd": round(cash, 6),
+            "cash_label": "Cash (USDC + SOL)",
+            "coins": coins,
+            "empty": empty,
+            "solscan": solscan,
+            "checked_at": data.get("updated") or fmt_updated(),
+        }
+    except (urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError, OSError, KeyError, TypeError, ValueError) as exc:
+        print(f"warning: could not refresh holdings ({exc}); keeping existing holdings")
+        if "holdings" not in data:
+            data["holdings"] = {
+                "cash_usd": round(cash, 6),
+                "cash_label": "Cash (USDC + SOL)",
+                "coins": [],
+                "empty": empty,
+                "solscan": solscan,
+                "checked_at": data.get("updated") or fmt_updated(),
+            }
+        else:
+            data["holdings"]["cash_usd"] = round(cash, 6)
+            data["holdings"]["cash_label"] = "Cash (USDC + SOL)"
+            data["holdings"]["solscan"] = solscan
+            if not data["holdings"].get("empty"):
+                data["holdings"]["empty"] = empty
     return data
 
 
@@ -187,6 +325,42 @@ h2{font-size:13px;font-weight:650;color:var(--mute);letter-spacing:.04em;text-tr
 .meter.inactive .tick{opacity:.45}
 .meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mute)}
 .meter-labels .right{text-align:right;white-space:nowrap}
+.coin{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 0 2px;
+}
+.coin.cash{padding-top:2px;padding-bottom:12px}
+#coins-list .coin,a.coin{
+  padding:12px 0;border-top:1px solid var(--line);
+  text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;
+}
+a.coin:active{opacity:.85}
+.coin-left{display:flex;align-items:center;gap:10px;min-width:0}
+.coin-icon{
+  width:30px;height:30px;border-radius:50%;background:#1e2126;
+  border:1px solid var(--line);object-fit:cover;flex:none;
+}
+.coin-icon.letter{
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:var(--mute);letter-spacing:0;
+}
+.coin-sym{font-size:15px;font-weight:650;letter-spacing:-.2px;line-height:1.2}
+.coin-name{
+  font-size:12px;color:var(--mute);margin:2px 0 0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;
+}
+.coin-right{text-align:right;flex:none}
+.coin-usd{font-size:15px;font-weight:650;letter-spacing:-.2px;line-height:1.2}
+.coin-chg{font-size:12px;font-weight:600;margin-top:2px;color:var(--mute)}
+.coins-empty{
+  margin:0;padding:12px 0 2px;border-top:1px solid var(--line);
+  font-size:15px;line-height:1.4;font-weight:500;color:var(--mute);
+}
+.wallet-link{
+  display:block;text-align:center;text-decoration:none;
+  font-size:12px;color:var(--mute2);margin:-4px 0 16px;
+}
+.wallet-link:hover{color:var(--mute)}
 .foot{text-align:center;color:var(--mute2);font-size:12px;margin:10px 0 0}
 @media(min-width:480px){
   main{padding:40px 24px 48px}
@@ -194,6 +368,47 @@ h2{font-size:13px;font-weight:650;color:var(--mute);letter-spacing:.04em;text-tr
   .pnl-val{font-size:36px}
 }
 """.strip()
+
+
+def coin_row_html(coin: dict) -> str:
+    chg = coin.get("change_24h")
+    chg_html = ""
+    if chg is not None:
+        try:
+            n = float(chg)
+        except (TypeError, ValueError):
+            n = None
+        if n is not None:
+            cls = "coin-chg up" if n > 0.05 else "coin-chg dn" if n < -0.05 else "coin-chg"
+            chg_html = f'<div class="{cls}">{esc(fmt_chg(n))}</div>'
+    icon = coin.get("icon") or ""
+    if icon:
+        icon_html = f'<img class="coin-icon" alt="" src="{esc(icon)}">'
+    else:
+        letter = esc((coin.get("symbol") or "?")[:1].upper())
+        icon_html = f'<span class="coin-icon letter">{letter}</span>'
+    symbol = coin.get("symbol") or "Token"
+    name = coin.get("name") or ""
+    name_html = ""
+    if name and name.casefold() != symbol.casefold():
+        name_html = f'<p class="coin-name">{esc(name)}</p>'
+    href = coin.get("url") or f"https://dexscreener.com/solana/{coin.get('mint') or ''}"
+    usd = money(float(coin.get("usd") or 0))
+    return (
+        f'<a class="coin" href="{esc(href)}" target="_blank" rel="noopener noreferrer">'
+        f'<div class="coin-left">{icon_html}<div><div class="coin-sym">{esc(symbol)}</div>{name_html}</div></div>'
+        f'<div class="coin-right"><div class="coin-usd">{esc(usd)}</div>{chg_html}</div>'
+        f"</a>"
+    )
+
+
+def coins_list_html(data: dict) -> str:
+    holdings = data.get("holdings") or {}
+    coins = holdings.get("coins") or []
+    if not coins:
+        empty = holdings.get("empty") or "No coins yet. Waiting for @leo's first buy."
+        return f'<p class="coins-empty">{esc(empty)}</p>'
+    return "".join(coin_row_html(coin) for coin in coins)
 
 
 def render_html(data: dict, ver: str) -> str:
@@ -240,6 +455,10 @@ def render_html(data: dict, ver: str) -> str:
 
     trader = data["trader"]
     backups = " · ".join(trader.get("backups") or [])
+    holdings = data.get("holdings") or {}
+    cash = float(holdings.get("cash_usd") if holdings.get("cash_usd") is not None else balance)
+    cash_label = holdings.get("cash_label") or "Cash (USDC + SOL)"
+    solscan = holdings.get("solscan") or f"https://solscan.io/account/{data['wallet']}"
     payload = {
         "wallet": data["wallet"],
         "usdc_mint": data["usdc_mint"],
@@ -254,6 +473,11 @@ def render_html(data: dict, ver: str) -> str:
         "usdc_price": fb.get("usdc_price"),
         "updated": data.get("updated") or fb.get("checked_at") or "",
         "fresh_start_label": data.get("fresh_start_label") or "Fresh start: 3 Dec 2026",
+        "holdings": {
+            "coins": holdings.get("coins") or [],
+            "empty": holdings.get("empty") or "No coins yet. Waiting for @leo's first buy.",
+        },
+        "coins_empty": holdings.get("empty") or "No coins yet. Waiting for @leo's first buy.",
     }
     baked = json.dumps(payload, separators=(",", ":"))
 
@@ -277,6 +501,18 @@ def render_html(data: dict, ver: str) -> str:
     <p class="{status_cls}" id="status">{esc(status)}</p>
     <p class="fresh">{esc(data.get("fresh_start_label") or "Fresh start: 3 Dec 2026")}</p>
   </section>
+
+  <section class="card" id="coins-card">
+    <h2>Your coins</h2>
+    <div class="coin cash">
+      <div class="coin-sym">{esc(cash_label)}</div>
+      <div class="coin-usd" id="cash-usd">{esc(money(cash))}</div>
+    </div>
+    <div id="coins-list">
+      {coins_list_html(data)}
+    </div>
+  </section>
+  <a class="wallet-link" href="{esc(solscan)}" target="_blank" rel="noopener noreferrer">View wallet on Solscan</a>
 
   <section class="card">
     <h2>Since restart</h2>
@@ -344,6 +580,11 @@ APP_JS = """
     "https://solana-rpc.publicnode.com",
     "https://solana.drpc.org"
   ];
+  var TOKEN_PROGRAMS = [
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+  ];
+  var DUST_USD = 0.05;
 
   function $(id) { return document.getElementById(id); }
 
@@ -353,6 +594,11 @@ APP_JS = """
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+  }
+
+  function fmtChg(n) {
+    var sign = n > 0 ? "+" : (n < 0 ? "\\u2212" : "");
+    return sign + Math.abs(n).toFixed(1) + "%";
   }
 
   function nowMadrid() {
@@ -376,6 +622,74 @@ APP_JS = """
     }
   }
 
+  function renderCoins(state) {
+    var list = $("coins-list");
+    if (!list) return;
+    list.textContent = "";
+    var holdings = state.holdings || {};
+    var coins = holdings.coins || [];
+    if (!coins.length) {
+      var p = document.createElement("p");
+      p.className = "coins-empty";
+      p.textContent = holdings.empty || state.coins_empty || "No coins yet. Waiting for @leo's first buy.";
+      list.appendChild(p);
+      return;
+    }
+    coins.forEach(function (c) {
+      var a = document.createElement("a");
+      a.className = "coin";
+      a.href = c.url || ("https://dexscreener.com/solana/" + c.mint);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      var left = document.createElement("div");
+      left.className = "coin-left";
+      if (c.icon) {
+        var img = document.createElement("img");
+        img.className = "coin-icon";
+        img.alt = "";
+        img.src = c.icon;
+        img.addEventListener("error", function () { img.remove(); });
+        left.appendChild(img);
+      } else {
+        var letter = document.createElement("span");
+        letter.className = "coin-icon letter";
+        letter.textContent = ((c.symbol || "?").charAt(0) || "?").toUpperCase();
+        left.appendChild(letter);
+      }
+      var text = document.createElement("div");
+      var sym = document.createElement("div");
+      sym.className = "coin-sym";
+      sym.textContent = c.symbol || "Token";
+      text.appendChild(sym);
+      if (c.name && String(c.name).toLowerCase() !== String(c.symbol || "").toLowerCase()) {
+        var nm = document.createElement("p");
+        nm.className = "coin-name";
+        nm.textContent = c.name;
+        text.appendChild(nm);
+      }
+      left.appendChild(text);
+
+      var right = document.createElement("div");
+      right.className = "coin-right";
+      var usd = document.createElement("div");
+      usd.className = "coin-usd";
+      usd.textContent = money(Number(c.usd) || 0);
+      right.appendChild(usd);
+      if (c.change_24h != null && isFinite(Number(c.change_24h))) {
+        var n = Number(c.change_24h);
+        var chg = document.createElement("div");
+        chg.className = n > 0.05 ? "coin-chg up" : (n < -0.05 ? "coin-chg dn" : "coin-chg");
+        chg.textContent = fmtChg(n);
+        right.appendChild(chg);
+      }
+
+      a.appendChild(left);
+      a.appendChild(right);
+      list.appendChild(a);
+    });
+  }
+
   function render(state) {
     var bal = Number(state.balance_usd) || 0;
     var waiting = bal < 1;
@@ -389,12 +703,14 @@ APP_JS = """
     var left = $("meter-left");
     var right = $("meter-right");
     var upd = $("upd");
+    var cash = $("cash-usd");
 
     if (total) total.textContent = money(bal);
     if (status) {
       status.textContent = waiting ? "Waiting for funds" : "USDC + SOL";
       status.className = waiting ? "status wait" : "status";
     }
+    if (cash) cash.textContent = money(bal);
 
     var deposited = Number(state.deposited_total) || 0;
     var hasBaseline = deposited > 0 && state.baseline_deposit != null;
@@ -438,6 +754,7 @@ APP_JS = """
     }
 
     if (upd && state.updated) upd.textContent = "Updated " + state.updated;
+    renderCoins(state);
   }
 
   function rpc(url, method, params) {
@@ -462,6 +779,19 @@ APP_JS = """
     return chain;
   }
 
+  function tokenMeta(mint) {
+    return fetch("https://lite-api.jup.ag/tokens/v2/search?query=" + encodeURIComponent(mint), { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("meta " + r.status);
+        return r.json();
+      })
+      .then(function (list) {
+        var arr = Array.isArray(list) ? list : [];
+        return arr.find(function (x) { return x && x.id === mint; }) || arr[0] || null;
+      })
+      .catch(function () { return null; });
+  }
+
   function loadDataJson() {
     return fetch("data.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (res) {
@@ -483,6 +813,10 @@ APP_JS = """
           D.usdc = j.fallback.usdc;
           D.sol_price = j.fallback.sol_price;
           D.usdc_price = j.fallback.usdc_price;
+        }
+        if (j.holdings && !D._holdings_live) {
+          D.holdings = j.holdings;
+          if (j.holdings.empty) D.coins_empty = j.holdings.empty;
         }
         render(D);
       })
@@ -530,8 +864,81 @@ APP_JS = """
     }).catch(function () { /* keep fallback */ });
   }
 
+  function loadHoldings() {
+    var wallet = D.wallet;
+    var usdcMint = D.usdc_mint;
+    if (!wallet || !usdcMint) return Promise.resolve();
+
+    return Promise.all(TOKEN_PROGRAMS.map(function (prog) {
+      return firstRpc("getTokenAccountsByOwner", [wallet, { programId: prog }, { encoding: "jsonParsed" }]);
+    })).then(function (results) {
+      var totals = {};
+      results.forEach(function (res) {
+        var accounts = (res && res.value) || [];
+        accounts.forEach(function (entry) {
+          var info = entry && entry.account && entry.account.data && entry.account.data.parsed
+            && entry.account.data.parsed.info;
+          if (!info) return;
+          var mint = info.mint;
+          var amt = info.tokenAmount && info.tokenAmount.uiAmount;
+          if (!mint || amt == null) return;
+          totals[mint] = (totals[mint] || 0) + (Number(amt) || 0);
+        });
+      });
+      var candidates = Object.keys(totals).filter(function (mint) {
+        return mint !== usdcMint && totals[mint] > 0;
+      });
+      if (!candidates.length) {
+        D.holdings = D.holdings || {};
+        D.holdings.coins = [];
+        D._holdings_live = true;
+        renderCoins(D);
+        return;
+      }
+      var priceUrl = "https://lite-api.jup.ag/price/v3?ids=" + candidates.map(encodeURIComponent).join(",");
+      return fetch(priceUrl, { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("price " + r.status);
+        return r.json();
+      }).then(function (prices) {
+        var priced = [];
+        candidates.forEach(function (mint) {
+          var info = (prices && prices[mint]) || {};
+          if (info.usdPrice == null) return;
+          var usd = totals[mint] * Number(info.usdPrice);
+          if (usd < DUST_USD) return;
+          priced.push({
+            mint: mint,
+            amount: totals[mint],
+            usd: usd,
+            change_24h: info.priceChange24h == null ? null : Number(info.priceChange24h)
+          });
+        });
+        return Promise.all(priced.map(function (row) {
+          return tokenMeta(row.mint).then(function (meta) {
+            row.symbol = (meta && meta.symbol) || (row.mint.slice(0, 4) + "\\u2026");
+            row.name = (meta && meta.name) || "";
+            row.icon = (meta && meta.icon) || "";
+            if (row.change_24h == null && meta && meta.stats24h && meta.stats24h.priceChange != null) {
+              row.change_24h = Number(meta.stats24h.priceChange);
+            }
+            row.url = "https://dexscreener.com/solana/" + row.mint;
+            return row;
+          });
+        }));
+      }).then(function (coins) {
+        coins.sort(function (a, b) { return (b.usd || 0) - (a.usd || 0); });
+        D.holdings = D.holdings || {};
+        D.holdings.coins = coins;
+        D._holdings_live = true;
+        renderCoins(D);
+      });
+    }).catch(function () { /* keep build-time holdings */ });
+  }
+
   render(D);
-  loadDataJson().then(loadLive);
+  loadDataJson().then(function () {
+    return Promise.all([loadLive(), loadHoldings()]);
+  });
 })();
 """.lstrip()
 
@@ -540,7 +947,7 @@ README = """# Dawn — Fresh start
 
 A simple, one-screen tracker for a clean start on 3 December 2026.
 
-It shows the USDC and SOL in wallet `7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP`, profit or loss against deposits recorded after that date, the trading rules, and a −30% pause meter.
+It shows the USDC and SOL in wallet `7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP`, any coins held (with a Dexscreener link for each), profit or loss against deposits recorded after that date, the trading rules, and a −30% pause meter.
 
 Live: https://torbarron-rgb.github.io/dawn-fresh-start/
 
@@ -550,13 +957,14 @@ Rebuild after editing `data.json`:
 python3 build.py
 ```
 
-Record the first deposit after 3 Dec 2026 in `baseline_deposit` and `deposited_total`. Later deposits go into `deposits` and are added to `deposited_total`. Deposits never count as profit. Old token dust is ignored. This page does not predict returns.
+Record the first deposit after 3 Dec 2026 in `baseline_deposit` and `deposited_total`. Later deposits go into `deposits` and are added to `deposited_total`. Deposits never count as profit. Dust under $0.05 and old unpriced leftovers are hidden. This page does not predict returns.
 """.lstrip()
 
 
 def main() -> None:
     data = load()
     data = refresh_fallback(data)
+    data = refresh_holdings(data)
     DATA_PATH.write_text(json.dumps(data, indent=2) + "\n")
     ver = version_tag(data)
     (ROOT / "index.html").write_text(render_html(data, ver))
@@ -565,9 +973,12 @@ def main() -> None:
     (ROOT / "README.md").write_text(README)
     (ROOT / ".gitignore").write_text("__pycache__/\n*.pyc\n")
     fb = data["fallback"]
+    holdings = data.get("holdings") or {}
+    coins = holdings.get("coins") or []
     print(
         f"built {ROOT / 'index.html'}  "
         f"balance={fb.get('balance_usd')}  "
+        f"coins={len(coins)}  "
         f"updated={data.get('updated')}  v={ver}"
     )
 

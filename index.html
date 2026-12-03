@@ -63,6 +63,42 @@ h2{font-size:13px;font-weight:650;color:var(--mute);letter-spacing:.04em;text-tr
 .meter.inactive .tick{opacity:.45}
 .meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mute)}
 .meter-labels .right{text-align:right;white-space:nowrap}
+.coin{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 0 2px;
+}
+.coin.cash{padding-top:2px;padding-bottom:12px}
+#coins-list .coin,a.coin{
+  padding:12px 0;border-top:1px solid var(--line);
+  text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;
+}
+a.coin:active{opacity:.85}
+.coin-left{display:flex;align-items:center;gap:10px;min-width:0}
+.coin-icon{
+  width:30px;height:30px;border-radius:50%;background:#1e2126;
+  border:1px solid var(--line);object-fit:cover;flex:none;
+}
+.coin-icon.letter{
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:var(--mute);letter-spacing:0;
+}
+.coin-sym{font-size:15px;font-weight:650;letter-spacing:-.2px;line-height:1.2}
+.coin-name{
+  font-size:12px;color:var(--mute);margin:2px 0 0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;
+}
+.coin-right{text-align:right;flex:none}
+.coin-usd{font-size:15px;font-weight:650;letter-spacing:-.2px;line-height:1.2}
+.coin-chg{font-size:12px;font-weight:600;margin-top:2px;color:var(--mute)}
+.coins-empty{
+  margin:0;padding:12px 0 2px;border-top:1px solid var(--line);
+  font-size:15px;line-height:1.4;font-weight:500;color:var(--mute);
+}
+.wallet-link{
+  display:block;text-align:center;text-decoration:none;
+  font-size:12px;color:var(--mute2);margin:-4px 0 16px;
+}
+.wallet-link:hover{color:var(--mute)}
 .foot{text-align:center;color:var(--mute2);font-size:12px;margin:10px 0 0}
 @media(min-width:480px){
   main{padding:40px 24px 48px}
@@ -78,6 +114,18 @@ h2{font-size:13px;font-weight:650;color:var(--mute);letter-spacing:.04em;text-tr
     <p class="status" id="status">USDC + SOL</p>
     <p class="fresh">Fresh start: 3 Dec 2026</p>
   </section>
+
+  <section class="card" id="coins-card">
+    <h2>Your coins</h2>
+    <div class="coin cash">
+      <div class="coin-sym">Cash (USDC + SOL)</div>
+      <div class="coin-usd" id="cash-usd">$21.47</div>
+    </div>
+    <div id="coins-list">
+      <p class="coins-empty">No coins yet. Waiting for @leo's first buy.</p>
+    </div>
+  </section>
+  <a class="wallet-link" href="https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP" target="_blank" rel="noopener noreferrer">View wallet on Solscan</a>
 
   <section class="card">
     <h2>Since restart</h2>
@@ -127,9 +175,9 @@ h2{font-size:13px;font-weight:650;color:var(--mute);letter-spacing:.04em;text-tr
     </div>
   </section>
 
-  <p class="foot" id="upd">Updated 3 Dec 2026, 15:02 Madrid</p>
+  <p class="foot" id="upd">Updated 3 Dec 2026, 15:08 Madrid</p>
 </main>
-<script>window.__DAWN__={"wallet":"7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP","usdc_mint":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v","sol_mint":"So11111111111111111111111111111111111111112","baseline_deposit":21.02,"deposited_total":21.02,"stop_loss_pct":30,"balance_usd":21.470219,"sol":0.00407856,"usdc":21.214875,"sol_price":66.00609537680384,"usdc_price":0.9993464132453157,"updated":"3 Dec 2026, 15:02 Madrid","fresh_start_label":"Fresh start: 3 Dec 2026"};</script>
-<script src="app.js?v=20261203-1502"></script>
+<script>window.__DAWN__={"wallet":"7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP","usdc_mint":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v","sol_mint":"So11111111111111111111111111111111111111112","baseline_deposit":21.02,"deposited_total":21.02,"stop_loss_pct":30,"balance_usd":21.470818,"sol":0.00407856,"usdc":21.214875,"sol_price":66.12783813140085,"usdc_price":0.9993512608390294,"updated":"3 Dec 2026, 15:08 Madrid","fresh_start_label":"Fresh start: 3 Dec 2026","holdings":{"coins":[],"empty":"No coins yet. Waiting for @leo's first buy."},"coins_empty":"No coins yet. Waiting for @leo's first buy."};</script>
+<script src="app.js?v=20261203-1508"></script>
 </body>
 </html>

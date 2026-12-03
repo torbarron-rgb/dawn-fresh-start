@@ -6,6 +6,11 @@
     "https://solana-rpc.publicnode.com",
     "https://solana.drpc.org"
   ];
+  var TOKEN_PROGRAMS = [
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+  ];
+  var DUST_USD = 0.05;
 
   function $(id) { return document.getElementById(id); }
 
@@ -15,6 +20,11 @@
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+  }
+
+  function fmtChg(n) {
+    var sign = n > 0 ? "+" : (n < 0 ? "\u2212" : "");
+    return sign + Math.abs(n).toFixed(1) + "%";
   }
 
   function nowMadrid() {
@@ -38,6 +48,74 @@
     }
   }
 
+  function renderCoins(state) {
+    var list = $("coins-list");
+    if (!list) return;
+    list.textContent = "";
+    var holdings = state.holdings || {};
+    var coins = holdings.coins || [];
+    if (!coins.length) {
+      var p = document.createElement("p");
+      p.className = "coins-empty";
+      p.textContent = holdings.empty || state.coins_empty || "No coins yet. Waiting for @leo's first buy.";
+      list.appendChild(p);
+      return;
+    }
+    coins.forEach(function (c) {
+      var a = document.createElement("a");
+      a.className = "coin";
+      a.href = c.url || ("https://dexscreener.com/solana/" + c.mint);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      var left = document.createElement("div");
+      left.className = "coin-left";
+      if (c.icon) {
+        var img = document.createElement("img");
+        img.className = "coin-icon";
+        img.alt = "";
+        img.src = c.icon;
+        img.addEventListener("error", function () { img.remove(); });
+        left.appendChild(img);
+      } else {
+        var letter = document.createElement("span");
+        letter.className = "coin-icon letter";
+        letter.textContent = ((c.symbol || "?").charAt(0) || "?").toUpperCase();
+        left.appendChild(letter);
+      }
+      var text = document.createElement("div");
+      var sym = document.createElement("div");
+      sym.className = "coin-sym";
+      sym.textContent = c.symbol || "Token";
+      text.appendChild(sym);
+      if (c.name && String(c.name).toLowerCase() !== String(c.symbol || "").toLowerCase()) {
+        var nm = document.createElement("p");
+        nm.className = "coin-name";
+        nm.textContent = c.name;
+        text.appendChild(nm);
+      }
+      left.appendChild(text);
+
+      var right = document.createElement("div");
+      right.className = "coin-right";
+      var usd = document.createElement("div");
+      usd.className = "coin-usd";
+      usd.textContent = money(Number(c.usd) || 0);
+      right.appendChild(usd);
+      if (c.change_24h != null && isFinite(Number(c.change_24h))) {
+        var n = Number(c.change_24h);
+        var chg = document.createElement("div");
+        chg.className = n > 0.05 ? "coin-chg up" : (n < -0.05 ? "coin-chg dn" : "coin-chg");
+        chg.textContent = fmtChg(n);
+        right.appendChild(chg);
+      }
+
+      a.appendChild(left);
+      a.appendChild(right);
+      list.appendChild(a);
+    });
+  }
+
   function render(state) {
     var bal = Number(state.balance_usd) || 0;
     var waiting = bal < 1;
@@ -51,12 +129,14 @@
     var left = $("meter-left");
     var right = $("meter-right");
     var upd = $("upd");
+    var cash = $("cash-usd");
 
     if (total) total.textContent = money(bal);
     if (status) {
       status.textContent = waiting ? "Waiting for funds" : "USDC + SOL";
       status.className = waiting ? "status wait" : "status";
     }
+    if (cash) cash.textContent = money(bal);
 
     var deposited = Number(state.deposited_total) || 0;
     var hasBaseline = deposited > 0 && state.baseline_deposit != null;
@@ -100,6 +180,7 @@
     }
 
     if (upd && state.updated) upd.textContent = "Updated " + state.updated;
+    renderCoins(state);
   }
 
   function rpc(url, method, params) {
@@ -124,6 +205,19 @@
     return chain;
   }
 
+  function tokenMeta(mint) {
+    return fetch("https://lite-api.jup.ag/tokens/v2/search?query=" + encodeURIComponent(mint), { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("meta " + r.status);
+        return r.json();
+      })
+      .then(function (list) {
+        var arr = Array.isArray(list) ? list : [];
+        return arr.find(function (x) { return x && x.id === mint; }) || arr[0] || null;
+      })
+      .catch(function () { return null; });
+  }
+
   function loadDataJson() {
     return fetch("data.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (res) {
@@ -145,6 +239,10 @@
           D.usdc = j.fallback.usdc;
           D.sol_price = j.fallback.sol_price;
           D.usdc_price = j.fallback.usdc_price;
+        }
+        if (j.holdings && !D._holdings_live) {
+          D.holdings = j.holdings;
+          if (j.holdings.empty) D.coins_empty = j.holdings.empty;
         }
         render(D);
       })
@@ -192,6 +290,79 @@
     }).catch(function () { /* keep fallback */ });
   }
 
+  function loadHoldings() {
+    var wallet = D.wallet;
+    var usdcMint = D.usdc_mint;
+    if (!wallet || !usdcMint) return Promise.resolve();
+
+    return Promise.all(TOKEN_PROGRAMS.map(function (prog) {
+      return firstRpc("getTokenAccountsByOwner", [wallet, { programId: prog }, { encoding: "jsonParsed" }]);
+    })).then(function (results) {
+      var totals = {};
+      results.forEach(function (res) {
+        var accounts = (res && res.value) || [];
+        accounts.forEach(function (entry) {
+          var info = entry && entry.account && entry.account.data && entry.account.data.parsed
+            && entry.account.data.parsed.info;
+          if (!info) return;
+          var mint = info.mint;
+          var amt = info.tokenAmount && info.tokenAmount.uiAmount;
+          if (!mint || amt == null) return;
+          totals[mint] = (totals[mint] || 0) + (Number(amt) || 0);
+        });
+      });
+      var candidates = Object.keys(totals).filter(function (mint) {
+        return mint !== usdcMint && totals[mint] > 0;
+      });
+      if (!candidates.length) {
+        D.holdings = D.holdings || {};
+        D.holdings.coins = [];
+        D._holdings_live = true;
+        renderCoins(D);
+        return;
+      }
+      var priceUrl = "https://lite-api.jup.ag/price/v3?ids=" + candidates.map(encodeURIComponent).join(",");
+      return fetch(priceUrl, { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("price " + r.status);
+        return r.json();
+      }).then(function (prices) {
+        var priced = [];
+        candidates.forEach(function (mint) {
+          var info = (prices && prices[mint]) || {};
+          if (info.usdPrice == null) return;
+          var usd = totals[mint] * Number(info.usdPrice);
+          if (usd < DUST_USD) return;
+          priced.push({
+            mint: mint,
+            amount: totals[mint],
+            usd: usd,
+            change_24h: info.priceChange24h == null ? null : Number(info.priceChange24h)
+          });
+        });
+        return Promise.all(priced.map(function (row) {
+          return tokenMeta(row.mint).then(function (meta) {
+            row.symbol = (meta && meta.symbol) || (row.mint.slice(0, 4) + "\u2026");
+            row.name = (meta && meta.name) || "";
+            row.icon = (meta && meta.icon) || "";
+            if (row.change_24h == null && meta && meta.stats24h && meta.stats24h.priceChange != null) {
+              row.change_24h = Number(meta.stats24h.priceChange);
+            }
+            row.url = "https://dexscreener.com/solana/" + row.mint;
+            return row;
+          });
+        }));
+      }).then(function (coins) {
+        coins.sort(function (a, b) { return (b.usd || 0) - (a.usd || 0); });
+        D.holdings = D.holdings || {};
+        D.holdings.coins = coins;
+        D._holdings_live = true;
+        renderCoins(D);
+      });
+    }).catch(function () { /* keep build-time holdings */ });
+  }
+
   render(D);
-  loadDataJson().then(loadLive);
+  loadDataJson().then(function () {
+    return Promise.all([loadLive(), loadHoldings()]);
+  });
 })();
