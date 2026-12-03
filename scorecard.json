@@ -1,0 +1,70 @@
+{
+  "challenge": "Dawn fresh-start profit challenge",
+  "wallet": "7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
+  "started": "2026-12-03T14:40:43+01:00",
+  "timezone": "Europe/Madrid",
+  "baseline_usd": 21.02,
+  "deposits_never_count_as_profit": true,
+  "entries": [
+    {
+      "date": "2026-12-03",
+      "checked_at": "2026-12-03T23:37:38+01:00",
+      "checked_at_madrid": "3 Dec 2026, 23:37 Madrid",
+      "sol": 0.00407856,
+      "usdc": 21.214875,
+      "sol_price": 70.39750639527844,
+      "usdc_price": 0.9991804611839606,
+      "sol_usd": 0.28712045368352684,
+      "usdc_usd": 21.197488586460075,
+      "tokens": [],
+      "excluded_prestart_tokens": [
+        {
+          "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+          "symbol": "ZEC",
+          "name": "Zcash",
+          "amount": 0.00001866,
+          "usd_price": 967.5248768519323,
+          "usd": 0.01805401420205706,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump",
+          "symbol": "PUMPCHAN",
+          "name": "PumpChan",
+          "amount": 39.157551,
+          "usd_price": 0.0000023460842964020498,
+          "usd": 0.00009186691548666238,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "3sHVVD6VQ15hzYp2pgURmF2V1FRBV4nm4fvK5SnEpump",
+          "symbol": "SWARMCHASERS",
+          "name": "SWARMCHASERS",
+          "amount": 153289.283695,
+          "usd_price": "unknown",
+          "usd": "unknown",
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        }
+      ],
+      "account_value": 21.484609040143603,
+      "deposited_total": 21.02,
+      "pl_since_start": 0.4646090401436034,
+      "pl_since_start_pct": 2.210318935031415,
+      "pl_today": 0.4646090401436034,
+      "best_day": {
+        "date": "2026-12-03",
+        "pl_today": 0.4646090401436034,
+        "account_value": 21.484609040143603
+      },
+      "fills_today": [],
+      "fills_note": "No copied fills today.",
+      "rpc": "https://api.mainnet-beta.solana.com",
+      "rpc_slot": 477141267,
+      "price_source": "https://lite-api.jup.ag/price/v3",
+      "source": "solana RPC + Jupiter lite v3"
+    }
+  ]
+}
