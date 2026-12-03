@@ -4,9 +4,17 @@
   "wallet": "7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
   "usdc_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
   "sol_mint": "So11111111111111111111111111111111111111112",
-  "baseline_deposit": null,
-  "deposited_total": 0,
-  "deposits": [],
+  "baseline_deposit": 21.02,
+  "deposited_total": 21.02,
+  "deposits": [
+    {
+      "time": "2026-12-03T14:40:43+01:00",
+      "asset": "SOL",
+      "amount": 0.33,
+      "usd_at_deposit": 21.02,
+      "sig_prefix": "DyQTC87rq9Cymxtt1phu"
+    }
+  ],
   "stop_loss_pct": 30,
   "trader": {
     "handle": "@leo",
@@ -18,15 +26,15 @@
     ]
   },
   "fallback": {
-    "sol": 0.0,
+    "sol": 0.33,
     "usdc": 0.0,
-    "sol_price": 63.826274745848465,
-    "usdc_price": 0.9989450199243577,
-    "balance_usd": 0.0,
-    "checked_at": "3 Dec 2026, 14:10 Madrid",
-    "checked_at_iso": "2026-12-03T14:10:16+01:00",
+    "sol_price": 63.68818789399977,
+    "usdc_price": 0.9991608429812895,
+    "balance_usd": 21.017102,
+    "checked_at": "3 Dec 2026, 14:41 Madrid",
+    "checked_at_iso": "2026-12-03T14:41:49+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "3 Dec 2026, 14:10 Madrid",
+  "updated": "3 Dec 2026, 14:41 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures."
 }

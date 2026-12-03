@@ -74,15 +74,15 @@ h2{font-size:13px;font-weight:650;color:var(--mute);letter-spacing:.04em;text-tr
 <main>
   <p class="kicker">Balance</p>
   <section class="hero">
-    <div class="big" id="total">$0.00</div>
-    <p class="status wait" id="status">Waiting for funds</p>
+    <div class="big" id="total">$21.02</div>
+    <p class="status" id="status">USDC + SOL</p>
     <p class="fresh">Fresh start: 3 Dec 2026</p>
   </section>
 
   <section class="card">
     <h2>Since restart</h2>
-    <div class="pnl-val mute" id="pnl">—</div>
-    <p class="sub" id="pnl-sub">Starts after the first deposit. Deposits don’t count as profit.</p>
+    <div class="pnl-val mute" id="pnl">−$0.00</div>
+    <p class="sub" id="pnl-sub">Vs $21.02 deposited. Deposits don’t count as profit.</p>
   </section>
 
   <section class="card">
@@ -115,21 +115,21 @@ h2{font-size:13px;font-weight:650;color:var(--mute);letter-spacing:.04em;text-tr
 
   <section class="card">
     <h2>Stop-loss</h2>
-    <div class="meter inactive" id="meter" role="img" aria-label="Stop-loss meter, inactive until funded">
+    <div class="meter active" id="meter" role="img" aria-label="Stop-loss meter. Current $21.02, pause at $14.71">
       <div class="track">
-        <i id="fill" style="width:0"></i>
+        <i id="fill" style="width:99.99%"></i>
         <span class="tick" id="tick" style="left:70%"></span>
       </div>
       <div class="meter-labels">
-        <span id="meter-left">Inactive until funded</span>
-        <span class="right" id="meter-right">−30% pause</span>
+        <span id="meter-left">Now $21.02</span>
+        <span class="right" id="meter-right">Pause at $14.71</span>
       </div>
     </div>
   </section>
 
-  <p class="foot" id="upd">Updated 3 Dec 2026, 14:10 Madrid</p>
+  <p class="foot" id="upd">Updated 3 Dec 2026, 14:41 Madrid</p>
 </main>
-<script>window.__DAWN__={"wallet":"7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP","usdc_mint":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v","sol_mint":"So11111111111111111111111111111111111111112","baseline_deposit":null,"deposited_total":0.0,"stop_loss_pct":30,"balance_usd":0.0,"sol":0,"usdc":0,"sol_price":63.826274745848465,"usdc_price":0.9989450199243577,"updated":"3 Dec 2026, 14:10 Madrid","fresh_start_label":"Fresh start: 3 Dec 2026"};</script>
-<script src="app.js?v=20261203-1410"></script>
+<script>window.__DAWN__={"wallet":"7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP","usdc_mint":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v","sol_mint":"So11111111111111111111111111111111111111112","baseline_deposit":21.02,"deposited_total":21.02,"stop_loss_pct":30,"balance_usd":21.017102,"sol":0.33,"usdc":0,"sol_price":63.68818789399977,"usdc_price":0.9991608429812895,"updated":"3 Dec 2026, 14:41 Madrid","fresh_start_label":"Fresh start: 3 Dec 2026"};</script>
+<script src="app.js?v=20261203-1441"></script>
 </body>
 </html>
