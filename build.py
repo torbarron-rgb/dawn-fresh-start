@@ -302,7 +302,7 @@ def render_html(data: dict, ver: str) -> str:
     <div class="trader-row">
       <div>
         <div class="trader-name">{esc(trader.get("handle") or "@leo")}</div>
-        <p class="sub" id="trader-role">Candidate, not live yet</p>
+        <p class="sub" id="trader-role">{esc(trader.get("role_text") or "Candidate, not live yet")}</p>
       </div>
       <span class="badge" id="trader-status">{esc(trader.get("status") or "Not started")}</span>
     </div>
