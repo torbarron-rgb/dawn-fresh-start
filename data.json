@@ -34,25 +34,25 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 21.214875,
-    "sol_price": 66.81682386440337,
-    "usdc_price": 0.9991308112672502,
-    "balance_usd": 21.468952,
-    "checked_at": "4 Dec 2026, 12:32 Madrid",
-    "checked_at_iso": "2026-12-04T12:32:11+01:00",
+    "sol_price": 67.046569700662,
+    "usdc_price": 0.999075615581229,
+    "balance_usd": 21.468718,
+    "checked_at": "4 Dec 2026, 12:38 Madrid",
+    "checked_at_iso": "2026-12-04T12:38:53+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "4 Dec 2026, 12:32 Madrid",
+  "updated": "4 Dec 2026, 12:38 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 21.468952,
+    "cash_usd": 21.468718,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [],
     "empty": "No coins yet. Waiting for @inyourwalls's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "4 Dec 2026, 12:32 Madrid"
+    "checked_at": "4 Dec 2026, 12:38 Madrid"
   },
   "positions": [],
-  "pl": 0.44890159330320856,
+  "pl": 0.4487700075114667,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
