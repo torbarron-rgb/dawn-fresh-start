@@ -161,3 +161,4 @@
 - 4 Dec 2026, 17:50 Madrid: SOL 0.004079, USDC 21.2149, coins 1, value $21.46, P/L +0.44 (2.1%). Latest sig 33qFht13KMDM. Scripted run.
 - 4 Dec 2026, 17:58 Madrid: SOL 0.004079, USDC 21.2149, coins 1, value $21.46, P/L +0.44 (2.1%). Latest sig 33qFht13KMDM. Scripted run.
 - 4 Dec 2026, 18:12 Madrid: SOL 0.004079, USDC 21.2149 (no new sigs, latest 33qFht13KMDM), value ~$21.46, P/L +0.44. Leader @airtightfish last swap-era tx 68m ago, active, no burst. No action.
+- 4 Dec 2026, 18:18 Madrid: SOL 0.004079, USDC 21.2149, value $21.46, P/L 0.44. No new sigs. Leader last tx 76m ago. Scripted run.
