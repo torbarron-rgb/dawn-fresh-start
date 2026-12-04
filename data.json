@@ -17,39 +17,40 @@
   ],
   "stop_loss_pct": 30,
   "trader": {
-    "handle": "@inyourwalls",
+    "handle": "@airtightfish",
     "role": "live",
     "status": "Live",
     "role_text": "Copying live: $4 per buy, mirror sells on",
-    "live_since": "2026-12-03T15:35:00+01:00",
-    "wallet": "CBKJmhjDp7mxBYGAFWxCaPjD2BSJWpb4nQqnLd7rhSaM",
+    "live_since": "2026-12-04T18:02+01:00",
+    "wallet": "F1a7cR49s7VsKz8XGanFBfsbNE2M91hgKkkDhDjv44w6",
     "backups": [
-      "@Aurelius",
-      "@0xAvast"
+      "@RustyR",
+      "@monke365"
     ],
     "previous": [
+      "@inyourwalls (paused 4 Dec, no buys since 3 Dec)",
       "@leo (paused 3 Dec, no trades since 30 Nov)"
     ]
   },
   "fallback": {
     "sol": 0.00407856,
     "usdc": 21.214875,
-    "sol_price": 64.3708992818713,
-    "usdc_price": 0.9992982481972185,
-    "balance_usd": 21.462528,
-    "checked_at": "4 Dec 2026, 17:58 Madrid",
-    "checked_at_iso": "2026-12-04T17:58:27+01:00",
+    "sol_price": 64.18531442811557,
+    "usdc_price": 0.999322519252949,
+    "balance_usd": 21.462286,
+    "checked_at": "4 Dec 2026, 18:04 Madrid",
+    "checked_at_iso": "2026-12-04T18:04:18+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "4 Dec 2026, 17:58 Madrid",
+  "updated": "4 Dec 2026, 18:04 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 21.462528,
+    "cash_usd": 21.462286,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [],
-    "empty": "No coins yet. Waiting for @inyourwalls's first buy.",
+    "empty": "No coins yet. Waiting for @airtightfish's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "4 Dec 2026, 17:58 Madrid"
+    "checked_at": "4 Dec 2026, 18:04 Madrid"
   },
   "positions": [],
   "pl": 0.442834113378094,

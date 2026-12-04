@@ -470,7 +470,7 @@ def coins_list_html(data: dict) -> str:
     holdings = data.get("holdings") or {}
     coins = holdings.get("coins") or []
     if not coins:
-        empty = holdings.get("empty") or "No coins yet. Waiting for @leo's first buy."
+        empty = holdings.get("empty") or "No coins yet. Waiting for the trader's first buy."
         return f'<p class="coins-empty">{esc(empty)}</p>'
     return "".join(coin_row_html(coin) for coin in coins)
 
@@ -539,9 +539,9 @@ def render_html(data: dict, ver: str) -> str:
         "fresh_start_label": data.get("fresh_start_label") or "Fresh start: 3 Dec 2026",
         "holdings": {
             "coins": holdings.get("coins") or [],
-            "empty": holdings.get("empty") or "No coins yet. Waiting for @leo's first buy.",
+            "empty": holdings.get("empty") or "No coins yet. Waiting for the trader's first buy.",
         },
-        "coins_empty": holdings.get("empty") or "No coins yet. Waiting for @leo's first buy.",
+        "coins_empty": holdings.get("empty") or "No coins yet. Waiting for the trader's first buy.",
         "token_accounts": data.get("token_accounts") or [],
         "usdc_ata": USDC_ATA,
     }
@@ -695,7 +695,7 @@ APP_JS = """
     if (!coins.length) {
       var p = document.createElement("p");
       p.className = "coins-empty";
-      p.textContent = holdings.empty || state.coins_empty || "No coins yet. Waiting for @leo's first buy.";
+      p.textContent = holdings.empty || state.coins_empty || "No coins yet. Waiting for the trader's first buy.";
       list.appendChild(p);
       return;
     }

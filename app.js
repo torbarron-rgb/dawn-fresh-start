@@ -55,7 +55,7 @@
     if (!coins.length) {
       var p = document.createElement("p");
       p.className = "coins-empty";
-      p.textContent = holdings.empty || state.coins_empty || "No coins yet. Waiting for @leo's first buy.";
+      p.textContent = holdings.empty || state.coins_empty || "No coins yet. Waiting for the trader's first buy.";
       list.appendChild(p);
       return;
     }
