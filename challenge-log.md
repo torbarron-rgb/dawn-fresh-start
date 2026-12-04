@@ -167,3 +167,4 @@
 - 4 Dec 2026, 18:48 Madrid: SOL 0.004079, USDC 21.2149, value $21.46, P/L 0.44. No new sigs. Leader last tx 106m ago. Scripted run.
 - 4 Dec 2026, 19:01 Madrid: SOL 0.004079, USDC 21.2149, value $21.46, P/L 0.44. No new sigs. Leader last tx 118m ago. Scripted run.
 - 4 Dec 2026, 19:09 Madrid: SOL 0.004079, USDC 21.2149, value $21.46, P/L 0.44. No new sigs. Leader last tx 127m ago. Scripted run.
+- 4 Dec 2026, 19:22 Madrid: SOL 0.004079, USDC 21.2149, value $21.45, P/L 0.43. No new sigs. Leader last tx 140m ago. Scripted run.
