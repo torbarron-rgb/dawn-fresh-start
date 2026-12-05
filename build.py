@@ -259,6 +259,8 @@ def refresh_holdings(data: dict) -> dict:
     usdc_mint = data["usdc_mint"]
     handle = ((data.get("trader") or {}).get("handle") or "@leo")
     empty = f"No coins yet. Waiting for {handle}'s first buy."
+    if ((data.get("trader") or {}).get("status") or "").lower() != "live":
+        empty = "No coins yet. No live trader; cash is idle while I vet one."
     solscan = f"https://solscan.io/account/{wallet}"
     cash = float((data.get("fallback") or {}).get("balance_usd") or 0)
     try:

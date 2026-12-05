@@ -17,17 +17,15 @@
   ],
   "stop_loss_pct": 30,
   "trader": {
-    "handle": "@airtightfish",
-    "role": "live",
-    "status": "Live",
-    "role_text": "Copying live: $4 per buy, mirror sells on",
-    "live_since": "2026-12-04T18:02+01:00",
-    "wallet": "F1a7cR49s7VsKz8XGanFBfsbNE2M91hgKkkDhDjv44w6",
-    "backups": [
-      "@RustyR",
-      "@monke365"
-    ],
+    "handle": "@its_phobia",
+    "role": "candidate",
+    "status": "Checking",
+    "role_text": "Not copying yet: checking whether Dawn can skip his tiny buys",
+    "live_since": null,
+    "wallet": "5S8izhtVDvrr25hHWWnrhQNDBJscmUhXfH1K2xUSMF6G",
+    "backups": [],
     "previous": [
+      "@airtightfish (paused 5 Dec, 30D realized loss, nearly inactive on-chain)",
       "@inyourwalls (paused 4 Dec, no buys since 3 Dec)",
       "@leo (paused 3 Dec, no trades since 30 Nov)"
     ]
@@ -35,22 +33,22 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 21.214875,
-    "sol_price": 61.32940138712382,
-    "usdc_price": 0.9990828215626786,
-    "balance_usd": 21.445553,
-    "checked_at": "4 Dec 2026, 22:21 Madrid",
-    "checked_at_iso": "2026-12-04T22:21:28+01:00",
+    "sol_price": 56.80210557166872,
+    "usdc_price": 0.9994680154199417,
+    "balance_usd": 21.43526,
+    "checked_at": "5 Dec 2026, 10:37 Madrid",
+    "checked_at_iso": "2026-12-05T10:37:19+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "4 Dec 2026, 22:21 Madrid",
+  "updated": "5 Dec 2026, 10:37 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 21.445553,
+    "cash_usd": 21.43526,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [],
-    "empty": "No coins yet. Waiting for @airtightfish's first buy.",
+    "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "4 Dec 2026, 22:21 Madrid"
+    "checked_at": "5 Dec 2026, 10:37 Madrid"
   },
   "positions": [],
   "pl": 0.42576976083752527,
