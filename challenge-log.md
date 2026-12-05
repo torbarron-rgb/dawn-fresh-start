@@ -188,3 +188,4 @@
 - 4 Dec 2026, 22:21 Madrid: SOL 0.004079, USDC 21.2149, value $21.45, P/L 0.43. No new sigs. Leader last tx 82m ago. Scripted run.
 - 4 Dec 2026, 23:30 Madrid — NIGHTLY SCORECARD: SOL 0.004079, USDC 21.214875, post-start tokens 0, value $21.44, P/L today −$0.04, P/L since start +$0.42 (+2.0%) vs $21.02 deposited. Best day so far: 2026-12-03 (+$0.46). No copied fills today.
 - 5 Dec 2026, 10:37 Madrid: cash $21.44, no coins, value $21.44, P/L +0.42 (2.0%). No new sigs. No live leader. Scripted run.
+- 5 Dec 2026, 10:43 Madrid: cash $21.44, coins 0 ($0.00), value $21.44, P/L +0.42 (+2.0%). New fills: 0. Leader @its_phobia last tx 3m ago, last $100+ swap none seen in scan. Scripted run. Errors: leader sigs: getTransaction: HTTP Error 403: Forbidden
