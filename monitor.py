@@ -18,12 +18,12 @@ now = time.time()
 def mad(ts): return datetime.fromtimestamp(ts, TZ).strftime("%-d %b %H:%M")
 def rpc(m, p):
     last = None
-    for url in build.RPCS:
+    for url in build.RPCS[:2]:
         for _ in range(2):
             try: return build.rpc_call(url, m, p, timeout=20)
             except Exception as e: last = e; time.sleep(1.2)
     raise RuntimeError(f"{m}: {last}")
-def gettx(sig): return rpc("getTransaction", [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
+def gettx(sig): return rpc("getTransaction", [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}])
 def deltas(tx, owner):
     m = tx.get("meta") or {}
     keys = [k["pubkey"] if isinstance(k, dict) else k for k in tx["transaction"]["message"]["accountKeys"]]
