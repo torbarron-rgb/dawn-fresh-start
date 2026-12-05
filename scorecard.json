@@ -125,6 +125,66 @@
       "rpc_slot": 477542232,
       "price_source": "https://lite-api.jup.ag/price/v3",
       "source": "solana RPC + Jupiter lite v3"
+    },
+    {
+      "date": "2026-12-05",
+      "checked_at": "2026-12-05T23:29:16+01:00",
+      "checked_at_madrid": "5 Dec 2026, 23:29 Madrid",
+      "sol": 0.00407856,
+      "usdc": 21.214875,
+      "sol_price": 57.06077272759366,
+      "usdc_price": 0.9996530807686748,
+      "sol_usd": 0.2327257852158544,
+      "usdc_usd": 21.20751515187234,
+      "tokens": [],
+      "excluded_prestart_tokens": [
+        {
+          "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+          "symbol": "ZEC",
+          "name": "Zcash",
+          "amount": 0.00001866,
+          "usd_price": 851.6243479468097,
+          "usd": 0.01589131033268747,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump",
+          "symbol": "PUMPCHAN",
+          "name": "PumpChan",
+          "amount": 39.157551,
+          "usd_price": 0.0000020069644997031243,
+          "usd": 0.00007858781475231456,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "3sHVVD6VQ15hzYp2pgURmF2V1FRBV4nm4fvK5SnEpump",
+          "symbol": "SWARMCHASERS",
+          "name": "SWARMCHASERS",
+          "amount": 153289.283695,
+          "usd_price": "unknown",
+          "usd": "unknown",
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        }
+      ],
+      "account_value": 21.440240937088195,
+      "deposited_total": 21.02,
+      "pl_since_start": 0.4202409370881952,
+      "pl_since_start_pct": 1.9992432782502152,
+      "pl_today": -0.0020269967441670644,
+      "best_day": {
+        "date": "2026-12-03",
+        "pl_today": 0.4646090401436034,
+        "account_value": 21.484609040143603
+      },
+      "fills_today": [],
+      "fills_note": "No copied fills today.",
+      "rpc": "https://api.mainnet-beta.solana.com",
+      "rpc_slot": 477945730,
+      "price_source": "https://lite-api.jup.ag/price/v3",
+      "source": "solana RPC + Jupiter lite v3"
     }
   ]
 }
