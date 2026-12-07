@@ -8,7 +8,7 @@ import build
 TZ = ZoneInfo("Europe/Madrid")
 ROOT = "/workspace/dawn-fresh"
 W = "7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP"
-LEADER = ""  # no live leader (kv4rl paused 7 Dec)
+LEADER = "4RyxWgPdvxwyc2ibZSY1D1jUu3G8dEJfjmkDjQW85464"  # @realred (Red), live 7 Dec 10:30
 WSOL = "So11111111111111111111111111111111111111112"
 STABLE = {"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB"}
 BASE = 21.02
