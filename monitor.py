@@ -8,7 +8,7 @@ import build
 TZ = ZoneInfo("Europe/Madrid")
 ROOT = "/workspace/dawn-fresh"
 W = "7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP"
-LEADER = "33qkCrKgTSittYJrbJK3vK8inJ3gWU4zVCiGdYQytTUj"
+LEADER = ""  # no live leader (kv4rl paused 7 Dec)
 WSOL = "So11111111111111111111111111111111111111112"
 STABLE = {"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB"}
 BASE = 21.02
@@ -92,6 +92,7 @@ if len(recent_buys) > 3 and now - (st.get("burst_flag_ts") or 0) > 1800:
     st["burst_flag_ts"] = now
     ev.append(f"SWITCH_RULE burst: {len(recent_buys)} copied buys in 30 min")
 try:
+    if not LEADER: raise StopIteration
     ls = rpc("getSignaturesForAddress", [LEADER, {"limit": 40}]) or []
     if ls: st["leader_last_tx_ts"] = ls[0].get("blockTime")
     checked = 0
@@ -107,10 +108,12 @@ try:
             st["leader_real_ts"] = max(st.get("leader_real_ts") or 0, s.get("blockTime") or 0)
             break
     if ls: st["leader_sig"] = ls[0]["signature"]
+except StopIteration:
+    pass
 except Exception as e:
     errs.append(f"leader sigs: {e}")
 lr = st.get("leader_real_ts")
-idle_h = (now - lr) / 3600 if lr else None
+idle_h = (now - lr) / 3600 if (lr and LEADER) else None
 if idle_h is not None and idle_h >= 24 and now - (st.get("idle_flag_ts") or 0) > 6 * 3600:
     st["idle_flag_ts"] = now
     ev.append(f"SWITCH_RULE leader idle: no $100+ swap for {idle_h:.0f}h (last {mad(lr)} Madrid) -> vet replacement or pause")
@@ -136,7 +139,7 @@ lt_txt = f"{(now - lt) / 60:.0f}m ago" if lt else "unknown"
 lr_txt = (mad(lr) + " Madrid") if lr else "none seen in scan"
 nf = sum(1 for e in ev if e.startswith("NEW_FILL"))
 line = (f"- {stamp}: cash ${float(fb.get('balance_usd') or 0):.2f}, coins {len(coins)} (${coins_usd:.2f}), value ${value:.2f}, "
-        f"P/L {pl:+.2f} ({plpct:+.1f}%). New fills: {nf}. Leader @kv4rl last tx {lt_txt}, last $100+ swap {lr_txt}. Scripted run."
+        f"P/L {pl:+.2f} ({plpct:+.1f}%). New fills: {nf}. Leader none last tx {lt_txt}, last $100+ swap {lr_txt}. Scripted run."
         + (f" Errors: {'; '.join(errs)}" if errs else ""))
 with open(f"{ROOT}/challenge-log.md", "a") as fh: fh.write(line + "\n")
 def g(*a): return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True)
