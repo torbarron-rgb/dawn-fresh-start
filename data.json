@@ -74,7 +74,7 @@
     "checked_at": "7 Dec 2026, 20:30 Madrid"
   },
   "positions": [],
-  "pl": -1.5214989999999986,
+  "pl": -1.538134,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -177,7 +177,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "7 Dec 2026, 20:26 Madrid",
+  "last_check": "7 Dec 2026, 20:30 Madrid",
   "last_fill": {
     "time": "7 Dec 20:19 Madrid",
     "side": "buy",
