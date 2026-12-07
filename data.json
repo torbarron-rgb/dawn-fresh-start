@@ -17,16 +17,15 @@
   ],
   "stop_loss_pct": 30,
   "trader": {
-    "handle": "@kv4rl",
-    "role": "live",
-    "status": "Live",
-    "role_text": "Copying live: $4 per buy, mirror sells on, only his $100+ buys of coins over $50K",
+    "handle": "None (searching)",
+    "role": "none",
+    "status": "Paused",
+    "role_text": "No live trader. @kv4rl failed vetting (no real swaps since 4 Dec), so copying is paused while I look for a vetted trader.",
     "live_since": "2026-12-07T10:20+01:00",
-    "wallet": "33qkCrKgTSittYJrbJK3vK8inJ3gWU4zVCiGdYQytTUj",
-    "backups": [
-      "@leo"
-    ],
+    "wallet": "",
+    "backups": [],
     "previous": [
+      "@kv4rl (paused 7 Dec, failed vetting: no swaps since 4 Dec)",
       "@its_phobia (paused 7 Dec, off the 7D top 50, 30-day PnL \u2212$15.9K)",
       "@airtightfish (paused 5 Dec, 30-day realized \u2212$65K)",
       "@inyourwalls (paused 4 Dec, no buys since 3 Dec)",
@@ -36,17 +35,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 16.864875,
-    "sol_price": 62.69036363057892,
-    "usdc_price": 0.9997853048661177,
-    "balance_usd": 17.116941,
-    "checked_at": "7 Dec 2026, 09:56 Madrid",
-    "checked_at_iso": "2026-12-07T09:56:49+01:00",
+    "sol_price": 62.596605766981725,
+    "usdc_price": 0.9997070884353411,
+    "balance_usd": 17.115239,
+    "checked_at": "7 Dec 2026, 10:04 Madrid",
+    "checked_at_iso": "2026-12-07T10:04:39+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "7 Dec 2026, 09:56 Madrid",
+  "updated": "7 Dec 2026, 10:04 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 17.116941,
+    "cash_usd": 17.115239,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -60,9 +59,9 @@
         "url": "https://dexscreener.com/solana/6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga"
       }
     ],
-    "empty": "No coins yet. Waiting for @kv4rl's first buy.",
+    "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "7 Dec 2026, 09:56 Madrid"
+    "checked_at": "7 Dec 2026, 10:04 Madrid"
   },
   "positions": [],
   "pl": -0.08420900000000131,
