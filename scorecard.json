@@ -255,6 +255,87 @@
       "rpc_slot": 478350036,
       "price_source": "https://lite-api.jup.ag/price/v3",
       "source": "solana RPC + Jupiter lite v3"
+    },
+    {
+      "date": "2026-12-07",
+      "checked_at": "2026-12-07T23:25:33+01:00",
+      "checked_at_madrid": "7 Dec 2026, 23:25 Madrid",
+      "sol": 0.00407856,
+      "usdc": 12.514875,
+      "sol_price": 59.182626251343756,
+      "usdc_price": 0.9998196929266909,
+      "sol_usd": 0.2413798921236806,
+      "usdc_usd": 12.512618479515922,
+      "tokens": [
+        {
+          "mint": "6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga",
+          "symbol": "Malfoid",
+          "name": "Female Draco Malfoy",
+          "amount": 22406.111299,
+          "usd_price": 0.0001671472496274142,
+          "usd": 3.745119878473579,
+          "bought_after_start": true
+        },
+        {
+          "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
+          "symbol": "SHRINCS",
+          "name": "SHRINCS",
+          "amount": 52341.988076,
+          "usd_price": 0.00007902101412196257,
+          "usd": 4.136116978925192,
+          "bought_after_start": true
+        }
+      ],
+      "excluded_prestart_tokens": [
+        {
+          "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+          "symbol": "ZEC",
+          "name": "Zcash",
+          "amount": 0.00001866,
+          "usd_price": 746.5885805902117,
+          "usd": 0.01393134291381335,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump",
+          "symbol": "PUMPCHAN",
+          "name": "PumpChan",
+          "amount": 39.157551,
+          "usd_price": 0.000002171291495508793,
+          "usd": 0.00008502245747125183,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "3sHVVD6VQ15hzYp2pgURmF2V1FRBV4nm4fvK5SnEpump",
+          "symbol": "SWARMCHASERS",
+          "name": "SWARMCHASERS",
+          "amount": 153289.283695,
+          "usd_price": "unknown",
+          "usd": "unknown",
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        }
+      ],
+      "account_value": 20.635235229038372,
+      "deposited_total": 21.02,
+      "pl_since_start": -0.38476477096162753,
+      "pl_since_start_pct": -1.8304698903978474,
+      "pl_today": -0.4572171607054898,
+      "best_day": {
+        "date": "2026-12-03",
+        "pl_today": 0.4646090401436034,
+        "account_value": 21.484609040143603
+      },
+      "fills_today": [
+        "7 Dec 2026, 20:30 Madrid: Verified new copied buy SHRINCS (mint BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T) for $4.35 USDC at 20:19 Madrid (sig 2ip3R2p9ZxVmva5Uf77F...). Same second, Red (@realred) bought SHRINCS for $500 USDC (sig 2tTxgqJnWeWZsfu3g6...). Follower still holds 52,341.99 SHRINCS, app snapshot $2.79 vs $4.35 cost, and 22,406.11 Malfoid, $3.94 vs $4.35 cost. Cash $12.76. Account value $19.48, P/L -$1.54 (-7.3%) vs $21.02 (Jupiter prices moved within the minute). No sell, no switch: one copied buy, no closed follower losses, Red active. 20:00 check-in already sent at 20:05. Dawn GUI not reopened; the same-second copy shows the Red task is copying."
+      ],
+      "fills_note": "1 copied fill line(s) in today's log.",
+      "rpc": "https://api.mainnet-beta.solana.com",
+      "rpc_slot": 478754922,
+      "price_source": "https://lite-api.jup.ag/price/v3",
+      "source": "solana RPC + Jupiter lite v3"
     }
   ]
 }
