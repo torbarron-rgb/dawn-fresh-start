@@ -33,17 +33,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 16.864875,
-    "sol_price": 61.20956060290507,
-    "usdc_price": 0.9996884103620985,
-    "balance_usd": 17.109267,
-    "checked_at": "7 Dec 2026, 01:45 Madrid",
-    "checked_at_iso": "2026-12-07T01:45:09+01:00",
+    "sol_price": 61.25040186299453,
+    "usdc_price": 0.999786551150066,
+    "balance_usd": 17.111089,
+    "checked_at": "7 Dec 2026, 01:52 Madrid",
+    "checked_at_iso": "2026-12-07T01:52:26+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "7 Dec 2026, 01:45 Madrid",
+  "updated": "7 Dec 2026, 01:52 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 17.109267,
+    "cash_usd": 17.111089,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -51,18 +51,18 @@
         "symbol": "Malfoid",
         "name": "Female Draco Malfoy",
         "amount": 22406.111299,
-        "usd": 3.923455,
-        "change_24h": 0.7528,
+        "usd": 3.924897,
+        "change_24h": 0.7058,
         "icon": "https://static.datapi.jup.ag/token-icons/b53b0a0c00ad67ed61f66f67e23fe5d350e750d9e24d54f8474cafc57a626a13.webp",
         "url": "https://dexscreener.com/solana/6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga"
       }
     ],
     "empty": "No coins yet. Waiting for @its_phobia's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "7 Dec 2026, 01:45 Madrid"
+    "checked_at": "7 Dec 2026, 01:52 Madrid"
   },
   "positions": [],
-  "pl": 0.013086000000001263,
+  "pl": 0.013518000000001251,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -160,7 +160,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "7 Dec 2026, 01:45 Madrid",
+  "last_check": "7 Dec 2026, 01:52 Madrid",
   "last_fill": {
     "time": "6 Dec 00:41 Madrid",
     "side": "buy",
