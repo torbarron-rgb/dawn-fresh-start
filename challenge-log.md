@@ -475,4 +475,12 @@
 - 7 Dec 2026, 09:29 Madrid: cash $17.12, coins 1 ($3.82), value $20.93, P/L -0.09 (-0.4%). New fills: 0. Leader @its_phobia last tx 191m ago, last $100+ swap 6 Dec 20:20 Madrid. Scripted run.
 - 7 Dec 2026, 09:41 Madrid: cash $17.12, coins 1 ($3.82), value $20.94, P/L -0.08 (-0.4%). New fills: 0. Leader @its_phobia last tx 204m ago, last $100+ swap 6 Dec 20:20 Madrid. Scripted run.
 - 7 Dec 2026, 09:47 Madrid: cash $17.12, coins 1 ($3.82), value $20.93, P/L -0.09 (-0.4%). New fills: 0. Leader @its_phobia last tx 209m ago, last $100+ swap 6 Dec 20:20 Madrid. Scripted run.
-- 7 Dec 2026, 09:47 Madrid: cash $17.12, coins 1 ($3.82), value $20.94, P/L -0.08 (-0.4%). New fills: 32. Leader @its_phobia last tx 207m ago, last $100+ swap 6 Dec 20:20 Madrid. Scripted run.
+
+## Weekly trader review — 7 Dec 2026, ~10:20 Madrid
+- Live leader @its_phobia (since 5 Dec): follower closed trades 0; 1 open copy (Malfoid, cost ~$4.35, now ~$3.82–3.86). Account value ~$20.93 vs $21.02 baseline (−0.4%).
+- @its_phobia is not on any FOMO board in the latest FomoRadar snapshot (3 Dec); 7D +$6.8K, 30D −$15.9K → fails positive-30D and dropped off 7D top 50.
+- Candidates (FomoRadar trader pages): @kv4rl 7D +$1.01M, 30D +$1.32M, 70 trades, avg $45K (few large trades), verified Solana wallet, on-chain active today. Backup @leo 7D +$250K, 30D +$643K, active on-chain today.
+- Dawn vet of @kv4rl: realized 7d +$1.05M (#1), 30d +$851K (#1), all-time +$1.90M; 366 trades, last trade 2d ago; 24h −$320K. PASSED.
+- ACTION: paused @its_phobia task (Mirror Sells ON, not deleted; Malfoid stays open). Created @kv4rl task (33qkCrKgTSittYJrbJK3vK8inJ3gWU4zVCiGdYQytTUj): Solana only, $4/buy, Mirror Sells ON, 15% slippage, TP 50% at +100%, SL OFF, Dev Sell OFF, filters Trader Buy Min $100 / MC Min $50K / Liq Min $15K, MEV on. Dawn task list: 27 traders, only @kv4rl Live.
+- Size: 20% of ~$20.93 = $4.18 → stays $4.
+- Note: monitor.py now still watches LEADER=@its_phobia's wallet for "last tx" lines; update it to @kv4rl.

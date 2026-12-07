@@ -17,14 +17,17 @@
   ],
   "stop_loss_pct": 30,
   "trader": {
-    "handle": "@its_phobia",
+    "handle": "@kv4rl",
     "role": "live",
     "status": "Live",
     "role_text": "Copying live: $4 per buy, mirror sells on, only his $100+ buys of coins over $50K",
-    "live_since": "2026-12-05T10:36+01:00",
-    "wallet": "5S8izhtVDvrr25hHWWnrhQNDBJscmUhXfH1K2xUSMF6G",
-    "backups": [],
+    "live_since": "2026-12-07T10:20+01:00",
+    "wallet": "33qkCrKgTSittYJrbJK3vK8inJ3gWU4zVCiGdYQytTUj",
+    "backups": [
+      "@leo"
+    ],
     "previous": [
+      "@its_phobia (paused 7 Dec, off the 7D top 50, 30-day PnL \u2212$15.9K)",
       "@airtightfish (paused 5 Dec, 30-day realized \u2212$65K)",
       "@inyourwalls (paused 4 Dec, no buys since 3 Dec)",
       "@leo (paused 3 Dec, no trades since 30 Nov)"
@@ -33,17 +36,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 16.864875,
-    "sol_price": 62.69846655750781,
-    "usdc_price": 0.9997655675480177,
-    "balance_usd": 17.116641,
-    "checked_at": "7 Dec 2026, 09:47 Madrid",
-    "checked_at_iso": "2026-12-07T09:47:42+01:00",
+    "sol_price": 62.69036363057892,
+    "usdc_price": 0.9997853048661177,
+    "balance_usd": 17.116941,
+    "checked_at": "7 Dec 2026, 09:56 Madrid",
+    "checked_at_iso": "2026-12-07T09:56:49+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "7 Dec 2026, 09:47 Madrid",
+  "updated": "7 Dec 2026, 09:56 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 17.116641,
+    "cash_usd": 17.116941,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -52,14 +55,14 @@
         "name": "Female Draco Malfoy",
         "amount": 22406.111299,
         "usd": 3.818886,
-        "change_24h": 0.8246,
+        "change_24h": 0.2771,
         "icon": "https://static.datapi.jup.ag/token-icons/b53b0a0c00ad67ed61f66f67e23fe5d350e750d9e24d54f8474cafc57a626a13.webp",
         "url": "https://dexscreener.com/solana/6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga"
       }
     ],
-    "empty": "No coins yet. Waiting for @its_phobia's first buy.",
+    "empty": "No coins yet. Waiting for @kv4rl's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "7 Dec 2026, 09:47 Madrid"
+    "checked_at": "7 Dec 2026, 09:56 Madrid"
   },
   "positions": [],
   "pl": -0.08420900000000131,
