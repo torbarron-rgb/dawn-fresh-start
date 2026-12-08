@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -387,6 +387,209 @@ SCORECARD_CSS = """
 }
 """
 
+DASH_CSS = """
+/* ---------- Redesign: app-like dashboard ---------- */
+:root{
+  --bg:#07080c;--card:#12141b;--card2:#181b24;--ink:#f5f6f8;--mute:#9aa0ab;--mute2:#666c78;
+  --line:#232733;--up:#34d399;--dn:#fb7185;--blue:#60a5fa;--violet:#a78bfa;--pink:#f472b6;
+  --amber:#fbbf24;--teal:#2dd4bf;--orange:#fb923c;
+}
+body{
+  background:
+    radial-gradient(900px 520px at 8% -8%, rgba(56,189,248,.20), transparent 60%),
+    radial-gradient(800px 520px at 100% 0%, rgba(232,121,249,.16), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(52,211,153,.08), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+main{max-width:480px;margin:0 auto;padding:18px 16px 36px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 16px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-logo{
+  width:38px;height:38px;border-radius:13px;flex:none;
+  background:
+    radial-gradient(circle at 50% 58%, #fff 0 5px, transparent 6px),
+    linear-gradient(135deg,#38bdf8,#8b5cf6 55%,#ec4899);
+  box-shadow:0 6px 18px rgba(139,92,246,.35);
+}
+.brand-name{margin:0;font-size:19px;font-weight:780;letter-spacing:-.3px;line-height:1.1}
+.brand-sub{margin:2px 0 0;font-size:12px;color:var(--mute)}
+.live-pill{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;
+  color:#6ee7b7;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);
+  border-radius:99px;padding:6px 11px;
+}
+.live-pill i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.22)}
+.live-pill.off{color:var(--wait);background:rgba(232,194,122,.1);border-color:rgba(232,194,122,.3)}
+.live-pill.off i{background:var(--wait);box-shadow:none}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 60%),var(--card);
+  border:1px solid var(--line);border-radius:24px;padding:18px;margin:0;
+}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.sec-head h2,.card>h2{margin:0}
+h2{font-size:12px;font-weight:750;color:var(--mute);letter-spacing:.09em;text-transform:uppercase}
+.sec-note{font-size:12px;color:var(--mute2);font-weight:600}
+
+/* Hero */
+.hero-card{
+  position:relative;overflow:hidden;border-radius:28px;padding:22px 22px 18px;
+  background:
+    linear-gradient(140deg,rgba(56,189,248,.20),rgba(139,92,246,.18) 48%,rgba(236,72,153,.16)),
+    #12141d;
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 24px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.hero-glow{
+  position:absolute;right:-70px;top:-80px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(167,139,250,.45),transparent 68%);pointer-events:none;
+}
+.hero-card .kicker{position:relative;margin:0 0 10px;color:#c7d2fe}
+.hero-row{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.big{
+  font-size:60px;font-weight:800;letter-spacing:-2.4px;line-height:1;margin:0;
+  background:linear-gradient(180deg,#ffffff,#dbe4ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.profit-badge{
+  display:inline-flex;align-items:baseline;gap:6px;border-radius:99px;padding:7px 12px;
+  font-size:16px;font-weight:780;letter-spacing:-.2px;
+}
+.profit-badge small{font-size:13px;font-weight:750}
+.profit-badge.up{color:#6ee7b7;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.38)}
+.profit-badge.dn{color:#fda4af;background:rgba(251,113,133,.15);border:1px solid rgba(251,113,133,.38)}
+.profit-badge.flat{color:var(--mute);background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.hero-sub{position:relative;margin:12px 0 0;font-size:13px;color:#b8bfd1}
+.split{
+  position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;
+}
+.split-item{
+  display:flex;flex-direction:column;gap:3px;padding:10px 11px;border-radius:16px;
+  background:rgba(7,8,12,.38);border:1px solid rgba(255,255,255,.07);
+}
+.split-k{font-size:11px;font-weight:650;color:#aab2c5;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.split-item b{font-size:16px;font-weight:750;letter-spacing:-.2px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+.dot.cash{background:#34d399}.dot.coins{background:#a78bfa}.dot.dep{background:#fbbf24}
+.split-k .dot{margin-right:0}
+
+/* Chart */
+.legend{display:flex;gap:12px;font-size:11.5px;color:var(--mute);font-weight:600;white-space:nowrap;flex:none}
+.chart-card .sec-head h2{white-space:nowrap}
+.legend span{white-space:nowrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:3px}
+.lg-line{background:linear-gradient(90deg,#38bdf8,#e879f9)}
+.lg-base{background:repeating-linear-gradient(90deg,#fbbf24 0 4px,transparent 4px 7px)}
+.chart{width:100%;height:auto;display:block}
+.ch-grid{stroke:#232733;stroke-width:1}
+.ch-vgrid{stroke:#1c1f28;stroke-width:1}
+.ch-yl,.ch-xl{fill:#6b7280;font:11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.ch-line{fill:none;stroke:url(#chLine);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ch-area{fill:url(#chArea)}
+.ch-base{stroke:#fbbf24;stroke-width:1.3;stroke-dasharray:5 5;opacity:.85}
+.ch-base-t{fill:#fbbf24;font:600 11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.ch-peak{fill:#c4b5fd;stroke:#12141b;stroke-width:2}
+.ch-peak-t{fill:#c4b5fd;font:650 11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.ch-now{fill:#fff;stroke:#e879f9;stroke-width:2.5}
+.ch-now-halo{fill:#e879f9;opacity:.25}
+.ch-now-t{fill:#f4f5f6;font:750 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.chart-empty{color:var(--mute);font-size:14px;margin:0}
+
+/* Scorecard */
+.scorecard{background:linear-gradient(160deg,#171a26 0%,#12141b 60%)}
+.sc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sc-tile{background:#1a1d27}
+
+/* Holdings */
+.hold-list{display:flex;flex-direction:column;gap:10px}
+.hold-card{
+  display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:18px;
+  background:var(--card2);border:1px solid var(--line);text-decoration:none;color:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+a.hold-card:active{opacity:.85}
+.hold-icon{
+  width:42px;height:42px;border-radius:50%;flex:none;object-fit:cover;
+  background:#222633;border:2px solid rgba(255,255,255,.08);
+}
+.hold-icon.letter{display:flex;align-items:center;justify-content:center;font-weight:750;color:var(--mute)}
+.cash-icon{
+  display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#06281c;
+  background:linear-gradient(135deg,#6ee7b7,#34d399);border-color:transparent;
+}
+.hold-mid{flex:1;min-width:0}
+.hold-sym{font-size:16px;font-weight:720;letter-spacing:-.2px}
+.hold-name{margin:2px 0 0;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hold-right{flex:none;text-align:right}
+.hold-usd{font-size:17px;font-weight:760;letter-spacing:-.3px}
+.hold-cost{margin:3px 0 0;font-size:12px;color:var(--mute)}
+.hold-cost b{color:#d4d8e0;font-weight:650}
+.hold-pl{margin:1px 0 0;font-size:12.5px;font-weight:700}
+.holdings-card .wallet-link{margin:12px 0 0}
+
+/* Trader */
+.trader-card{background:linear-gradient(150deg,rgba(251,146,60,.12),rgba(244,114,182,.08) 55%,var(--card))}
+.trader-main{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:48px;height:48px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;
+  font-size:21px;font-weight:800;color:#fff;background:linear-gradient(135deg,#fb923c,#f472b6);
+  box-shadow:0 8px 20px rgba(244,114,182,.28);
+}
+.trader-name{font-size:21px;font-weight:780;letter-spacing:-.3px}
+.set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.set-chip{padding:10px 12px;border-radius:14px;background:rgba(7,8,12,.35);border:1px solid rgba(255,255,255,.07)}
+.set-k{margin:0 0 3px;font-size:11px;font-weight:650;color:var(--mute);letter-spacing:.03em}
+.set-v{margin:0;font-size:15px;font-weight:740}
+.set-chip:nth-child(1) .set-v{color:#fcd34d}
+.set-chip:nth-child(2) .set-v{color:#6ee7b7}
+.set-chip:nth-child(3) .set-v{color:#93c5fd}
+.set-chip:nth-child(4) .set-v{color:#d8b4fe}
+.trader-note{margin:12px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
+.tl-item{position:relative;display:flex;gap:14px;padding:0 0 16px 0}
+.tl-item:last-child{padding-bottom:2px}
+.tl-item::before{
+  content:"";position:absolute;left:6px;top:16px;bottom:-2px;width:2px;background:linear-gradient(#2c3140,#232733);
+}
+.tl-item:last-child::before{display:none}
+.tl-dot{
+  position:relative;z-index:1;flex:none;width:14px;height:14px;border-radius:50%;margin-top:4px;
+  border:3px solid #12141b;
+}
+.tl-item.buy .tl-dot{background:#60a5fa;box-shadow:0 0 0 2px rgba(96,165,250,.35)}
+.tl-item.sell .tl-dot{background:#fbbf24;box-shadow:0 0 0 2px rgba(251,191,36,.35)}
+.tl-body{flex:1;min-width:0;padding:10px 12px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.tl-row{display:flex;align-items:center;gap:8px}
+.tl-side{
+  flex:none;font-size:10.5px;font-weight:780;letter-spacing:.05em;text-transform:uppercase;border-radius:7px;padding:3px 7px;
+}
+.tl-item.buy .tl-side{color:#93c5fd;background:rgba(96,165,250,.14)}
+.tl-item.sell .tl-side{color:#fcd34d;background:rgba(251,191,36,.13)}
+.tl-sym{flex:1;font-size:15px;font-weight:720}
+.tl-usd{font-size:15px;font-weight:740}
+.tl-time{margin:4px 0 0;font-size:12px;color:var(--mute)}
+.tl-real{margin:5px 0 0;font-size:12.5px;font-weight:720}
+.tl-real span{color:var(--mute);font-weight:550}
+
+@media(min-width:480px){
+  .big{font-size:68px}
+}
+@media(min-width:920px){
+  main{max-width:1120px;padding:30px 28px 48px}
+  .layout{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+  .col{gap:18px}
+  .big{font-size:76px}
+  .hero-card{padding:28px 30px 24px}
+  .sc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+"""
+
 CSS = """
 :root{
   --bg:#0b0c0e;--card:#15171b;--ink:#f4f5f6;--mute:#8b9098;--mute2:#5c6169;
@@ -728,6 +931,27 @@ def refresh_copied_fills(data: dict) -> dict:
     return cache
 
 
+def position_book(trades: list[dict]) -> dict:
+    """Average-cost book per mint after replaying copied trades in time order.
+
+    Returns mint -> {"tokens": remaining token amount, "cost": remaining cost basis}.
+    """
+    book: dict[str, dict] = {}
+    for t in sorted(trades, key=lambda t: t["ts"]):
+        pos = book.setdefault(t["mint"], {"tokens": 0.0, "cost": 0.0})
+        if t["side"] == "buy":
+            pos["tokens"] += t["tokens"]
+            pos["cost"] += t["usd"]
+            continue
+        if pos["tokens"] <= 0:
+            continue
+        frac = min(1.0, t["tokens"] / pos["tokens"])
+        cost_sold = pos["cost"] * frac
+        pos["tokens"] = max(0.0, pos["tokens"] - t["tokens"])
+        pos["cost"] = max(0.0, pos["cost"] - cost_sold)
+    return book
+
+
 def copied_trades(cache: dict, data: dict) -> list[dict]:
     start_ts = fresh_start_dt(data).timestamp()
     sol_price = float((data.get("fallback") or {}).get("sol_price") or 0)
@@ -772,6 +996,95 @@ def copied_trades(cache: dict, data: dict) -> list[dict]:
         pos["tokens"] = max(0.0, pos["tokens"] - t["tokens"])
         pos["cost"] = max(0.0, pos["cost"] - cost_sold)
     return trades
+
+
+def value_chart_svg(series: list[tuple[datetime, float]], baseline: float, start: datetime,
+                    peak: float | None, peak_dt: datetime | None) -> str:
+    """Inline SVG of account value over time (challenge-log checks + current value)."""
+    if len(series) < 2:
+        return '<p class="chart-empty">Not enough logged checks for a chart yet.</p>'
+    W, H = 640.0, 230.0
+    L, R, T, B = 46.0, 14.0, 16.0, 30.0
+    t0 = start.timestamp()
+    t1 = max(series[-1][0].timestamp(), t0 + 3600)
+    vals = [v for _, v in series] + [baseline]
+    lo, hi = min(vals), max(vals)
+    span = max(hi - lo, 0.5)
+    lo -= span * 0.12
+    hi += span * 0.12
+
+    def X(ts: float) -> float:
+        return L + (ts - t0) / (t1 - t0) * (W - L - R)
+
+    def Y(v: float) -> float:
+        return T + (hi - v) / (hi - lo) * (H - T - B)
+
+    # Light smoothing is not applied: plot every logged check.
+    pts = [(X(dt.timestamp()), Y(v)) for dt, v in series]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    base_y = Y(baseline)
+    area = (f"M{pts[0][0]:.1f},{base_y:.1f} " + " ".join(f"L{x:.1f},{y:.1f}" for x, y in pts)
+            + f" L{pts[-1][0]:.1f},{base_y:.1f} Z")
+
+    # Y gridlines: nice step
+    import math
+    raw = (hi - lo) / 4
+    mag = 10 ** math.floor(math.log10(raw))
+    step = min((m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw), default=mag * 10)
+    grid = []
+    g = math.ceil(lo / step) * step
+    while g <= hi:
+        y = Y(g)
+        if abs(g - baseline) > step * 0.35:
+            grid.append(f'<line class="ch-grid" x1="{L}" y1="{y:.1f}" x2="{W - R}" y2="{y:.1f}"/>'
+                        f'<text class="ch-yl" x="{L - 7}" y="{y + 3.5:.1f}" text-anchor="end">${g:.0f}</text>')
+        g += step
+
+    # X labels: one per day at 00:00, plus start
+    xt = [f'<text class="ch-xl" x="{X(t0):.1f}" y="{H - 9}" text-anchor="start">{start.strftime("%-d %b")}</text>']
+    day = (start + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    while day.timestamp() < t1 - 6 * 3600:
+        x = X(day.timestamp())
+        xt.append(f'<line class="ch-vgrid" x1="{x:.1f}" y1="{T}" x2="{x:.1f}" y2="{H - B}"/>')
+        xt.append(f'<text class="ch-xl" x="{x:.1f}" y="{H - 9}" text-anchor="middle">{day.strftime("%-d %b")}</text>')
+        day += timedelta(days=1)
+
+    lx, ly = pts[-1]
+    last_v = series[-1][1]
+    peak_html = ""
+    if peak is not None and peak_dt is not None:
+        px, py = X(peak_dt.timestamp()), Y(peak)
+        near_now = abs(lx - px) < 150
+        # Keep the peak label clear of the "Now" label when the peak is recent.
+        if near_now and py <= ly:
+            tx, ty, anchor = px - 10, py - 8, "end"
+        elif near_now:
+            tx, ty, anchor = px - 10, py + 16, "end"
+        else:
+            anchor = "end" if px > W - 120 else "middle"
+            tx, ty = px, py - 9
+        peak_html = (f'<circle class="ch-peak" cx="{px:.1f}" cy="{py:.1f}" r="4"/>'
+                     f'<text class="ch-peak-t" x="{tx:.1f}" y="{ty:.1f}" '
+                     f'text-anchor="{anchor}">Peak ${peak:.2f}</text>')
+    last_html = (f'<circle class="ch-now-halo" cx="{lx:.1f}" cy="{ly:.1f}" r="9"/>'
+                 f'<circle class="ch-now" cx="{lx:.1f}" cy="{ly:.1f}" r="4.5"/>'
+                 f'<text class="ch-now-t" x="{lx - 10:.1f}" y="{ly + (18 if ly < T + 30 else -11):.1f}" '
+                 f'text-anchor="end">Now ${last_v:.2f}</text>')
+    base_lbl_y = base_y + 15
+    return f"""<svg class="chart" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Account value over time since {esc(start.strftime('%-d %b %H:%M'))} Madrid">
+<defs>
+<linearGradient id="chArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa" stop-opacity=".38"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+<linearGradient id="chLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#e879f9"/></linearGradient>
+</defs>
+{''.join(grid)}
+{''.join(xt)}
+<path class="ch-area" d="{area}"/>
+<line class="ch-base" x1="{L}" y1="{base_y:.1f}" x2="{W - R}" y2="{base_y:.1f}"/>
+<text class="ch-base-t" x="{L + 6}" y="{base_lbl_y:.1f}">Start ${baseline:.2f}</text>
+<polyline class="ch-line" points="{line}"/>
+{peak_html}
+{last_html}
+</svg>"""
 
 
 def _short_time(dt: datetime | None) -> str:
@@ -848,7 +1161,8 @@ def scorecard_html(sc: dict) -> str:
             for t in sells)
     else:
         realized_sub = "No sells yet"
-    days_txt = f"{sc['days']:.1f}"
+    import math
+    days_txt = f"{math.floor(sc['days'] * 10 + 1e-9) / 10:.1f}"
     status = sc["trader_status"]
     status_html = f'<span class="badge sc-badge">{esc(status)}</span>' if status else ""
 
@@ -884,20 +1198,15 @@ def scorecard_html(sc: dict) -> str:
             "</div>"
         )
 
+    # Current value, profit and the live trader live in the hero and trader cards,
+    # so the Scorecard grid only carries the head-to-head stats (no duplicates).
     tiles = "".join([
-        tile("Current value", money(sc["value"]),
-             f"Cash {money(sc['cash'])} + coins {money(sc['coins'])}", "", "a-blue", key="value"),
-        tile("Profit", Raw(f"{esc(signed_money(sc['profit']))}<small>{esc(signed_pct(sc['profit_pct']))}</small>"),
-             f"Vs {money(sc['deposited'])} deposited", _tone(sc["profit"]), "a-green", key="profit"),
         tile("Peak value", money(sc["peak"]) if sc["peak"] is not None else "—", peak_sub, "", "a-violet"),
         tile("Max drawdown", mdd_val, mdd_sub, mdd_cls, "a-red", sub_html=mdd_sub_html),
         tile("Copied trades", str(n), trades_sub, "", "a-amber"),
         tile("Realized P/L", signed_money(sc["realized"]) if sells else "$0.00", realized_sub,
              _tone(sc["realized"]) if sells else "", "a-teal"),
         tile("Days running", Raw(f"{esc(days_txt)}<small>days</small>"), f"Since {start_txt} Madrid", "", "a-pink"),
-        (f'<div class="sc-tile a-orange"><p class="sc-k">Live trader</p>'
-         f'<div class="sc-v sc-trader">{esc(sc["trader_handle"])}</div>'
-         f'<p class="sc-s">{status_html}</p></div>'),
     ])
     return f"""<section class="card scorecard" id="scorecard">
     <div class="sc-head">
@@ -906,14 +1215,151 @@ def scorecard_html(sc: dict) -> str:
     </div>
     <p class="sub">Since fresh start {esc(start_txt)} Madrid. Deposits don’t count as profit.</p>
     <div class="sc-grid">{tiles}</div>
-    <div class="sc-trades">
-      <p class="lbl">Copied trades since start</p>
-      <ul>{trades_html}</ul>
-    </div>
-    <p class="sc-note">Value = cash + coins. Peak and max drawdown from {sc["log_points"]} logged checks. Trades read from the wallet on-chain.</p>
+    <p class="sc-note">Head-to-head stats since the fresh start. Value = cash + coins; deposits never count as profit. Peak and max drawdown from {sc["log_points"]} logged checks.</p>
   </section>"""
 
 
+
+
+def _icon_html(coin: dict, cls: str = "hold-icon") -> str:
+    icon = coin.get("icon") or ""
+    if icon:
+        return f'<img class="{cls}" alt="" src="{esc(icon)}">'
+    letter = esc((coin.get("symbol") or "?")[:1].upper())
+    return f'<span class="{cls} letter">{letter}</span>'
+
+
+def coin_cost_basis(coin: dict, book: dict) -> float | None:
+    """Remaining average-cost basis for the tokens currently held (pro-rata if amounts differ)."""
+    pos = book.get(coin.get("mint") or "")
+    if not pos or pos.get("tokens", 0) <= 0:
+        return None
+    held = float(coin.get("amount") or 0)
+    if held <= 0:
+        return None
+    frac = min(1.0, held / pos["tokens"])
+    return pos["cost"] * frac
+
+
+def holdings_html(data: dict, book: dict) -> str:
+    holdings = data.get("holdings") or {}
+    coins = holdings.get("coins") or []
+    cash = float(holdings.get("cash_usd") if holdings.get("cash_usd") is not None else
+                 (data.get("fallback") or {}).get("balance_usd") or 0)
+    rows = [
+        '<div class="hold-card cash">'
+        '<span class="hold-icon cash-icon">$</span>'
+        '<div class="hold-mid"><div class="hold-sym">Cash</div><p class="hold-name">USDC + SOL</p></div>'
+        f'<div class="hold-right"><div class="hold-usd" id="cash-usd">{esc(money(cash))}</div></div>'
+        "</div>"
+    ]
+    if not coins:
+        empty = holdings.get("empty") or "No coins yet."
+        rows.append(f'<p class="coins-empty">{esc(empty)}</p>')
+    for c in coins:
+        symbol = c.get("symbol") or "Token"
+        name = c.get("name") or ""
+        name_html = f'<p class="hold-name">{esc(name)}</p>' if name and name.casefold() != symbol.casefold() else ""
+        usd = float(c.get("usd") or 0)
+        cost = coin_cost_basis(c, book)
+        mint = esc(c.get("mint") or "")
+        if cost is not None and cost > 0:
+            diff = usd - cost
+            pct = diff / cost * 100
+            cost_html = (f'<p class="hold-cost">Cost <b>{esc(_cost_txt(cost))}</b></p>'
+                         f'<p class="hold-pl{_tone(diff)}" data-cost="{cost:.6f}">'
+                         f'{esc(signed_money(diff))} ({esc(signed_pct(pct))})</p>')
+        else:
+            cost_html = '<p class="hold-cost">Cost not recorded</p>'
+        href = c.get("url") or f"https://dexscreener.com/solana/{c.get('mint') or ''}"
+        rows.append(
+            f'<a class="hold-card" data-mint="{mint}" href="{esc(href)}" target="_blank" rel="noopener noreferrer">'
+            f'{_icon_html(c)}'
+            f'<div class="hold-mid"><div class="hold-sym">{esc(symbol)}</div>{name_html}</div>'
+            f'<div class="hold-right"><div class="hold-usd">{esc(money(usd))}</div>{cost_html}</div>'
+            "</a>"
+        )
+    return ('<div class="hold-list">' + rows[0]
+            + '<div class="hold-coins" id="coins-list">' + "".join(rows[1:]) + "</div></div>")
+
+
+def trader_settings(trader: dict) -> list[tuple[str, str]]:
+    """Short setting chips parsed from the trader's role text (only what it states)."""
+    text = trader.get("role_text") or ""
+    chips: list[tuple[str, str]] = []
+    m = re.search(r"\$(\d+(?:\.\d+)?) per buy", text)
+    if m:
+        chips.append(("Per copied buy", f"${m.group(1)}"))
+    if re.search(r"mirror sells", text, re.I):
+        chips.append(("Mirror sells", "On"))
+    tps = re.findall(r"(\d+(?:\.\d+)?)% (at|of the rest at) \+(\d+(?:\.\d+)?)%", text)
+    for portion, kind, level in tps:
+        suffix = " of the rest" if "rest" in kind else ""
+        chips.append((f"Take profit +{level}%", f"Sell {portion}%{suffix}"))
+    m = re.search(r"SL OFF|stop[- ]loss off", text, re.I)
+    if m:
+        chips.append(("Stop-loss", "Off"))
+    return chips
+
+
+def trader_card_html(data: dict) -> str:
+    trader = data.get("trader") or {}
+    handle = trader.get("handle") or "—"
+    status = trader.get("status") or ""
+    live = status.lower() == "live"
+    chips = trader_settings(trader)
+    chips_html = "".join(
+        f'<div class="set-chip"><p class="set-k">{esc(k)}</p><p class="set-v">{esc(v)}</p></div>' for k, v in chips
+    )
+    since = ""
+    if trader.get("live_since"):
+        try:
+            dt = datetime.fromisoformat(trader["live_since"]).astimezone(TZ)
+            since = f"Copying since {dt.strftime('%-d %b, %H:%M')} Madrid"
+        except ValueError:
+            since = ""
+    vetted = ""
+    text = trader.get("role_text") or ""
+    m = re.search(r"Vetted .*", text)
+    if m:
+        vetted = m.group(0)
+    initial = esc((re.sub(r"^@", "", handle)[:1] or "?").upper())
+    return f"""<section class="card trader-card">
+      <div class="sec-head"><h2>Live trader</h2>{f'<span class="live-pill{"" if live else " off"}"><i></i>{esc(status)}</span>' if status else ""}</div>
+      <div class="trader-main">
+        <span class="avatar">{initial}</span>
+        <div><div class="trader-name">{esc(handle)}</div><p class="sub">{esc(since)}</p></div>
+      </div>
+      {f'<div class="set-grid">{chips_html}</div>' if chips_html else ""}
+      {f'<p class="trader-note">{esc(vetted)}</p>' if vetted else ""}
+    </section>"""
+
+
+def timeline_html(trades: list[dict]) -> str:
+    if not trades:
+        return '<p class="coins-empty">No copied trades since the fresh start.</p>'
+    items = []
+    for t in trades:
+        when = datetime.fromtimestamp(t["ts"], TZ)
+        if t["side"] == "buy":
+            side_txt, cls = "Buy", "buy"
+        else:
+            side_txt, cls = ("Partial sell" if t.get("partial") else "Sell"), "sell"
+        realized = ""
+        if t.get("realized") is not None:
+            realized = (f'<p class="tl-real{_tone(t["realized"])}">{esc(signed_money(t["realized"]))} realized'
+                        f' <span>· cost {_cost_txt(t["cost_basis"])}</span></p>')
+        items.append(
+            f'<li class="tl-item {cls}">'
+            f'<span class="tl-dot"></span>'
+            f'<div class="tl-body">'
+            f'<div class="tl-row"><span class="tl-side">{esc(side_txt)}</span><span class="tl-sym">{esc(t["sym"])}</span>'
+            f'<span class="tl-usd">{esc(money(t["usd"]))}</span></div>'
+            f'<p class="tl-time">{esc(when.strftime("%-d %b, %H:%M"))} Madrid</p>'
+            f"{realized}"
+            "</div></li>"
+        )
+    return '<ol class="timeline">' + "".join(items) + "</ol>"
 
 
 def render_html(data: dict, ver: str) -> str:
@@ -988,8 +1434,34 @@ def render_html(data: dict, ver: str) -> str:
         "token_accounts": data.get("token_accounts") or [],
         "usdc_ata": USDC_ATA,
     }
-    baked = json.dumps(payload, separators=(",", ":"))
     scorecard = data.get("_scorecard") or compute_scorecard(data, _load_fills_cache())
+    book = position_book(scorecard["trades"])
+    acct_value, cash_part, coins_part = account_value(data)
+    sc_start_short = scorecard["start"].strftime("%-d %b, %H:%M")
+    trader_status = (data.get("trader") or {}).get("status") or ""
+    trader_live = trader_status.lower() == "live"
+    if has_baseline:
+        badge_cls = "up" if pnl > 0.005 else "dn" if pnl < -0.005 else "flat"
+        badge_txt = signed_money(pnl)
+        badge_pct = signed_pct(pct)
+        hero_sub = f"Profit vs {money(deposited)} deposited · deposits don’t count as profit"
+    else:
+        badge_cls, badge_txt, badge_pct = "flat", "—", ""
+        hero_sub = "Profit starts after the first deposit."
+    chart_series = log_value_series(scorecard["start"])
+    chart_series.append((now_madrid(), acct_value))
+    chart_series.sort(key=lambda r: r[0])
+    chart_html = value_chart_svg(chart_series, deposited, scorecard["start"], scorecard["peak"], scorecard["peak_dt"])
+    n_tr = len(scorecard["trades"])
+    trades_note = (f"{n_tr} since start · {scorecard['buys']} buy{'s' if scorecard['buys'] != 1 else ''}, "
+                   f"{scorecard['sells']} sell{'s' if scorecard['sells'] != 1 else ''}")
+    payload["cost_by_mint"] = {
+        m: round(p["cost"], 6) for m, p in book.items() if p.get("tokens", 0) > 0
+    }
+    payload["tokens_by_mint"] = {
+        m: p["tokens"] for m, p in book.items() if p.get("tokens", 0) > 0
+    }
+    baked = json.dumps(payload, separators=(",", ":"))
 
     return f"""<!doctype html>
 <html lang="en">
@@ -1002,78 +1474,68 @@ def render_html(data: dict, ver: str) -> str:
 <meta name="description" content="A simple tracker for a fresh start on 3 Dec 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315171b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f4f5f6'/%3E%3C/svg%3E">
 <style>{CSS}
-{SCORECARD_CSS}</style>
+{SCORECARD_CSS}
+{DASH_CSS}</style>
 </head>
 <body>
 <main>
-  <p class="kicker">Balance</p>
-  <section class="hero">
-    <div class="big" id="total">{esc(money(balance))}</div>
-    <p class="{status_cls}" id="status">{esc(status)}</p>
-    <p class="fresh">{esc(data.get("fresh_start_label") or "Fresh start: 3 Dec 2026")}</p>
-  </section>
-
-  <section class="card" id="coins-card">
-    <h2>Your coins</h2>
-    <div class="coin cash">
-      <div class="coin-sym">{esc(cash_label)}</div>
-      <div class="coin-usd" id="cash-usd">{esc(money(cash))}</div>
-    </div>
-    <div id="coins-list">
-      {coins_list_html(data)}
-    </div>
-  </section>
-  <a class="wallet-link" href="{esc(solscan)}" target="_blank" rel="noopener noreferrer">View wallet on Solscan</a>
-
-  <section class="card">
-    <h2>Since restart</h2>
-    <div class="{pnl_cls}" id="pnl">{esc(pnl_txt)}</div>
-    <p class="sub" id="pnl-sub">{esc(pnl_sub)}</p>
-  </section>
-
-  {scorecard_html(scorecard)}
-
-  <section class="card">
-    <h2>The Rules</h2>
-    <ul class="rules">
-      <li>Trades $20+ so fees stay tiny.</li>
-      <li>Copy one careful trader, test small first.</li>
-      <li>Max 20% in any one coin.</li>
-      <li>No brand-new coins.</li>
-      <li>Pause everything at −30%.</li>
-      <li>Never chase losses.</li>
-      <li>Only money you’re OK losing.</li>
-    </ul>
-  </section>
-
-  <section class="card">
-    <h2>The trader</h2>
-    <div class="trader-row">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true"></span>
       <div>
-        <div class="trader-name">{esc(trader.get("handle") or "@leo")}</div>
-        <p class="sub" id="trader-role">{esc(trader.get("role_text") or "Candidate, not live yet")}</p>
+        <p class="brand-name">Dawn</p>
+        <p class="brand-sub">Copy-trading challenge</p>
       </div>
-      <span class="badge" id="trader-status">{esc(trader.get("status") or "Not started")}</span>
     </div>
-    <div class="backups">
-      <p class="lbl">Backups</p>
-      <p>{esc(backups)}</p>
-    </div>
-  </section>
+    <span class="live-pill{"" if trader_live else " off"}"><i></i>{esc(trader_status or "No trader")}</span>
+  </header>
 
-  <section class="card">
-    <h2>Stop-loss</h2>
-    <div class="{meter_cls}" id="meter" role="img" aria-label="{esc(meter_aria)}">
-      <div class="track">
-        <i id="fill" style="width:{fill_w}"></i>
-        <span class="tick" id="tick" style="left:{tick_left}"></span>
-      </div>
-      <div class="meter-labels">
-        <span id="meter-left">{esc(meter_left)}</span>
-        <span class="right" id="meter-right">{esc(meter_right)}</span>
-      </div>
+  <div class="layout">
+    <div class="col col-main">
+      <section class="hero-card">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <p class="kicker">Account value · cash + coins</p>
+        <div class="hero-row">
+          <div class="big" id="total">{esc(money(acct_value))}</div>
+          <div class="profit-badge {badge_cls}" id="hero-badge">
+            <span id="hero-profit">{esc(badge_txt)}</span>
+            <small id="hero-profit-pct">{esc(badge_pct)}</small>
+          </div>
+        </div>
+        <p class="hero-sub" id="hero-sub">{esc(hero_sub)}</p>
+        <div class="split">
+          <div class="split-item"><span class="dot cash"></span><span class="split-k">Cash</span><b id="hero-cash">{esc(money(cash_part))}</b></div>
+          <div class="split-item"><span class="dot coins"></span><span class="split-k">Coins</span><b id="hero-coins">{esc(money(coins_part))}</b></div>
+          <div class="split-item"><span class="dot dep"></span><span class="split-k">Deposited</span><b>{esc(money(deposited))}</b></div>
+        </div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="sec-head">
+          <h2>Value over time</h2>
+          <div class="legend"><span><i class="lg-line"></i>Account value</span><span><i class="lg-base"></i>Start {esc(money(deposited))}</span></div>
+        </div>
+        {chart_html}
+      </section>
+
+      {scorecard_html(scorecard)}
     </div>
-  </section>
+
+    <div class="col col-side">
+      <section class="card holdings-card">
+        <div class="sec-head"><h2>Holdings</h2><span class="sec-note">Value vs cost</span></div>
+        {holdings_html(data, book)}
+        <a class="wallet-link" href="{esc(solscan)}" target="_blank" rel="noopener noreferrer">View wallet on Solscan ↗</a>
+      </section>
+
+      {trader_card_html(data)}
+
+      <section class="card timeline-card">
+        <div class="sec-head"><h2>Copied trades</h2><span class="sec-note">{esc(trades_note)}</span></div>
+        {timeline_html(scorecard["trades"])}
+      </section>
+    </div>
+  </div>
 
   <p class="foot" id="upd">Updated {esc(data.get("updated") or "")}</p>
 </main>
@@ -1133,6 +1595,23 @@ APP_JS = """
     }
   }
 
+  function costTxt(n) {
+    var txt = n.toFixed(3);
+    if (txt.charAt(txt.length - 1) === "0") txt = txt.slice(0, -1);
+    return "$" + txt;
+  }
+
+  function coinCost(state, c) {
+    var costs = state.cost_by_mint || {};
+    var toks = state.tokens_by_mint || {};
+    var cost = Number(costs[c.mint]);
+    var bookTok = Number(toks[c.mint]);
+    if (!isFinite(cost) || cost <= 0 || !isFinite(bookTok) || bookTok <= 0) return null;
+    var held = Number(c.amount);
+    var frac = isFinite(held) && held > 0 ? Math.min(1, held / bookTok) : 1;
+    return cost * frac;
+  }
+
   function renderCoins(state) {
     var list = $("coins-list");
     if (!list) return;
@@ -1142,60 +1621,70 @@ APP_JS = """
     if (!coins.length) {
       var p = document.createElement("p");
       p.className = "coins-empty";
-      p.textContent = holdings.empty || state.coins_empty || "No coins yet. Waiting for the trader's first buy.";
+      p.textContent = holdings.empty || state.coins_empty || "No coins yet.";
       list.appendChild(p);
       return;
     }
     coins.forEach(function (c) {
       var a = document.createElement("a");
-      a.className = "coin";
+      a.className = "hold-card";
       a.href = c.url || ("https://dexscreener.com/solana/" + c.mint);
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-
-      var left = document.createElement("div");
-      left.className = "coin-left";
       if (c.icon) {
         var img = document.createElement("img");
-        img.className = "coin-icon";
+        img.className = "hold-icon";
         img.alt = "";
         img.src = c.icon;
         img.addEventListener("error", function () { img.remove(); });
-        left.appendChild(img);
+        a.appendChild(img);
       } else {
         var letter = document.createElement("span");
-        letter.className = "coin-icon letter";
+        letter.className = "hold-icon letter";
         letter.textContent = ((c.symbol || "?").charAt(0) || "?").toUpperCase();
-        left.appendChild(letter);
+        a.appendChild(letter);
       }
-      var text = document.createElement("div");
+      var mid = document.createElement("div");
+      mid.className = "hold-mid";
       var sym = document.createElement("div");
-      sym.className = "coin-sym";
+      sym.className = "hold-sym";
       sym.textContent = c.symbol || "Token";
-      text.appendChild(sym);
+      mid.appendChild(sym);
       if (c.name && String(c.name).toLowerCase() !== String(c.symbol || "").toLowerCase()) {
         var nm = document.createElement("p");
-        nm.className = "coin-name";
+        nm.className = "hold-name";
         nm.textContent = c.name;
-        text.appendChild(nm);
+        mid.appendChild(nm);
       }
-      left.appendChild(text);
+      a.appendChild(mid);
 
       var right = document.createElement("div");
-      right.className = "coin-right";
-      var usd = document.createElement("div");
-      usd.className = "coin-usd";
-      usd.textContent = money(Number(c.usd) || 0);
-      right.appendChild(usd);
-      if (c.change_24h != null && isFinite(Number(c.change_24h))) {
-        var n = Number(c.change_24h);
-        var chg = document.createElement("div");
-        chg.className = n > 0.05 ? "coin-chg up" : (n < -0.05 ? "coin-chg dn" : "coin-chg");
-        chg.textContent = fmtChg(n);
-        right.appendChild(chg);
+      right.className = "hold-right";
+      var usdEl = document.createElement("div");
+      usdEl.className = "hold-usd";
+      var usd = Number(c.usd) || 0;
+      usdEl.textContent = money(usd);
+      right.appendChild(usdEl);
+      var cost = coinCost(state, c);
+      if (cost != null) {
+        var costP = document.createElement("p");
+        costP.className = "hold-cost";
+        costP.appendChild(document.createTextNode("Cost "));
+        var b = document.createElement("b");
+        b.textContent = costTxt(cost);
+        costP.appendChild(b);
+        right.appendChild(costP);
+        var diff = usd - cost;
+        var pl = document.createElement("p");
+        pl.className = "hold-pl" + (diff > 0.005 ? " up" : (diff < -0.005 ? " dn" : ""));
+        pl.textContent = signedMoney(diff) + " (" + signedPct(diff / cost * 100) + ")";
+        right.appendChild(pl);
+      } else {
+        var nc = document.createElement("p");
+        nc.className = "hold-cost";
+        nc.textContent = "Cost not recorded";
+        right.appendChild(nc);
       }
-
-      a.appendChild(left);
       a.appendChild(right);
       list.appendChild(a);
     });
@@ -1244,6 +1733,16 @@ APP_JS = """
       else pnl.className = "pnl-val mute";
     }
     if (sub) sub.textContent = "Vs " + money(deposited) + " deposited. Deposits don\\u2019t count as profit.";
+    var heroBadge = $("hero-badge");
+    var heroProfit = $("hero-profit");
+    var heroPct = $("hero-profit-pct");
+    var heroCash = $("hero-cash");
+    var heroCoins = $("hero-coins");
+    if (heroProfit) heroProfit.textContent = signedMoney(diff);
+    if (heroPct) heroPct.textContent = signedPct(pct);
+    if (heroBadge) heroBadge.className = "profit-badge " + (diff > 0.005 ? "up" : (diff < -0.005 ? "dn" : "flat"));
+    if (heroCash) heroCash.textContent = money(cashBal);
+    if (heroCoins) heroCoins.textContent = money(coins);
     var scValue = $("sc-value");
     var scValueSub = $("sc-value-sub");
     var scProfit = $("sc-profit");
@@ -1272,7 +1771,7 @@ APP_JS = """
     var upd = $("upd");
     var cash = $("cash-usd");
 
-    if (total) total.textContent = money(bal);
+    if (total) total.textContent = money(bal + coinsUsd(state));
     if (status) {
       status.textContent = waiting ? "Waiting for funds" : "USDC + SOL";
       status.className = waiting ? "status wait" : "status";

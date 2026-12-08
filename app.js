@@ -46,6 +46,23 @@
     }
   }
 
+  function costTxt(n) {
+    var txt = n.toFixed(3);
+    if (txt.charAt(txt.length - 1) === "0") txt = txt.slice(0, -1);
+    return "$" + txt;
+  }
+
+  function coinCost(state, c) {
+    var costs = state.cost_by_mint || {};
+    var toks = state.tokens_by_mint || {};
+    var cost = Number(costs[c.mint]);
+    var bookTok = Number(toks[c.mint]);
+    if (!isFinite(cost) || cost <= 0 || !isFinite(bookTok) || bookTok <= 0) return null;
+    var held = Number(c.amount);
+    var frac = isFinite(held) && held > 0 ? Math.min(1, held / bookTok) : 1;
+    return cost * frac;
+  }
+
   function renderCoins(state) {
     var list = $("coins-list");
     if (!list) return;
@@ -55,60 +72,70 @@
     if (!coins.length) {
       var p = document.createElement("p");
       p.className = "coins-empty";
-      p.textContent = holdings.empty || state.coins_empty || "No coins yet. Waiting for the trader's first buy.";
+      p.textContent = holdings.empty || state.coins_empty || "No coins yet.";
       list.appendChild(p);
       return;
     }
     coins.forEach(function (c) {
       var a = document.createElement("a");
-      a.className = "coin";
+      a.className = "hold-card";
       a.href = c.url || ("https://dexscreener.com/solana/" + c.mint);
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-
-      var left = document.createElement("div");
-      left.className = "coin-left";
       if (c.icon) {
         var img = document.createElement("img");
-        img.className = "coin-icon";
+        img.className = "hold-icon";
         img.alt = "";
         img.src = c.icon;
         img.addEventListener("error", function () { img.remove(); });
-        left.appendChild(img);
+        a.appendChild(img);
       } else {
         var letter = document.createElement("span");
-        letter.className = "coin-icon letter";
+        letter.className = "hold-icon letter";
         letter.textContent = ((c.symbol || "?").charAt(0) || "?").toUpperCase();
-        left.appendChild(letter);
+        a.appendChild(letter);
       }
-      var text = document.createElement("div");
+      var mid = document.createElement("div");
+      mid.className = "hold-mid";
       var sym = document.createElement("div");
-      sym.className = "coin-sym";
+      sym.className = "hold-sym";
       sym.textContent = c.symbol || "Token";
-      text.appendChild(sym);
+      mid.appendChild(sym);
       if (c.name && String(c.name).toLowerCase() !== String(c.symbol || "").toLowerCase()) {
         var nm = document.createElement("p");
-        nm.className = "coin-name";
+        nm.className = "hold-name";
         nm.textContent = c.name;
-        text.appendChild(nm);
+        mid.appendChild(nm);
       }
-      left.appendChild(text);
+      a.appendChild(mid);
 
       var right = document.createElement("div");
-      right.className = "coin-right";
-      var usd = document.createElement("div");
-      usd.className = "coin-usd";
-      usd.textContent = money(Number(c.usd) || 0);
-      right.appendChild(usd);
-      if (c.change_24h != null && isFinite(Number(c.change_24h))) {
-        var n = Number(c.change_24h);
-        var chg = document.createElement("div");
-        chg.className = n > 0.05 ? "coin-chg up" : (n < -0.05 ? "coin-chg dn" : "coin-chg");
-        chg.textContent = fmtChg(n);
-        right.appendChild(chg);
+      right.className = "hold-right";
+      var usdEl = document.createElement("div");
+      usdEl.className = "hold-usd";
+      var usd = Number(c.usd) || 0;
+      usdEl.textContent = money(usd);
+      right.appendChild(usdEl);
+      var cost = coinCost(state, c);
+      if (cost != null) {
+        var costP = document.createElement("p");
+        costP.className = "hold-cost";
+        costP.appendChild(document.createTextNode("Cost "));
+        var b = document.createElement("b");
+        b.textContent = costTxt(cost);
+        costP.appendChild(b);
+        right.appendChild(costP);
+        var diff = usd - cost;
+        var pl = document.createElement("p");
+        pl.className = "hold-pl" + (diff > 0.005 ? " up" : (diff < -0.005 ? " dn" : ""));
+        pl.textContent = signedMoney(diff) + " (" + signedPct(diff / cost * 100) + ")";
+        right.appendChild(pl);
+      } else {
+        var nc = document.createElement("p");
+        nc.className = "hold-cost";
+        nc.textContent = "Cost not recorded";
+        right.appendChild(nc);
       }
-
-      a.appendChild(left);
       a.appendChild(right);
       list.appendChild(a);
     });
@@ -157,6 +184,16 @@
       else pnl.className = "pnl-val mute";
     }
     if (sub) sub.textContent = "Vs " + money(deposited) + " deposited. Deposits don\u2019t count as profit.";
+    var heroBadge = $("hero-badge");
+    var heroProfit = $("hero-profit");
+    var heroPct = $("hero-profit-pct");
+    var heroCash = $("hero-cash");
+    var heroCoins = $("hero-coins");
+    if (heroProfit) heroProfit.textContent = signedMoney(diff);
+    if (heroPct) heroPct.textContent = signedPct(pct);
+    if (heroBadge) heroBadge.className = "profit-badge " + (diff > 0.005 ? "up" : (diff < -0.005 ? "dn" : "flat"));
+    if (heroCash) heroCash.textContent = money(cashBal);
+    if (heroCoins) heroCoins.textContent = money(coins);
     var scValue = $("sc-value");
     var scValueSub = $("sc-value-sub");
     var scProfit = $("sc-profit");
@@ -185,7 +222,7 @@
     var upd = $("upd");
     var cash = $("cash-usd");
 
-    if (total) total.textContent = money(bal);
+    if (total) total.textContent = money(bal + coinsUsd(state));
     if (status) {
       status.textContent = waiting ? "Waiting for funds" : "USDC + SOL";
       status.className = waiting ? "status wait" : "status";
