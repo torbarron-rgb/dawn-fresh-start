@@ -832,8 +832,8 @@ def scorecard_html(sc: dict) -> str:
     mdd = sc["mdd"]
     if mdd["pct"] > 0:
         mdd_val = f"−{mdd['pct']:.1f}%"
-        mdd_sub = (f"−${mdd['usd']:.2f} from ${mdd['peak']:.2f} ({_short_time(mdd['peak_dt'])})"
-                   f"<br>to ${mdd['trough']:.2f} ({_short_time(mdd['trough_dt'])}) Madrid")
+        mdd_sub = (f"−${mdd['usd']:.2f} drop<br>from ${mdd['peak']:.2f} ({_short_time(mdd['peak_dt'])})"
+                   f"<br>to ${mdd['trough']:.2f} ({_short_time(mdd['trough_dt'])})")
         mdd_sub_html = True
         mdd_cls = " dn"
     else:
