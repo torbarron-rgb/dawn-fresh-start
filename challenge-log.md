@@ -655,3 +655,4 @@
 - 8 Dec 2026, 10:26 Madrid: cash $12.76, coins 2 ($8.22), value $20.98, P/L -0.04 (-0.2%). New fills: 0. Leader none last tx 25m ago, last $100+ swap 8 Dec 10:01 Madrid. Scripted run.
 - 8 Dec 2026, 10:33 Madrid: cash $12.76, coins 2 ($8.64), value $21.39, P/L +0.37 (+1.8%). New fills: 0. Leader none last tx 3m ago, last $100+ swap 8 Dec 10:01 Madrid. Scripted run.
 - 8 Dec 2026, 10:42 Madrid: cash $12.76, coins 2 ($8.65), value $21.40, P/L +0.38 (+1.8%). New fills: 0. Leader none last tx 12m ago, last $100+ swap 8 Dec 10:01 Madrid. Scripted run.
+- 8 Dec 2026, 10:54 Madrid: cash $12.76, coins 2 ($9.41), value $22.17, P/L +1.15 (+5.5%). New fills: 0. Leader none last tx 24m ago, last $100+ swap 8 Dec 10:01 Madrid. Scripted run.
