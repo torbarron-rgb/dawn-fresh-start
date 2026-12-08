@@ -872,21 +872,23 @@ def scorecard_html(sc: dict) -> str:
     trades_html = ("".join(rows) if rows else
                    '<li class="sc-trade empty">No copied trades since the fresh start.</li>')
 
-    def tile(label, value, sub, cls="", accent="", sub_html=False):
+    def tile(label, value, sub, cls="", accent="", sub_html=False, key=""):
         sub_out = sub if sub_html else esc(sub)
+        vid = f' id="sc-{key}"' if key else ""
+        sid = f' id="sc-{key}-sub"' if key else ""
         return (
             f'<div class="sc-tile {accent}">'
             f'<p class="sc-k">{esc(label)}</p>'
-            f'<div class="sc-v{cls}">{value if isinstance(value, Raw) else esc(value)}</div>'
-            f'<p class="sc-s">{sub_out}</p>'
+            f'<div class="sc-v{cls}"{vid}>{value if isinstance(value, Raw) else esc(value)}</div>'
+            f'<p class="sc-s"{sid}>{sub_out}</p>'
             "</div>"
         )
 
     tiles = "".join([
         tile("Current value", money(sc["value"]),
-             f"Cash {money(sc['cash'])} + coins {money(sc['coins'])}", "", "a-blue"),
+             f"Cash {money(sc['cash'])} + coins {money(sc['coins'])}", "", "a-blue", key="value"),
         tile("Profit", Raw(f"{esc(signed_money(sc['profit']))}<small>{esc(signed_pct(sc['profit_pct']))}</small>"),
-             f"Vs {money(sc['deposited'])} deposited", _tone(sc["profit"]), "a-green"),
+             f"Vs {money(sc['deposited'])} deposited", _tone(sc["profit"]), "a-green", key="profit"),
         tile("Peak value", money(sc["peak"]) if sc["peak"] is not None else "—", peak_sub, "", "a-violet"),
         tile("Max drawdown", mdd_val, mdd_sub, mdd_cls, "a-red", sub_html=mdd_sub_html),
         tile("Copied trades", str(n), trades_sub, "", "a-amber"),
@@ -922,6 +924,8 @@ def render_html(data: dict, ver: str) -> str:
     status_cls = "status wait" if waiting else "status"
     deposited = float(data.get("deposited_total") or 0)
     has_baseline = deposited > 0 and data.get("baseline_deposit") is not None
+    # "Since restart" uses the same account value as the Scorecard: cash + coins.
+    acct_value = account_value(data)[0]
     if not has_baseline:
         pnl_txt = "—"
         pnl_cls = "pnl-val mute"
@@ -933,7 +937,7 @@ def render_html(data: dict, ver: str) -> str:
         tick_left = "70%"
         fill_w = "0"
     else:
-        pnl = balance - deposited
+        pnl = acct_value - deposited
         pct = (pnl / deposited * 100) if deposited else 0
         sign = "+" if pnl > 0 else ""
         pnl_txt = f"{sign}{money(pnl)}"
@@ -1197,13 +1201,69 @@ APP_JS = """
     });
   }
 
+  function coinsUsd(state) {
+    var coins = ((state.holdings || {}).coins) || [];
+    var sum = 0;
+    for (var i = 0; i < coins.length; i++) sum += Number(coins[i] && coins[i].usd) || 0;
+    return sum;
+  }
+
+  function signedMoney(n) {
+    if (Math.abs(n) < 0.005) return "$0.00";
+    return (n > 0 ? "+" : "\\u2212") + "$" + Math.abs(n).toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function signedPct(n) {
+    if (Math.abs(n) < 0.05) return "0.0%";
+    return (n > 0 ? "+" : "\\u2212") + Math.abs(n).toFixed(1) + "%";
+  }
+
+  // Account value = cash (USDC + SOL) + coins, shared by "Since restart" and the Scorecard.
+  function renderAccountPnl(state) {
+    var pnl = $("pnl");
+    var sub = $("pnl-sub");
+    var cashBal = Number(state.balance_usd) || 0;
+    var coins = coinsUsd(state);
+    var value = cashBal + coins;
+    var deposited = Number(state.deposited_total) || 0;
+    var hasBaseline = deposited > 0 && state.baseline_deposit != null;
+    if (!hasBaseline) {
+      if (pnl) { pnl.textContent = "\\u2014"; pnl.className = "pnl-val mute"; }
+      if (sub) sub.textContent = "Starts after the first deposit. Deposits don\\u2019t count as profit.";
+      return;
+    }
+    var diff = value - deposited;
+    var pct = deposited ? diff / deposited * 100 : 0;
+    if (pnl) {
+      pnl.textContent = (diff > 0 ? "+" : "") + money(diff);
+      if (diff > 0.005) pnl.className = "pnl-val up";
+      else if (diff < -0.005) pnl.className = "pnl-val dn";
+      else pnl.className = "pnl-val mute";
+    }
+    if (sub) sub.textContent = "Vs " + money(deposited) + " deposited. Deposits don\\u2019t count as profit.";
+    var scValue = $("sc-value");
+    var scValueSub = $("sc-value-sub");
+    var scProfit = $("sc-profit");
+    if (scValue) scValue.textContent = money(value);
+    if (scValueSub) scValueSub.textContent = "Cash " + money(cashBal) + " + coins " + money(coins);
+    if (scProfit) {
+      scProfit.textContent = "";
+      scProfit.appendChild(document.createTextNode(signedMoney(diff)));
+      var small = document.createElement("small");
+      small.textContent = signedPct(pct);
+      scProfit.appendChild(small);
+      scProfit.className = "sc-v" + (diff > 0.005 ? " up" : (diff < -0.005 ? " dn" : ""));
+    }
+  }
+
   function render(state) {
     var bal = Number(state.balance_usd) || 0;
     var waiting = bal < 1;
     var total = $("total");
     var status = $("status");
-    var pnl = $("pnl");
-    var sub = $("pnl-sub");
     var meter = $("meter");
     var fill = $("fill");
     var tick = $("tick");
@@ -1224,8 +1284,6 @@ APP_JS = """
     var pausePct = Number(state.stop_loss_pct) || 30;
 
     if (!hasBaseline) {
-      if (pnl) { pnl.textContent = "\\u2014"; pnl.className = "pnl-val mute"; }
-      if (sub) sub.textContent = "Starts after the first deposit. Deposits don\\u2019t count as profit.";
       if (meter) {
         meter.className = "meter inactive";
         meter.setAttribute("aria-label", "Stop-loss meter, inactive until funded");
@@ -1235,15 +1293,6 @@ APP_JS = """
       if (left) left.textContent = "Inactive until funded";
       if (right) right.textContent = "\\u221230% pause";
     } else {
-      var diff = bal - deposited;
-      var sign = diff > 0 ? "+" : "";
-      if (pnl) {
-        pnl.textContent = sign + money(diff);
-        if (diff > 0.005) pnl.className = "pnl-val up";
-        else if (diff < -0.005) pnl.className = "pnl-val dn";
-        else pnl.className = "pnl-val mute";
-      }
-      if (sub) sub.textContent = "Vs " + money(deposited) + " deposited. Deposits don\\u2019t count as profit.";
       var pauseAt = deposited * (1 - pausePct / 100);
       var ratio = deposited <= 0 ? 0 : Math.max(0, Math.min(1, bal / deposited));
       var danger = bal <= pauseAt + 1e-9;
@@ -1262,6 +1311,7 @@ APP_JS = """
 
     if (upd && state.updated) upd.textContent = (state._live ? "Live, updated " : "Updated ") + state.updated;
     renderCoins(state);
+    renderAccountPnl(state);
   }
 
   function rpc(url, method, params) {
@@ -1442,7 +1492,7 @@ APP_JS = """
         D.holdings = D.holdings || {};
         D.holdings.coins = [];
         D._holdings_live = true;
-        renderCoins(D);
+        render(D);
         return;
       }
       var priceUrl = "https://lite-api.jup.ag/price/v3?ids=" + candidates.map(encodeURIComponent).join(",");
@@ -1480,7 +1530,7 @@ APP_JS = """
         D.holdings = D.holdings || {};
         D.holdings.coins = coins;
         D._holdings_live = true;
-        renderCoins(D);
+        render(D);
       });
     }).catch(function () { /* keep build-time holdings */ });
   }

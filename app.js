@@ -114,13 +114,69 @@
     });
   }
 
+  function coinsUsd(state) {
+    var coins = ((state.holdings || {}).coins) || [];
+    var sum = 0;
+    for (var i = 0; i < coins.length; i++) sum += Number(coins[i] && coins[i].usd) || 0;
+    return sum;
+  }
+
+  function signedMoney(n) {
+    if (Math.abs(n) < 0.005) return "$0.00";
+    return (n > 0 ? "+" : "\u2212") + "$" + Math.abs(n).toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function signedPct(n) {
+    if (Math.abs(n) < 0.05) return "0.0%";
+    return (n > 0 ? "+" : "\u2212") + Math.abs(n).toFixed(1) + "%";
+  }
+
+  // Account value = cash (USDC + SOL) + coins, shared by "Since restart" and the Scorecard.
+  function renderAccountPnl(state) {
+    var pnl = $("pnl");
+    var sub = $("pnl-sub");
+    var cashBal = Number(state.balance_usd) || 0;
+    var coins = coinsUsd(state);
+    var value = cashBal + coins;
+    var deposited = Number(state.deposited_total) || 0;
+    var hasBaseline = deposited > 0 && state.baseline_deposit != null;
+    if (!hasBaseline) {
+      if (pnl) { pnl.textContent = "\u2014"; pnl.className = "pnl-val mute"; }
+      if (sub) sub.textContent = "Starts after the first deposit. Deposits don\u2019t count as profit.";
+      return;
+    }
+    var diff = value - deposited;
+    var pct = deposited ? diff / deposited * 100 : 0;
+    if (pnl) {
+      pnl.textContent = (diff > 0 ? "+" : "") + money(diff);
+      if (diff > 0.005) pnl.className = "pnl-val up";
+      else if (diff < -0.005) pnl.className = "pnl-val dn";
+      else pnl.className = "pnl-val mute";
+    }
+    if (sub) sub.textContent = "Vs " + money(deposited) + " deposited. Deposits don\u2019t count as profit.";
+    var scValue = $("sc-value");
+    var scValueSub = $("sc-value-sub");
+    var scProfit = $("sc-profit");
+    if (scValue) scValue.textContent = money(value);
+    if (scValueSub) scValueSub.textContent = "Cash " + money(cashBal) + " + coins " + money(coins);
+    if (scProfit) {
+      scProfit.textContent = "";
+      scProfit.appendChild(document.createTextNode(signedMoney(diff)));
+      var small = document.createElement("small");
+      small.textContent = signedPct(pct);
+      scProfit.appendChild(small);
+      scProfit.className = "sc-v" + (diff > 0.005 ? " up" : (diff < -0.005 ? " dn" : ""));
+    }
+  }
+
   function render(state) {
     var bal = Number(state.balance_usd) || 0;
     var waiting = bal < 1;
     var total = $("total");
     var status = $("status");
-    var pnl = $("pnl");
-    var sub = $("pnl-sub");
     var meter = $("meter");
     var fill = $("fill");
     var tick = $("tick");
@@ -141,8 +197,6 @@
     var pausePct = Number(state.stop_loss_pct) || 30;
 
     if (!hasBaseline) {
-      if (pnl) { pnl.textContent = "\u2014"; pnl.className = "pnl-val mute"; }
-      if (sub) sub.textContent = "Starts after the first deposit. Deposits don\u2019t count as profit.";
       if (meter) {
         meter.className = "meter inactive";
         meter.setAttribute("aria-label", "Stop-loss meter, inactive until funded");
@@ -152,15 +206,6 @@
       if (left) left.textContent = "Inactive until funded";
       if (right) right.textContent = "\u221230% pause";
     } else {
-      var diff = bal - deposited;
-      var sign = diff > 0 ? "+" : "";
-      if (pnl) {
-        pnl.textContent = sign + money(diff);
-        if (diff > 0.005) pnl.className = "pnl-val up";
-        else if (diff < -0.005) pnl.className = "pnl-val dn";
-        else pnl.className = "pnl-val mute";
-      }
-      if (sub) sub.textContent = "Vs " + money(deposited) + " deposited. Deposits don\u2019t count as profit.";
       var pauseAt = deposited * (1 - pausePct / 100);
       var ratio = deposited <= 0 ? 0 : Math.max(0, Math.min(1, bal / deposited));
       var danger = bal <= pauseAt + 1e-9;
@@ -179,6 +224,7 @@
 
     if (upd && state.updated) upd.textContent = (state._live ? "Live, updated " : "Updated ") + state.updated;
     renderCoins(state);
+    renderAccountPnl(state);
   }
 
   function rpc(url, method, params) {
@@ -359,7 +405,7 @@
         D.holdings = D.holdings || {};
         D.holdings.coins = [];
         D._holdings_live = true;
-        renderCoins(D);
+        render(D);
         return;
       }
       var priceUrl = "https://lite-api.jup.ag/price/v3?ids=" + candidates.map(encodeURIComponent).join(",");
@@ -397,7 +443,7 @@
         D.holdings = D.holdings || {};
         D.holdings.coins = coins;
         D._holdings_live = true;
-        renderCoins(D);
+        render(D);
       });
     }).catch(function () { /* keep build-time holdings */ });
   }
