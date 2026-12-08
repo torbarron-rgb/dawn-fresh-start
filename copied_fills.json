@@ -1,6 +1,6 @@
 {
   "fresh_start": "2026-12-03T14:40:43+01:00",
-  "newest_sig": "2T7Srx4oLKki3wQo6NVqM48aktJ46WUw1MycTtBnkQmMGnrYo5xYh8wE8jy52jaQEv7XBzNL6PVNhrGpdjY82zy",
+  "newest_sig": "61vd5x4sbstDef27QuxehPH1fBdrhRxsK59szqMEYehaWhN7JJWnSJMURH5A7eLQSo6ahYufTDAhvbnRBNt19K5t",
   "note": "Wallet transactions since the fresh start, cached by build.py for the Scorecard. Copied trades are swaps where a coin balance and cash moved in opposite directions; deposits and SOL-to-USDC conversions are not trades.",
   "symbols": {
     "6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga": "Malfoid",
@@ -29,6 +29,14 @@
       "stable": 21.214875,
       "tokens": {},
       "ts": 1796305967
+    },
+    "61vd5x4sbstDef27QuxehPH1fBdrhRxsK59szqMEYehaWhN7JJWnSJMURH5A7eLQSo6ahYufTDAhvbnRBNt19K5t": {
+      "sol": 0.0,
+      "stable": -5.35,
+      "tokens": {
+        "7k7Nm2pVHePEpCJCcQgJatHrXYPpQ9KB4E5mN74iETCH": 74702.533879
+      },
+      "ts": 1796749097
     },
     "AQVjav5VZ6PBtoPwAUawCqkM3cdRLVvi1mWj66TFArT9qpc1C3MVusGHXVaJVZs2Fh8WSBgZ5GRCzxge1gDfwuJ": {
       "sol": 0.0,
