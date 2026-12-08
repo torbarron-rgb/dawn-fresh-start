@@ -35,17 +35,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 16.144075,
-    "sol_price": 58.720212164494015,
-    "usdc_price": 0.9997585415472532,
-    "balance_usd": 16.379671,
-    "checked_at": "8 Dec 2026, 16:26 Madrid",
-    "checked_at_iso": "2026-12-08T16:26:23+01:00",
+    "sol_price": 58.732941513192216,
+    "usdc_price": 0.9997882131300438,
+    "balance_usd": 16.380202,
+    "checked_at": "8 Dec 2026, 16:28 Madrid",
+    "checked_at_iso": "2026-12-08T16:28:57+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "8 Dec 2026, 16:26 Madrid",
+  "updated": "8 Dec 2026, 16:28 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 16.379671,
+    "cash_usd": 16.380202,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -54,7 +54,7 @@
         "name": "Female Draco Malfoy",
         "amount": 22406.111299,
         "usd": 3.720462,
-        "change_24h": -5.58,
+        "change_24h": -10.6497,
         "icon": "https://static.datapi.jup.ag/token-icons/b53b0a0c00ad67ed61f66f67e23fe5d350e750d9e24d54f8474cafc57a626a13.webp",
         "url": "https://dexscreener.com/solana/6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga"
       },
@@ -63,18 +63,18 @@
         "symbol": "SHRINCS",
         "name": "SHRINCS",
         "amount": 26170.994038,
-        "usd": 2.883111,
-        "change_24h": 2610.045,
+        "usd": 2.942178,
+        "change_24h": 2665.5658,
         "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @realred (Red)'s first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "8 Dec 2026, 16:26 Madrid"
+    "checked_at": "8 Dec 2026, 16:28 Madrid"
   },
   "positions": [],
-  "pl": 1.9172949999999993,
+  "pl": 1.9576220000000042,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -177,7 +177,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "8 Dec 2026, 16:26 Madrid",
+  "last_check": "8 Dec 2026, 16:28 Madrid",
   "last_fill": {
     "time": "8 Dec 11:51 Madrid",
     "side": "sell",
