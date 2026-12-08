@@ -732,3 +732,5 @@
 - 8 Dec 2026, 23:03 Madrid: cash $5.69, coins 3 ($11.41), value $17.10, P/L -3.92 (-18.7%). New fills: 0. Leader Red last tx 60m ago, last $100+ swap 8 Dec 19:26 Madrid. Scripted run.
 - 8 Dec 2026, 23:10 Madrid: cash $5.69, coins 3 ($11.65), value $17.33, P/L -3.69 (-17.5%). New fills: 0. Leader Red last tx 67m ago, last $100+ swap 8 Dec 19:26 Madrid. Scripted run.
 - 8 Dec 2026, 23:23 Madrid: cash $5.69, coins 3 ($12.07), value $17.75, P/L -3.27 (-15.5%). New fills: 0. Leader Red last tx 80m ago, last $100+ swap 8 Dec 19:26 Madrid. Scripted run.
+- 8 Dec 2026, 23:28 Madrid — NIGHTLY SCORECARD: SOL 0.004079, USDC 5.444075, post-start tokens 3, value $17.13, P/L today −$3.50, P/L since start −$3.89 (−18.5%) vs $21.02 deposited. Best day so far: 2026-12-03 (+$0.46). No copied fills today.
+- 8 Dec 2026, 23:33 Madrid: cash $5.69, coins 3 ($11.23), value $16.91, P/L -4.11 (-19.5%). New fills: 0. Leader Red last tx 90m ago, last $100+ swap 8 Dec 19:26 Madrid. Scripted run.
