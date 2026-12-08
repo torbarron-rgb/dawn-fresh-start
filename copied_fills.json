@@ -1,0 +1,47 @@
+{
+  "fresh_start": "2026-12-03T14:40:43+01:00",
+  "newest_sig": "AQVjav5VZ6PBtoPwAUawCqkM3cdRLVvi1mWj66TFArT9qpc1C3MVusGHXVaJVZs2Fh8WSBgZ5GRCzxge1gDfwuJ",
+  "note": "Wallet transactions since the fresh start, cached by build.py for the Scorecard. Copied trades are swaps where a coin balance and cash moved in opposite directions; deposits and SOL-to-USDC conversions are not trades.",
+  "symbols": {
+    "6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga": "Malfoid",
+    "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T": "SHRINCS"
+  },
+  "txs": {
+    "2ip3R2p9ZxVmva5Uf77FmpkrFoXeZyaUdt5Mh1CCph6uUJNLA86cgWg2F4onpuMA9z2jDTdhuQpGHRh4ATHMQKRs": {
+      "sol": 0.0,
+      "stable": -4.35,
+      "tokens": {
+        "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T": 52341.988076
+      },
+      "ts": 1796671144
+    },
+    "33qFht13KMDMBv84YfycE8ajcZq7g87P329ftjAWWsxZL6hPS5pLDpcRFyTHg3JP8nSQZTuVwpyTGV9sHwrffZK1": {
+      "sol": -0.32592144,
+      "stable": 21.214875,
+      "tokens": {},
+      "ts": 1796305967
+    },
+    "AQVjav5VZ6PBtoPwAUawCqkM3cdRLVvi1mWj66TFArT9qpc1C3MVusGHXVaJVZs2Fh8WSBgZ5GRCzxge1gDfwuJ": {
+      "sol": 0.0,
+      "stable": 3.6292,
+      "tokens": {
+        "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T": -26170.994038
+      },
+      "ts": 1796727113
+    },
+    "DyQTC87rq9Cymxtt1phud6vBXVwv1berokpdfeA2bQ3wK1P2tcckLWcP9jYzBTwTvpT2AahniJNaJA9TTcUW9Fc": {
+      "sol": 0.33,
+      "stable": 0,
+      "tokens": {},
+      "ts": 1796305243
+    },
+    "VndgLAsJbMrsMnYAxbyWvkcocujFUcHHrpBPR1LnAgyvnKiX3f7hQs3SGTM31mvcc1zsytRA2JFBudWoM2dHpTp": {
+      "sol": 0.0,
+      "stable": -4.35,
+      "tokens": {
+        "6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga": 22406.111299
+      },
+      "ts": 1796514110
+    }
+  }
+}

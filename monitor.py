@@ -139,7 +139,7 @@ lt_txt = f"{(now - lt) / 60:.0f}m ago" if lt else "unknown"
 lr_txt = (mad(lr) + " Madrid") if lr else "none seen in scan"
 nf = sum(1 for e in ev if e.startswith("NEW_FILL"))
 line = (f"- {stamp}: cash ${float(fb.get('balance_usd') or 0):.2f}, coins {len(coins)} (${coins_usd:.2f}), value ${value:.2f}, "
-        f"P/L {pl:+.2f} ({plpct:+.1f}%). New fills: {nf}. Leader none last tx {lt_txt}, last $100+ swap {lr_txt}. Scripted run."
+        f"P/L {pl:+.2f} ({plpct:+.1f}%). New fills: {nf}. Leader Red last tx {lt_txt}, last $100+ swap {lr_txt}. Scripted run."
         + (f" Errors: {'; '.join(errs)}" if errs else ""))
 with open(f"{ROOT}/challenge-log.md", "a") as fh: fh.write(line + "\n")
 def g(*a): return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True)
