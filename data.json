@@ -35,17 +35,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 12.514875,
-    "sol_price": 59.25322298968125,
-    "usdc_price": 0.9996396358063728,
-    "balance_usd": 12.752033,
-    "checked_at": "8 Dec 2026, 08:28 Madrid",
-    "checked_at_iso": "2026-12-08T08:28:30+01:00",
+    "sol_price": 59.37568958342381,
+    "usdc_price": 0.9996792811543471,
+    "balance_usd": 12.753029,
+    "checked_at": "8 Dec 2026, 08:39 Madrid",
+    "checked_at_iso": "2026-12-08T08:39:27+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "8 Dec 2026, 08:28 Madrid",
+  "updated": "8 Dec 2026, 08:39 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 12.752033,
+    "cash_usd": 12.753029,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -53,8 +53,8 @@
         "symbol": "SHRINCS",
         "name": "SHRINCS",
         "amount": 52341.988076,
-        "usd": 4.483602,
-        "change_24h": 2007.2309,
+        "usd": 4.580145,
+        "change_24h": 2052.605,
         "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       },
@@ -63,18 +63,18 @@
         "symbol": "Malfoid",
         "name": "Female Draco Malfoy",
         "amount": 22406.111299,
-        "usd": 3.539391,
-        "change_24h": -7.3187,
+        "usd": 3.370977,
+        "change_24h": -11.7288,
         "icon": "https://static.datapi.jup.ag/token-icons/b53b0a0c00ad67ed61f66f67e23fe5d350e750d9e24d54f8474cafc57a626a13.webp",
         "url": "https://dexscreener.com/solana/6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga"
       }
     ],
     "empty": "No coins yet. Waiting for @realred (Red)'s first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "8 Dec 2026, 08:28 Madrid"
+    "checked_at": "8 Dec 2026, 08:39 Madrid"
   },
   "positions": [],
-  "pl": -0.23731899999999584,
+  "pl": -0.31578599999999923,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -177,7 +177,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "8 Dec 2026, 08:28 Madrid",
+  "last_check": "8 Dec 2026, 08:39 Madrid",
   "last_fill": {
     "time": "7 Dec 20:19 Madrid",
     "side": "buy",
