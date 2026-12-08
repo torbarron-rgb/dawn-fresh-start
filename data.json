@@ -35,17 +35,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 5.444075,
-    "sol_price": 59.98413487235219,
-    "usdc_price": 0.9997018007194367,
-    "balance_usd": 5.6871,
-    "checked_at": "8 Dec 2026, 20:59 Madrid",
-    "checked_at_iso": "2026-12-08T20:59:36+01:00",
+    "sol_price": 60.16892367555249,
+    "usdc_price": 0.9997429403995354,
+    "balance_usd": 5.688078,
+    "checked_at": "8 Dec 2026, 21:12 Madrid",
+    "checked_at_iso": "2026-12-08T21:12:45+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "8 Dec 2026, 20:59 Madrid",
+  "updated": "8 Dec 2026, 21:12 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 5.6871,
+    "cash_usd": 5.688078,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -53,8 +53,8 @@
         "symbol": "BRO",
         "name": "brohowtheFUCKDOBITCOINSWORK",
         "amount": 152510.681125,
-        "usd": 4.926074,
-        "change_24h": 1.0831,
+        "usd": 4.489459,
+        "change_24h": -4.5576,
         "icon": "https://static.datapi.jup.ag/token-icons/e7e4a30b89f0688cb7730db9a4ad9249b5a00774ef52a225080f3ef8f93938aa.webp",
         "url": "https://dexscreener.com/solana/7k7Nm2pVHePEpCJCcQgJatHrXYPpQ9KB4E5mN74iETCH"
       },
@@ -63,8 +63,8 @@
         "symbol": "Malfoid",
         "name": "Female Draco Malfoy",
         "amount": 22406.111299,
-        "usd": 3.799129,
-        "change_24h": -2.3317,
+        "usd": 3.622077,
+        "change_24h": -6.936,
         "icon": "https://static.datapi.jup.ag/token-icons/b53b0a0c00ad67ed61f66f67e23fe5d350e750d9e24d54f8474cafc57a626a13.webp",
         "url": "https://dexscreener.com/solana/6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga"
       },
@@ -73,18 +73,18 @@
         "symbol": "SHRINCS",
         "name": "SHRINCS",
         "amount": 26170.994038,
-        "usd": 1.963872,
-        "change_24h": 29.5006,
+        "usd": 1.866393,
+        "change_24h": 21.0059,
         "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @realred (Red)'s first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "8 Dec 2026, 20:59 Madrid"
+    "checked_at": "8 Dec 2026, 21:12 Madrid"
   },
   "positions": [],
-  "pl": -4.526322,
+  "pl": -5.308496999999999,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -192,7 +192,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "8 Dec 2026, 20:59 Madrid",
+  "last_check": "8 Dec 2026, 21:12 Madrid",
   "last_fill": {
     "time": "8 Dec 17:58 Madrid",
     "side": "buy",
