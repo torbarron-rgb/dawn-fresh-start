@@ -35,17 +35,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 0.094075,
-    "sol_price": 60.759354207367586,
-    "usdc_price": 0.999948454453057,
-    "balance_usd": 0.341881,
-    "checked_at": "9 Dec 2026, 12:54 Madrid",
-    "checked_at_iso": "2026-12-09T12:54:40+01:00",
+    "sol_price": 60.71957478214825,
+    "usdc_price": 0.9999745024289345,
+    "balance_usd": 0.341721,
+    "checked_at": "9 Dec 2026, 12:58 Madrid",
+    "checked_at_iso": "2026-12-09T12:58:54+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "9 Dec 2026, 12:54 Madrid",
+  "updated": "9 Dec 2026, 12:58 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 0.341881,
+    "cash_usd": 0.341721,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -83,18 +83,18 @@
         "symbol": "SHRINCS",
         "name": "SHRINCS",
         "amount": 26170.994038,
-        "usd": 1.825044,
-        "change_24h": -41.2586,
+        "usd": 1.812929,
+        "change_24h": -42.3299,
         "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @realred (Red)'s first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "9 Dec 2026, 12:54 Madrid"
+    "checked_at": "9 Dec 2026, 12:58 Madrid"
   },
   "positions": [],
-  "pl": -5.713948,
+  "pl": -5.726186,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -207,7 +207,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "9 Dec 2026, 12:54 Madrid",
+  "last_check": "9 Dec 2026, 12:58 Madrid",
   "last_fill": {
     "time": "9 Dec 03:46 Madrid",
     "side": "buy",
