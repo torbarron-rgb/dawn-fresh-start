@@ -424,6 +424,103 @@
       "rpc_slot": 479160339,
       "price_source": "https://lite-api.jup.ag/price/v3",
       "source": "solana RPC + Jupiter lite v3"
+    },
+    {
+      "date": "2026-12-09",
+      "checked_at": "2026-12-09T23:26:05+01:00",
+      "checked_at_madrid": "9 Dec 2026, 23:26 Madrid",
+      "sol": 0.00407856,
+      "usdc": 0.094075,
+      "sol_price": 62.02153075102895,
+      "usdc_price": 0.9999460711766294,
+      "sol_usd": 0.2529585344599166,
+      "usdc_usd": 0.09406992664594141,
+      "tokens": [
+        {
+          "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
+          "symbol": "INSCRIBOOR",
+          "name": "INSCRIBOOR",
+          "amount": 50113.242356,
+          "usd_price": 0.00005408009548718305,
+          "usd": 2.7101289317848263,
+          "bought_after_start": true
+        },
+        {
+          "mint": "7k7Nm2pVHePEpCJCcQgJatHrXYPpQ9KB4E5mN74iETCH",
+          "symbol": "BRO",
+          "name": "brohowtheFUCKDOBITCOINSWORK",
+          "amount": 152510.681125,
+          "usd_price": 0.000023815639546875146,
+          "usd": 3.632139408721415,
+          "bought_after_start": true
+        },
+        {
+          "mint": "6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga",
+          "symbol": "Malfoid",
+          "name": "Female Draco Malfoy",
+          "amount": 22406.111299,
+          "usd_price": 0.0001963140664647591,
+          "usd": 4.398634822768676,
+          "bought_after_start": true
+        },
+        {
+          "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
+          "symbol": "SHRINCS",
+          "name": "SHRINCS",
+          "amount": 26170.994038,
+          "usd_price": 0.000019429256102618106,
+          "usd": 0.5084829456243936,
+          "bought_after_start": true
+        }
+      ],
+      "excluded_prestart_tokens": [
+        {
+          "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+          "symbol": "ZEC",
+          "name": "Zcash",
+          "amount": 0.00001866,
+          "usd_price": 767.4600406212637,
+          "usd": 0.014320804357992782,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump",
+          "symbol": "PUMPCHAN",
+          "name": "PumpChan",
+          "amount": 39.157551,
+          "usd_price": 0.000002080817298135221,
+          "usd": 0.00008147970947341212,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "3sHVVD6VQ15hzYp2pgURmF2V1FRBV4nm4fvK5SnEpump",
+          "symbol": "SWARMCHASERS",
+          "name": "SWARMCHASERS",
+          "amount": 153289.283695,
+          "usd_price": "unknown",
+          "usd": "unknown",
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        }
+      ],
+      "account_value": 11.596414570005168,
+      "deposited_total": 21.02,
+      "pl_since_start": -9.423585429994832,
+      "pl_since_start_pct": -44.83151964792974,
+      "pl_today": -5.5354263287385255,
+      "best_day": {
+        "date": "2026-12-03",
+        "pl_today": 0.4646090401436034,
+        "account_value": 21.484609040143603
+      },
+      "fills_today": [],
+      "fills_note": "No copied fills today.",
+      "rpc": "https://api.mainnet-beta.solana.com",
+      "rpc_slot": 479563971,
+      "price_source": "https://lite-api.jup.ag/price/v3",
+      "source": "solana RPC + Jupiter lite v3"
     }
   ]
 }
