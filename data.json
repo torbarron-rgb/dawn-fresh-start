@@ -35,17 +35,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 3.507524,
-    "sol_price": 58.80192789434842,
-    "usdc_price": 0.9997478138182126,
-    "balance_usd": 3.746467,
-    "checked_at": "10 Dec 2026, 22:17 Madrid",
-    "checked_at_iso": "2026-12-10T22:17:06+01:00",
+    "sol_price": 58.89040232635656,
+    "usdc_price": 0.9997167440582403,
+    "balance_usd": 3.746719,
+    "checked_at": "10 Dec 2026, 22:34 Madrid",
+    "checked_at_iso": "2026-12-10T22:34:32+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "10 Dec 2026, 22:17 Madrid",
+  "updated": "10 Dec 2026, 22:34 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 3.746467,
+    "cash_usd": 3.746719,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -53,8 +53,8 @@
         "symbol": "6zzz\u2026",
         "name": "",
         "amount": 22406.111299,
-        "usd": 4.635645,
-        "change_24h": 3.4236,
+        "usd": 4.641021,
+        "change_24h": 5.3644,
         "icon": "",
         "url": "https://dexscreener.com/solana/6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga"
       },
@@ -73,8 +73,8 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 25056.621178,
-        "usd": 2.996672,
-        "change_24h": 102.6238,
+        "usd": 2.904869,
+        "change_24h": 88.6065,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -83,18 +83,18 @@
         "symbol": "BKGY\u2026",
         "name": "",
         "amount": 26170.994038,
-        "usd": 0.597326,
-        "change_24h": 23.7037,
+        "usd": 0.549761,
+        "change_24h": 15.1363,
         "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @realred (Red)'s first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "10 Dec 2026, 22:17 Madrid"
+    "checked_at": "10 Dec 2026, 22:34 Madrid"
   },
   "positions": [],
-  "pl": -5.500284000000001,
+  "pl": -5.6340119999999985,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -207,7 +207,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "10 Dec 2026, 22:17 Madrid",
+  "last_check": "10 Dec 2026, 22:34 Madrid",
   "last_fill": {
     "time": "10 Dec 15:47 Madrid",
     "side": "sell",
