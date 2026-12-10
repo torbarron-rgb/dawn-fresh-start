@@ -35,17 +35,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 3.507524,
-    "sol_price": 58.04739405343191,
-    "usdc_price": 0.9996675424241752,
-    "balance_usd": 3.743108,
-    "checked_at": "11 Dec 2026, 00:36 Madrid",
-    "checked_at_iso": "2026-12-11T00:36:48+01:00",
+    "sol_price": 57.991745886262265,
+    "usdc_price": 0.9996761347504372,
+    "balance_usd": 3.742911,
+    "checked_at": "11 Dec 2026, 00:38 Madrid",
+    "checked_at_iso": "2026-12-11T00:38:19+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "11 Dec 2026, 00:36 Madrid",
+  "updated": "11 Dec 2026, 00:38 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 3.743108,
+    "cash_usd": 3.742911,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -53,8 +53,8 @@
         "symbol": "6zzz\u2026",
         "name": "",
         "amount": 22406.111299,
-        "usd": 4.777959,
-        "change_24h": 10.6671,
+        "usd": 4.765399,
+        "change_24h": 10.3762,
         "icon": "",
         "url": "https://dexscreener.com/solana/6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga"
       },
@@ -74,7 +74,7 @@
         "name": "",
         "amount": 25056.621178,
         "usd": 3.232382,
-        "change_24h": 208.9741,
+        "change_24h": 207.2347,
         "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -91,10 +91,10 @@
     ],
     "empty": "No coins yet. Waiting for @realred (Red)'s first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "11 Dec 2026, 00:36 Madrid"
+    "checked_at": "11 Dec 2026, 00:38 Madrid"
   },
   "positions": [],
-  "pl": -4.922896999999999,
+  "pl": -4.935649999999999,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -207,7 +207,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "11 Dec 2026, 00:36 Madrid",
+  "last_check": "11 Dec 2026, 00:38 Madrid",
   "last_fill": {
     "time": "10 Dec 15:47 Madrid",
     "side": "sell",
