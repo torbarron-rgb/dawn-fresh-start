@@ -36,27 +36,27 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 9.60662,
-    "sol_price": 56.14263436886243,
+    "sol_price": 56.13368741504067,
     "usdc_price": 0.9997182182528191,
-    "balance_usd": 9.832894,
+    "balance_usd": 9.832858,
     "checked_at": "11 Dec 2026, 22:04 Madrid",
-    "checked_at_iso": "2026-12-11T22:04:40+01:00",
+    "checked_at_iso": "2026-12-11T22:04:43+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
   "updated": "11 Dec 2026, 22:04 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 9.832894,
+    "cash_usd": 9.832858,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
         "mint": "7k7Nm2pVHePEpCJCcQgJatHrXYPpQ9KB4E5mN74iETCH",
-        "symbol": "7k7N\u2026",
-        "name": "",
+        "symbol": "BRO",
+        "name": "brohowtheFUCKDOBITCOINSWORK",
         "amount": 152510.681125,
         "usd": 2.979076,
         "change_24h": -22.7614,
-        "icon": "",
+        "icon": "https://static.datapi.jup.ag/token-icons/e7e4a30b89f0688cb7730db9a4ad9249b5a00774ef52a225080f3ef8f93938aa.webp",
         "url": "https://dexscreener.com/solana/7k7Nm2pVHePEpCJCcQgJatHrXYPpQ9KB4E5mN74iETCH"
       },
       {
@@ -71,12 +71,12 @@
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "SHRINCS",
-        "name": "SHRINCS",
+        "symbol": "BKGY\u2026",
+        "name": "",
         "amount": 26170.994038,
         "usd": 0.380791,
         "change_24h": -33.8676,
-        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
+        "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
