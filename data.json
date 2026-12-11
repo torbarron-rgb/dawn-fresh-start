@@ -35,27 +35,27 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 3.507524,
-    "sol_price": 57.975356070757776,
-    "usdc_price": 0.9996674490151046,
-    "balance_usd": 3.742814,
-    "checked_at": "11 Dec 2026, 01:36 Madrid",
-    "checked_at_iso": "2026-12-11T01:36:36+01:00",
+    "sol_price": 58.14269564049374,
+    "usdc_price": 0.9996822544431033,
+    "balance_usd": 3.743548,
+    "checked_at": "11 Dec 2026, 01:41 Madrid",
+    "checked_at_iso": "2026-12-11T01:41:00+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "11 Dec 2026, 01:36 Madrid",
+  "updated": "11 Dec 2026, 01:41 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 3.742814,
+    "cash_usd": 3.743548,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
         "mint": "6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga",
-        "symbol": "6zzz\u2026",
-        "name": "",
+        "symbol": "Malfoid",
+        "name": "Female Draco Malfoy",
         "amount": 22406.111299,
         "usd": 4.542412,
         "change_24h": 6.021,
-        "icon": "",
+        "icon": "https://static.datapi.jup.ag/token-icons/b53b0a0c00ad67ed61f66f67e23fe5d350e750d9e24d54f8474cafc57a626a13.webp",
         "url": "https://dexscreener.com/solana/6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga"
       },
       {
@@ -73,28 +73,28 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 25056.621178,
-        "usd": 3.051458,
-        "change_24h": 141.8082,
+        "usd": 3.066132,
+        "change_24h": 131.618,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "BKGY\u2026",
-        "name": "",
+        "symbol": "SHRINCS",
+        "name": "SHRINCS",
         "amount": 26170.994038,
         "usd": 0.518293,
-        "change_24h": -27.0903,
-        "icon": "",
+        "change_24h": -38.5222,
+        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @realred (Red)'s first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "11 Dec 2026, 01:36 Madrid"
+    "checked_at": "11 Dec 2026, 01:40 Madrid"
   },
   "positions": [],
-  "pl": -5.272203999999999,
+  "pl": -5.256796,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -207,7 +207,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "11 Dec 2026, 01:36 Madrid",
+  "last_check": "11 Dec 2026, 01:40 Madrid",
   "last_fill": {
     "time": "10 Dec 15:47 Madrid",
     "side": "sell",
