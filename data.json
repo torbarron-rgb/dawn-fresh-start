@@ -35,17 +35,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 5.577476,
-    "sol_price": 57.310324456794866,
-    "usdc_price": 0.9997195270967042,
-    "balance_usd": 5.809655,
-    "checked_at": "11 Dec 2026, 11:23 Madrid",
-    "checked_at_iso": "2026-12-11T11:23:46+01:00",
+    "sol_price": 57.254596224242626,
+    "usdc_price": 0.9997653234026797,
+    "balance_usd": 5.809683,
+    "checked_at": "11 Dec 2026, 11:33 Madrid",
+    "checked_at_iso": "2026-12-11T11:33:13+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "11 Dec 2026, 11:23 Madrid",
+  "updated": "11 Dec 2026, 11:33 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 5.809655,
+    "cash_usd": 5.809683,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -63,8 +63,8 @@
         "symbol": "BRO",
         "name": "brohowtheFUCKDOBITCOINSWORK",
         "amount": 152510.681125,
-        "usd": 3.519274,
-        "change_24h": -10.3729,
+        "usd": 3.493149,
+        "change_24h": -11.0382,
         "icon": "https://static.datapi.jup.ag/token-icons/e7e4a30b89f0688cb7730db9a4ad9249b5a00774ef52a225080f3ef8f93938aa.webp",
         "url": "https://dexscreener.com/solana/7k7Nm2pVHePEpCJCcQgJatHrXYPpQ9KB4E5mN74iETCH"
       },
@@ -73,8 +73,8 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 1.988758,
-        "change_24h": 65.5022,
+        "usd": 1.795093,
+        "change_24h": 53.3807,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -83,18 +83,18 @@
         "symbol": "SHRINCS",
         "name": "SHRINCS",
         "amount": 26170.994038,
-        "usd": 0.450447,
-        "change_24h": -23.9866,
+        "usd": 0.435347,
+        "change_24h": -24.3267,
         "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @realred (Red)'s first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "11 Dec 2026, 11:23 Madrid"
+    "checked_at": "11 Dec 2026, 11:33 Madrid"
   },
   "positions": [],
-  "pl": -5.045933999999999,
+  "pl": -5.2807759999999995,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -207,7 +207,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "11 Dec 2026, 11:23 Madrid",
+  "last_check": "11 Dec 2026, 11:33 Madrid",
   "last_fill": {
     "time": "11 Dec 02:45 Madrid",
     "side": "sell",
