@@ -40,7 +40,7 @@
     "usdc_price": 0.999731211494727,
     "balance_usd": 9.834993,
     "checked_at": "11 Dec 2026, 22:40 Madrid",
-    "checked_at_iso": "2026-12-11T22:40:32+01:00",
+    "checked_at_iso": "2026-12-11T22:40:35+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
   "updated": "11 Dec 2026, 22:40 Madrid",
