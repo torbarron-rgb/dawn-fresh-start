@@ -36,17 +36,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 9.60662,
-    "sol_price": 56.01727300287129,
+    "sol_price": 56.008407375397695,
     "usdc_price": 0.9996998340976951,
-    "balance_usd": 9.832206,
+    "balance_usd": 9.83217,
     "checked_at": "11 Dec 2026, 21:09 Madrid",
-    "checked_at_iso": "2026-12-11T21:09:08+01:00",
+    "checked_at_iso": "2026-12-11T21:09:11+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
   "updated": "11 Dec 2026, 21:09 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 9.832206,
+    "cash_usd": 9.83217,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -71,12 +71,12 @@
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "SHRINCS",
-        "name": "SHRINCS",
+        "symbol": "BKGY\u2026",
+        "name": "",
         "amount": 26170.994038,
         "usd": 0.388083,
         "change_24h": -32.3047,
-        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
+        "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
