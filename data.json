@@ -35,17 +35,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 5.577476,
-    "sol_price": 57.759023784229136,
-    "usdc_price": 0.9996960858670193,
-    "balance_usd": 5.811355,
-    "checked_at": "11 Dec 2026, 06:26 Madrid",
-    "checked_at_iso": "2026-12-11T06:26:04+01:00",
+    "sol_price": 57.64845198077202,
+    "usdc_price": 0.9997188572525824,
+    "balance_usd": 5.811031,
+    "checked_at": "11 Dec 2026, 06:32 Madrid",
+    "checked_at_iso": "2026-12-11T06:32:23+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "11 Dec 2026, 06:26 Madrid",
+  "updated": "11 Dec 2026, 06:32 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 5.811355,
+    "cash_usd": 5.811031,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -63,8 +63,8 @@
         "symbol": "7k7N\u2026",
         "name": "",
         "amount": 152510.681125,
-        "usd": 4.315609,
-        "change_24h": -9.3263,
+        "usd": 4.359022,
+        "change_24h": -8.4141,
         "icon": "",
         "url": "https://dexscreener.com/solana/7k7Nm2pVHePEpCJCcQgJatHrXYPpQ9KB4E5mN74iETCH"
       },
@@ -80,21 +80,21 @@
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "SHRINCS",
-        "name": "SHRINCS",
+        "symbol": "BKGY\u2026",
+        "name": "",
         "amount": 26170.994038,
-        "usd": 0.458143,
-        "change_24h": -32.163,
-        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
+        "usd": 0.463108,
+        "change_24h": -31.4278,
+        "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @realred (Red)'s first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "11 Dec 2026, 06:26 Madrid"
+    "checked_at": "11 Dec 2026, 06:32 Madrid"
   },
   "positions": [],
-  "pl": -3.9568459999999988,
+  "pl": -3.9087749999999986,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -207,7 +207,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "11 Dec 2026, 06:26 Madrid",
+  "last_check": "11 Dec 2026, 06:32 Madrid",
   "last_fill": {
     "time": "11 Dec 02:45 Madrid",
     "side": "sell",
