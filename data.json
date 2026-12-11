@@ -20,7 +20,7 @@
   "handle": "None (searching)",
   "role": "none",
   "status": "Paused",
-  "role_text": "No live trader. Red was paused 11 Dec after >24h without a $100+ swap; vetting a replacement.",
+  "role_text": "No live trader. Red was paused 11 Dec after >24h without a $100+ swap; all 6 fomo leaderboard candidates failed on-chain vetting, so cash is idle until a vetted trader passes.",
   "live_since": "2026-12-11T18:29+01:00",
   "wallet": "",
   "backups": [],
