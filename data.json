@@ -40,7 +40,7 @@
     "usdc_price": 0.9998458625891143,
     "balance_usd": 9.840578,
     "checked_at": "12 Dec 2026, 03:05 Madrid",
-    "checked_at_iso": "2026-12-12T03:05:41+01:00",
+    "checked_at_iso": "2026-12-12T03:05:44+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
   "updated": "12 Dec 2026, 03:05 Madrid",
@@ -71,12 +71,12 @@
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "SHRINCS",
-        "name": "SHRINCS",
+        "symbol": "BKGY\u2026",
+        "name": "",
         "amount": 26170.994038,
         "usd": 0.313807,
         "change_24h": -40.5402,
-        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
+        "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
