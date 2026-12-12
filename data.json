@@ -36,17 +36,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 9.60662,
-    "sol_price": 57.7400986175828,
-    "usdc_price": 0.9998530876732105,
-    "balance_usd": 9.840705,
-    "checked_at": "12 Dec 2026, 06:55 Madrid",
-    "checked_at_iso": "2026-12-12T06:55:59+01:00",
+    "sol_price": 57.82293225360387,
+    "usdc_price": 0.9998785681276098,
+    "balance_usd": 9.841288,
+    "checked_at": "12 Dec 2026, 07:01 Madrid",
+    "checked_at_iso": "2026-12-12T07:01:53+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "12 Dec 2026, 06:56 Madrid",
+  "updated": "12 Dec 2026, 07:01 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 9.840705,
+    "cash_usd": 9.841288,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -74,18 +74,18 @@
         "symbol": "BKGY\u2026",
         "name": "",
         "amount": 26170.994038,
-        "usd": 0.235103,
-        "change_24h": -49.2338,
+        "usd": 0.229587,
+        "change_24h": -51.2413,
         "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "12 Dec 2026, 06:55 Madrid"
+    "checked_at": "12 Dec 2026, 07:01 Madrid"
   },
   "positions": [],
-  "pl": -6.419193,
+  "pl": -6.424298,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -193,7 +193,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "12 Dec 2026, 06:55 Madrid",
+  "last_check": "12 Dec 2026, 07:01 Madrid",
   "last_fill": {
     "time": "11 Dec 18:50 Madrid",
     "side": "sell",
