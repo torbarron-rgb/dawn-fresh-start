@@ -36,17 +36,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 11.672968,
-    "sol_price": 58.04669125630273,
-    "usdc_price": 0.9999085060576157,
-    "balance_usd": 11.908647,
-    "checked_at": "12 Dec 2026, 12:41 Madrid",
-    "checked_at_iso": "2026-12-12T12:41:41+01:00",
+    "sol_price": 58.05141427147203,
+    "usdc_price": 0.9998712507632425,
+    "balance_usd": 11.908231,
+    "checked_at": "12 Dec 2026, 12:57 Madrid",
+    "checked_at_iso": "2026-12-12T12:57:00+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "12 Dec 2026, 12:41 Madrid",
+  "updated": "12 Dec 2026, 12:57 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 11.908647,
+    "cash_usd": 11.908231,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -54,8 +54,8 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 2.152598,
-        "change_24h": 39.1505,
+        "usd": 2.008046,
+        "change_24h": 32.11,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -72,10 +72,10 @@
     ],
     "empty": "No coins yet. Waiting for @0xHT's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "12 Dec 2026, 12:41 Madrid"
+    "checked_at": "12 Dec 2026, 12:57 Madrid"
   },
   "positions": [],
-  "pl": -6.73399,
+  "pl": -6.879123,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -178,11 +178,11 @@
       "decimals": 6
     }
   ],
-  "last_check": "12 Dec 2026, 12:41 Madrid",
+  "last_check": "12 Dec 2026, 12:57 Madrid",
   "last_fill": {
     "time": "12 Dec 09:26 Madrid",
     "side": "sell",
-    "symbol": "BRO",
+    "symbol": "7k7Nm2",
     "usd": 2.07
   }
 }
