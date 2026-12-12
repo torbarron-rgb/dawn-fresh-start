@@ -40,7 +40,7 @@
     "usdc_price": 0.9998205800415386,
     "balance_usd": 9.840258,
     "checked_at": "12 Dec 2026, 02:32 Madrid",
-    "checked_at_iso": "2026-12-12T02:32:20+01:00",
+    "checked_at_iso": "2026-12-12T02:32:22+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
   "updated": "12 Dec 2026, 02:32 Madrid",
@@ -61,12 +61,12 @@
       },
       {
         "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
-        "symbol": "INSCRIBOOR",
-        "name": "INSCRIBOOR",
+        "symbol": "3WYm\u2026",
+        "name": "",
         "amount": 12528.310589,
         "usd": 1.692302,
         "change_24h": -9.8009,
-        "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
+        "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
