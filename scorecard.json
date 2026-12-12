@@ -705,6 +705,85 @@
       "rpc_slot": 480370801,
       "price_source": "https://lite-api.jup.ag/price/v3",
       "source": "solana RPC + Jupiter lite v3"
+    },
+    {
+      "date": "2026-12-12",
+      "checked_at": "2026-12-12T23:31:20+01:00",
+      "checked_at_madrid": "12 Dec 2026, 23:31 Madrid",
+      "sol": 0.00407856,
+      "usdc": 11.672968,
+      "sol_price": 57.67329859222278,
+      "usdc_price": 0.9998846857026797,
+      "sol_usd": 0.23522400870629614,
+      "usdc_usd": 11.671621939897438,
+      "tokens": [
+        {
+          "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
+          "symbol": "INSCRIBOOR",
+          "name": "INSCRIBOOR",
+          "amount": 12528.310589,
+          "usd_price": 0.00010043349816952072,
+          "usd": 1.2582620586075186,
+          "bought_after_start": true
+        },
+        {
+          "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
+          "symbol": "SHRINCS",
+          "name": "SHRINCS",
+          "amount": 26170.994038,
+          "usd_price": 0.000008893178741725039,
+          "usd": 0.23274332782855434,
+          "bought_after_start": true
+        }
+      ],
+      "excluded_prestart_tokens": [
+        {
+          "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+          "symbol": "ZEC",
+          "name": "Zcash",
+          "amount": 0.00001866,
+          "usd_price": 727.5961550823664,
+          "usd": 0.013576944253836957,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump",
+          "symbol": "PUMPCHAN",
+          "name": "PumpChan",
+          "amount": 39.157551,
+          "usd_price": "unknown",
+          "usd": "unknown",
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "3sHVVD6VQ15hzYp2pgURmF2V1FRBV4nm4fvK5SnEpump",
+          "symbol": "SWARMCHASERS",
+          "name": "SWARMCHASERS",
+          "amount": 153289.283695,
+          "usd_price": "unknown",
+          "usd": "unknown",
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        }
+      ],
+      "account_value": 13.397851335039807,
+      "deposited_total": 21.02,
+      "pl_since_start": -7.622148664960193,
+      "pl_since_start_pct": -36.26141134614744,
+      "pl_today": -7.622148664960193,
+      "best_day": {
+        "date": "2026-12-10",
+        "pl_today": 4.608533417847655,
+        "account_value": 16.204947987852822
+      },
+      "fills_today": [],
+      "fills_note": "No copied fills today.",
+      "rpc": "https://api.mainnet-beta.solana.com",
+      "rpc_slot": 480773883,
+      "price_source": "https://lite-api.jup.ag/price/v3",
+      "source": "solana RPC + Jupiter lite v3"
     }
   ]
 }
