@@ -36,17 +36,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 9.60662,
-    "sol_price": 57.60586565102752,
-    "usdc_price": 0.9998216787852471,
-    "balance_usd": 9.839856,
-    "checked_at": "12 Dec 2026, 02:03 Madrid",
-    "checked_at_iso": "2026-12-12T02:03:00+01:00",
+    "sol_price": 57.61895784679515,
+    "usdc_price": 0.9998357731881508,
+    "balance_usd": 9.840045,
+    "checked_at": "12 Dec 2026, 02:08 Madrid",
+    "checked_at_iso": "2026-12-12T02:08:56+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "12 Dec 2026, 02:03 Madrid",
+  "updated": "12 Dec 2026, 02:08 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 9.839856,
+    "cash_usd": 9.840045,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -64,8 +64,8 @@
         "symbol": "3WYm\u2026",
         "name": "",
         "amount": 12528.310589,
-        "usd": 1.770997,
-        "change_24h": -18.1504,
+        "usd": 1.667859,
+        "change_24h": -14.3974,
         "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -75,17 +75,17 @@
         "name": "SHRINCS",
         "amount": 26170.994038,
         "usd": 0.329887,
-        "change_24h": -36.3513,
+        "change_24h": -30.9712,
         "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "12 Dec 2026, 02:03 Madrid"
+    "checked_at": "12 Dec 2026, 02:08 Madrid"
   },
   "positions": [],
-  "pl": -5.948892000000001,
+  "pl": -6.051554999999999,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -193,7 +193,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "12 Dec 2026, 02:02 Madrid",
+  "last_check": "12 Dec 2026, 02:08 Madrid",
   "last_fill": {
     "time": "11 Dec 18:50 Madrid",
     "side": "sell",
