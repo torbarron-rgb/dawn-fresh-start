@@ -36,17 +36,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 11.672968,
-    "sol_price": 57.82173362745033,
-    "usdc_price": 0.999897892476394,
-    "balance_usd": 11.907606,
-    "checked_at": "12 Dec 2026, 16:36 Madrid",
-    "checked_at_iso": "2026-12-12T16:36:21+01:00",
+    "sol_price": 57.91931432134454,
+    "usdc_price": 0.9998993131109501,
+    "balance_usd": 11.90802,
+    "checked_at": "12 Dec 2026, 16:39 Madrid",
+    "checked_at_iso": "2026-12-12T16:39:09+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "12 Dec 2026, 16:37 Madrid",
+  "updated": "12 Dec 2026, 16:39 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 11.907606,
+    "cash_usd": 11.90802,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -65,17 +65,17 @@
         "name": "SHRINCS",
         "amount": 26170.994038,
         "usd": 0.228778,
-        "change_24h": -31.3933,
+        "change_24h": -35.0248,
         "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @0xHT's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "12 Dec 2026, 16:36 Madrid"
+    "checked_at": "12 Dec 2026, 16:39 Madrid"
   },
   "positions": [],
-  "pl": -7.307472000000001,
+  "pl": -7.307058,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -178,11 +178,11 @@
       "decimals": 6
     }
   ],
-  "last_check": "12 Dec 2026, 16:37 Madrid",
+  "last_check": "12 Dec 2026, 16:39 Madrid",
   "last_fill": {
     "time": "12 Dec 09:26 Madrid",
     "side": "sell",
-    "symbol": "BRO",
+    "symbol": "7k7Nm2",
     "usd": 2.07
   }
 }
