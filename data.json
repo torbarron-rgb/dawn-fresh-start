@@ -17,12 +17,12 @@
   ],
   "stop_loss_pct": 30,
   "trader": {
-    "handle": "None (searching)",
-    "role": "none",
-    "status": "Paused",
-    "role_text": "No live trader. Red was paused 11 Dec after >24h without a $100+ swap; all 6 fomo leaderboard candidates failed on-chain vetting, so cash is idle until a vetted trader passes.",
-    "live_since": "2026-12-11T18:29+01:00",
-    "wallet": "",
+    "handle": "@0xHT",
+    "role": "live",
+    "status": "Live",
+    "role_text": "Live since 12 Dec 10:05 Madrid (1 live of 29). Dawn fomo #51 7D: +$8.4K realized (93% win), 30D +$16.7K (82% win). 5/5 recent buys are liquid mid/large-cap coins ($454K\u2013$53.8M MC, $130K\u2013$960K liq). Settings: $4 fixed, First Buys Only ON, \u221235% SL, Mirror Sells ON, TP +50%/50% & +100%/50%.",
+    "live_since": "2026-12-12T10:05+01:00",
+    "wallet": "GkEg3cEW2V1RmvuM2CuhJGJmgBRbyyC5dNvBt5KGuxPy",
     "backups": [],
     "previous": [
       "@realred (Red) (paused 11 Dec, idle >24h; last $100+ swap 9 Dec 03:46)",
@@ -36,17 +36,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 11.672968,
-    "sol_price": 57.78330688624333,
-    "usdc_price": 0.9998620090283024,
-    "balance_usd": 11.90703,
-    "checked_at": "12 Dec 2026, 10:03 Madrid",
-    "checked_at_iso": "2026-12-12T10:03:16+01:00",
+    "sol_price": 57.8014272575632,
+    "usdc_price": 0.9998629283282443,
+    "balance_usd": 11.907115,
+    "checked_at": "12 Dec 2026, 10:06 Madrid",
+    "checked_at_iso": "2026-12-12T10:06:29+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "12 Dec 2026, 10:03 Madrid",
+  "updated": "12 Dec 2026, 10:06 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 11.90703,
+    "cash_usd": 11.907115,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -70,9 +70,9 @@
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
-    "empty": "No coins yet. No live trader; cash is idle while I vet one.",
+    "empty": "No coins yet. Waiting for @0xHT's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "12 Dec 2026, 10:03 Madrid"
+    "checked_at": "12 Dec 2026, 10:06 Madrid"
   },
   "positions": [],
   "pl": -6.943060999999998,
