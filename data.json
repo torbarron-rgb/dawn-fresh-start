@@ -36,17 +36,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 9.60662,
-    "sol_price": 57.691611854043835,
-    "usdc_price": 0.9998276132503313,
-    "balance_usd": 9.840263,
-    "checked_at": "12 Dec 2026, 05:01 Madrid",
-    "checked_at_iso": "2026-12-12T05:01:38+01:00",
+    "sol_price": 57.82729197183936,
+    "usdc_price": 0.99979941109022,
+    "balance_usd": 9.840545,
+    "checked_at": "12 Dec 2026, 05:10 Madrid",
+    "checked_at_iso": "2026-12-12T05:10:03+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "12 Dec 2026, 05:01 Madrid",
+  "updated": "12 Dec 2026, 05:10 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 9.840263,
+    "cash_usd": 9.840545,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -71,21 +71,21 @@
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "BKGY\u2026",
-        "name": "",
+        "symbol": "SHRINCS",
+        "name": "SHRINCS",
         "amount": 26170.994038,
         "usd": 0.260242,
         "change_24h": -45.0505,
-        "icon": "",
+        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "12 Dec 2026, 05:01 Madrid"
+    "checked_at": "12 Dec 2026, 05:10 Madrid"
   },
   "positions": [],
-  "pl": -6.527139999999999,
+  "pl": -6.526418,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -193,7 +193,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "12 Dec 2026, 05:01 Madrid",
+  "last_check": "12 Dec 2026, 05:10 Madrid",
   "last_fill": {
     "time": "11 Dec 18:50 Madrid",
     "side": "sell",
