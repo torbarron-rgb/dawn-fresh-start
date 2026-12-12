@@ -36,17 +36,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 11.672968,
-    "sol_price": 57.87836144806094,
-    "usdc_price": 0.9998741925126563,
-    "balance_usd": 11.90756,
-    "checked_at": "12 Dec 2026, 14:19 Madrid",
-    "checked_at_iso": "2026-12-12T14:19:13+01:00",
+    "sol_price": 58.020495731016375,
+    "usdc_price": 0.9998881801585405,
+    "balance_usd": 11.908303,
+    "checked_at": "12 Dec 2026, 14:30 Madrid",
+    "checked_at_iso": "2026-12-12T14:30:51+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "12 Dec 2026, 14:19 Madrid",
+  "updated": "12 Dec 2026, 14:30 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 11.90756,
+    "cash_usd": 11.908303,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -54,8 +54,8 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 1.813084,
-        "change_24h": 11.1129,
+        "usd": 1.592231,
+        "change_24h": -15.0822,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -72,10 +72,10 @@
     ],
     "empty": "No coins yet. Waiting for @0xHT's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "12 Dec 2026, 14:19 Madrid"
+    "checked_at": "12 Dec 2026, 14:30 Madrid"
   },
   "positions": [],
-  "pl": -7.055658999999999,
+  "pl": -7.276876999999999,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -178,7 +178,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "12 Dec 2026, 14:19 Madrid",
+  "last_check": "12 Dec 2026, 14:30 Madrid",
   "last_fill": {
     "time": "12 Dec 09:26 Madrid",
     "side": "sell",
