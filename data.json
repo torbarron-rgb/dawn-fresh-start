@@ -36,17 +36,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 9.60662,
-    "sol_price": 57.9156256110925,
+    "sol_price": 57.91020406819367,
     "usdc_price": 0.9998648029575528,
-    "balance_usd": 9.841534,
+    "balance_usd": 9.841511,
     "checked_at": "12 Dec 2026, 06:20 Madrid",
-    "checked_at_iso": "2026-12-12T06:20:24+01:00",
+    "checked_at_iso": "2026-12-12T06:20:27+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
   "updated": "12 Dec 2026, 06:20 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 9.841534,
+    "cash_usd": 9.841511,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -61,12 +61,12 @@
       },
       {
         "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
-        "symbol": "INSCRIBOOR",
-        "name": "INSCRIBOOR",
+        "symbol": "3WYm\u2026",
+        "name": "",
         "amount": 12528.310589,
         "usd": 1.955891,
         "change_24h": 4.3237,
-        "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
+        "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
@@ -82,7 +82,7 @@
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "12 Dec 2026, 06:19 Madrid"
+    "checked_at": "12 Dec 2026, 06:20 Madrid"
   },
   "positions": [],
   "pl": -6.409646,
