@@ -1282,3 +1282,4 @@
 - 12 Dec 2026, 18:15 Madrid: cash $11.91, coins 2 ($1.91), value $13.82, P/L -7.20 (-34.2%). New fills: 19. Leader Red last tx 98m ago, last $100+ swap 12 Dec 01:51 Madrid. Scripted run.
 - 12 Dec 2026, 18:20 Madrid: cash $11.91, coins 2 ($1.89), value $13.80, P/L -7.22 (-34.3%). New fills: 25. Leader Red last tx 105m ago, last $100+ swap 12 Dec 01:51 Madrid. Scripted run.
 - 12 Dec 2026, 18:35 Madrid: cash $11.91, coins 2 ($1.74), value $13.64, P/L -7.38 (-35.1%). New fills: 33. Leader Red last tx 120m ago, last $100+ swap 12 Dec 01:51 Madrid. Scripted run.
+- 12 Dec 2026, 18:45 Madrid: cash $11.91, coins 2 ($1.75), value $13.66, P/L -7.36 (-35.0%). New fills: 32. Leader Red last tx 130m ago, last $100+ swap 12 Dec 01:51 Madrid. Scripted run.
