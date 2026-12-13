@@ -37,17 +37,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 10.546207,
-    "sol_price": 57.32861393552673,
-    "usdc_price": 0.9998392583362486,
-    "balance_usd": 10.77833,
-    "checked_at": "13 Dec 2026, 14:32 Madrid",
-    "checked_at_iso": "2026-12-13T14:32:14+01:00",
+    "sol_price": 57.51604792905705,
+    "usdc_price": 0.999852897426404,
+    "balance_usd": 10.779238,
+    "checked_at": "13 Dec 2026, 14:38 Madrid",
+    "checked_at_iso": "2026-12-13T14:38:46+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "13 Dec 2026, 14:32 Madrid",
+  "updated": "13 Dec 2026, 14:38 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 10.77833,
+    "cash_usd": 10.779238,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -55,8 +55,8 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 0.912617,
-        "change_24h": -41.7608,
+        "usd": 0.95494,
+        "change_24h": -37.2744,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -65,18 +65,18 @@
         "symbol": "BKGY\u2026",
         "name": "",
         "amount": 26170.994038,
-        "usd": 0.208854,
-        "change_24h": -7.9846,
+        "usd": 0.216039,
+        "change_24h": -4.8192,
         "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @rockycrypto's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "13 Dec 2026, 14:32 Madrid"
+    "checked_at": "13 Dec 2026, 14:38 Madrid"
   },
   "positions": [],
-  "pl": -9.119841,
+  "pl": -9.069816,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -179,7 +179,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "13 Dec 2026, 14:32 Madrid",
+  "last_check": "13 Dec 2026, 14:38 Madrid",
   "last_fill": {
     "time": "13 Dec 13:07 Madrid",
     "side": "sell",
