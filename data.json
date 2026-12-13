@@ -52,8 +52,8 @@
     "coins": [
       {
         "mint": "AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump",
-        "symbol": "Aejo\u2026",
-        "name": "",
+        "symbol": "CONCENTRIC",
+        "name": "CONCENTRIC",
         "amount": 16653.273543,
         "usd": 4.037173,
         "change_24h": 7712.5782,
@@ -62,8 +62,8 @@
       },
       {
         "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
-        "symbol": "3WYm\u2026",
-        "name": "",
+        "symbol": "INSCRIBOOR",
+        "name": "INSCRIBOOR",
         "amount": 12528.310589,
         "usd": 1.132239,
         "change_24h": -42.9487,
@@ -72,8 +72,8 @@
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "BKGY\u2026",
-        "name": "",
+        "symbol": "SHRINCS",
+        "name": "SHRINCS",
         "amount": 26170.994038,
         "usd": 0.225913,
         "change_24h": 2.8905,
