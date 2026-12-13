@@ -1429,3 +1429,4 @@
 - 13 Dec 2026, 17:12 Madrid: ACTION: @rockycrypto closed 3 copied trades at a loss: CONCENTRIC −$1.13, CALYPSO −$1.00, Punch −$1.28. Account value ~$9.62 (vs $21.02 baseline), below the $10.00 recovery safety floor. Paused @rockycrypto in Dawn at the $10.00 safety floor (Mirror Sells ON, 0 live of 30). Mirror Sells stays ON for the open moonbags INSCRIBOOR & SHRINCS. Live leader: Paused.
 - 13 Dec 2026, 17:23 Madrid: cash $8.50, coins 2 ($1.11), value $9.61, P/L -11.41 (-54.3%). New fills: 38. Leader: none (copying paused). Scripted run.
 - 13 Dec 2026, 17:34 Madrid: cash $8.50, coins 2 ($1.08), value $9.58, P/L -11.44 (-54.4%). New fills: 38. Leader: none (copying paused). Scripted run.
+- 13 Dec 2026, 17:42 Madrid: cash $8.50, coins 2 ($1.14), value $9.64, P/L -11.38 (-54.2%). New fills: 36. Leader: none (copying paused). Scripted run.
