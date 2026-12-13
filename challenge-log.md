@@ -1427,3 +1427,4 @@
 - 13 Dec 2026, 16:58 Madrid: cash $6.43, coins 3 ($5.67), value $12.10, P/L -8.92 (-42.4%). New fills: 31. Leader 5ef41X last tx 3m ago, last $100+ swap 13 Dec 16:55 Madrid. Scripted run.
 - 13 Dec 2026, 17:09 Madrid: cash $7.75, coins 3 ($2.23), value $9.98, P/L -11.04 (-52.5%). New fills: 38. Leader 5ef41X last tx 1m ago, last $100+ swap 13 Dec 17:08 Madrid. Scripted run.
 - 13 Dec 2026, 17:12 Madrid: ACTION: @rockycrypto closed 3 copied trades at a loss: CONCENTRIC −$1.13, CALYPSO −$1.00, Punch −$1.28. Account value ~$9.62 (vs $21.02 baseline), below the $10.00 recovery safety floor. Paused @rockycrypto in Dawn at the $10.00 safety floor (Mirror Sells ON, 0 live of 30). Mirror Sells stays ON for the open moonbags INSCRIBOOR & SHRINCS. Live leader: Paused.
+- 13 Dec 2026, 17:23 Madrid: cash $8.50, coins 2 ($1.11), value $9.61, P/L -11.41 (-54.3%). New fills: 38. Leader: none (copying paused). Scripted run.
