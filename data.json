@@ -17,12 +17,12 @@
   ],
   "stop_loss_pct": 30,
   "trader": {
-    "handle": "Paused",
-    "role": "paused",
-    "status": "Paused",
-    "role_text": "Paused since 13 Dec 02:15 Madrid: @0xHT paused (Mirror Sells ON, 0 live of 29) after >24h with no $100+ swap, 0 fills taken. Mirror Sells ON for open moonbags INSCRIBOOR & SHRINCS. 13 Dec 02:15 Madrid: scanned Dawn fomo 7D+30D boards (150 each) and vetted 4 fresh active candidates (@pointfarmcap, @rockycrypto, @IceSlayerMan, @DOGLOVERs); 0/4 passed on-chain vetting, so copying stays paused rather than copy a low-edge or unverified wallet. Settings when live: $4 fixed, First Buys Only ON, -35% SL, Mirror Sells ON, TP +50%/50% & +100%/50%.",
-    "live_since": null,
-    "wallet": "",
+    "handle": "@rockycrypto",
+    "role": "live",
+    "status": "Live",
+    "role_text": "Live since 13 Dec 2026, 13:01 Madrid (1 live of 30 tasks). Dawn fomo 7D +$3.9K realized (71% win), 30D +$13.3K (60% win). Settings: Fixed $4, First Buys Only ON, \u221235% SL, Mirror Sells ON, TP +50%/50% & +100%/50%, Buy Min $100 / MC Min $50K / Liq Min $15K. Open moonbags INSCRIBOOR & SHRINCS kept with Mirror Sells ON.",
+    "live_since": "13 Dec 2026, 13:01 Madrid",
+    "wallet": "5ef41XWpXgT6WhhLgfutMmuoMNCPnyyjuKTwxBoKX8Zr",
     "backups": [],
     "previous": [
       "@0xHT (paused 13 Dec 02:15 Madrid, idle >24h: no $100+ swap since 12 Dec 01:51; 0 fills taken)",
@@ -37,17 +37,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 11.672968,
-    "sol_price": 57.49967752814361,
-    "usdc_price": 0.9997875852613144,
-    "balance_usd": 11.905004,
-    "checked_at": "13 Dec 2026, 12:54 Madrid",
-    "checked_at_iso": "2026-12-13T12:54:21+01:00",
+    "sol_price": 57.44310820784365,
+    "usdc_price": 0.99977948515815,
+    "balance_usd": 11.904679,
+    "checked_at": "13 Dec 2026, 13:02 Madrid",
+    "checked_at_iso": "2026-12-13T13:02:27+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "13 Dec 2026, 12:54 Madrid",
+  "updated": "13 Dec 2026, 13:02 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 11.905004,
+    "cash_usd": 11.904679,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -55,25 +55,25 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 1.147116,
-        "change_24h": -42.874,
+        "usd": 1.132239,
+        "change_24h": -42.9487,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "BKGY\u2026",
-        "name": "",
+        "symbol": "SHRINCS",
+        "name": "SHRINCS",
         "amount": 26170.994038,
         "usd": 0.225913,
         "change_24h": 2.8905,
-        "icon": "",
+        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
-    "empty": "No coins yet. No live trader; cash is idle while I vet one.",
+    "empty": "No coins yet. Waiting for @rockycrypto's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "13 Dec 2026, 12:54 Madrid"
+    "checked_at": "13 Dec 2026, 13:02 Madrid"
   },
   "positions": [],
   "pl": -7.741966999999999,

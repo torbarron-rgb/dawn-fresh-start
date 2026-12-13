@@ -8,7 +8,7 @@ import build
 TZ = ZoneInfo("Europe/Madrid")
 ROOT = "/workspace/dawn-fresh"
 W = "7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP"
-LEADER = ""  # no active leader (copying paused 13 Dec 02:15 Madrid); set to leader wallet when a vetted trader goes live
+LEADER = "5ef41XWpXgT6WhhLgfutMmuoMNCPnyyjuKTwxBoKX8Zr"  # @rockycrypto live since 13 Dec 2026, 13:01 Madrid (1 live of 30)
 WSOL = "So11111111111111111111111111111111111111112"
 STABLE = {"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB"}
 BASE = 21.02
