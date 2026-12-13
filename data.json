@@ -36,47 +36,57 @@
   },
   "fallback": {
     "sol": 0.00407856,
-    "usdc": 11.672968,
-    "sol_price": 57.435090782805624,
-    "usdc_price": 0.99977948515815,
-    "balance_usd": 11.904646,
-    "checked_at": "13 Dec 2026, 13:02 Madrid",
-    "checked_at_iso": "2026-12-13T13:02:43+01:00",
+    "usdc": 7.322968,
+    "sol_price": 57.41865756179567,
+    "usdc_price": 0.9997786692515702,
+    "balance_usd": 7.555533,
+    "checked_at": "13 Dec 2026, 13:04 Madrid",
+    "checked_at_iso": "2026-12-13T13:04:32+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
   "updated": "13 Dec 2026, 13:04 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 11.904646,
+    "cash_usd": 7.555533,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
+        "mint": "AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump",
+        "symbol": "Aejo\u2026",
+        "name": "",
+        "amount": 16653.273543,
+        "usd": 4.037173,
+        "change_24h": 7712.5782,
+        "icon": "",
+        "url": "https://dexscreener.com/solana/AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump"
+      },
+      {
         "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
-        "symbol": "INSCRIBOOR",
-        "name": "INSCRIBOOR",
+        "symbol": "3WYm\u2026",
+        "name": "",
         "amount": 12528.310589,
         "usd": 1.132239,
         "change_24h": -42.9487,
-        "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
+        "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "SHRINCS",
-        "name": "SHRINCS",
+        "symbol": "BKGY\u2026",
+        "name": "",
         "amount": 26170.994038,
         "usd": 0.225913,
         "change_24h": 2.8905,
-        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
+        "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @rockycrypto's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "13 Dec 2026, 13:02 Madrid"
+    "checked_at": "13 Dec 2026, 13:04 Madrid"
   },
   "positions": [],
-  "pl": -7.7572019999999995,
+  "pl": -7.757168999999999,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",

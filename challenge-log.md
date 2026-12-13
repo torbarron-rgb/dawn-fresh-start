@@ -1399,3 +1399,4 @@
 - 13 Dec 2026, 13:01 Madrid: ACTION: @rockycrypto (5ef41XWpXgT6WhhLgfutMmuoMNCPnyyjuKTwxBoKX8Zr) now LIVE in Dawn (1 live of 30 tasks). Dawn fomo 7D +$3.9K (71% win), 30D +$13.3K (60% win). Settings: Fixed $4, First Buys Only ON, −35% SL, Mirror Sells ON, TP +50%/50% & +100%/50%, Buy Min $100 / MC Min $50K / Liq Min $15K. Live leader: @rockycrypto.
 - 13 Dec 2026, 13:03 Madrid: cash $11.90, coins 2 ($1.36), value $13.26, P/L -7.76 (-36.9%). New fills: 20. Leader 5ef41X last tx 8m ago, last $100+ swap 13 Dec 12:54 Madrid. Scripted run.
 - 13 Dec 2026, 13:04 Madrid: cash $11.90, coins 2 ($1.36), value $13.26, P/L -7.76 (-36.9%). New fills: 14. Leader 5ef41X last tx -1m ago, last $100+ swap 13 Dec 13:04 Madrid. Scripted run.
+- 13 Dec 2026, 13:04 Madrid: cash $11.90, coins 2 ($1.36), value $13.26, P/L -7.76 (-36.9%). New fills: 19. Leader 5ef41X last tx -1m ago, last $100+ swap 13 Dec 13:04 Madrid. Scripted run.
