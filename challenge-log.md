@@ -1382,3 +1382,4 @@
 - 13 Dec 2026, 10:15 Madrid: Autonomous trader scan (Dawn fomo 7D/30D top 150 + off-Dawn 19 new Kolscan + 314 GeckoTerminal liquid-pool wallets; 163 on-chain fetched, 8 deep-vetted). Closest candidate `xoLomzJioS3jjDY9iA8fUWDXGASvhA2gAbXvrdzytVy` passed 30h on-chain check (+36.4%, 3/4 wins) but FAILED Dawn 7D/30D lookup (7D -$8,147 / 11% win, 30D -$11,053 / 37% win). 0/8 passed overall; copying stays paused (0 live of 29, Mirror Sells ON).
 - 13 Dec 2026, 10:27 Madrid: cash $11.91, coins 2 ($1.41), value $13.31, P/L -7.71 (-36.7%). New fills: 31. Leader: none (copying paused). Scripted run.
 - 13 Dec 2026, 10:34 Madrid: cash $11.91, coins 2 ($1.32), value $13.23, P/L -7.79 (-37.1%). New fills: 32. Leader: none (copying paused). Scripted run.
+- 13 Dec 2026, 10:40 Madrid: cash $11.91, coins 2 ($1.28), value $13.18, P/L -7.84 (-37.3%). New fills: 32. Leader: none (copying paused). Scripted run.
