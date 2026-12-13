@@ -38,17 +38,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 8.264973,
-    "sol_price": 57.79504517827266,
-    "usdc_price": 0.9996876849843616,
-    "balance_usd": 8.498112,
-    "checked_at": "13 Dec 2026, 19:38 Madrid",
-    "checked_at_iso": "2026-12-13T19:38:35+01:00",
+    "sol_price": 57.71016654689241,
+    "usdc_price": 0.9996976420662512,
+    "balance_usd": 8.497848,
+    "checked_at": "13 Dec 2026, 19:53 Madrid",
+    "checked_at_iso": "2026-12-13T19:53:52+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "13 Dec 2026, 19:38 Madrid",
+  "updated": "13 Dec 2026, 19:53 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 8.498112,
+    "cash_usd": 8.497848,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -56,28 +56,28 @@
         "symbol": "3WYm\u2026",
         "name": "",
         "amount": 12528.310589,
-        "usd": 1.359205,
-        "change_24h": -6.1349,
+        "usd": 1.437954,
+        "change_24h": -0.4486,
         "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "SHRINCS",
-        "name": "SHRINCS",
+        "symbol": "BKGY\u2026",
+        "name": "",
         "amount": 26170.994038,
-        "usd": 0.246419,
-        "change_24h": 30.0919,
-        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
+        "usd": 0.284978,
+        "change_24h": 55.0177,
+        "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "13 Dec 2026, 19:38 Madrid"
+    "checked_at": "13 Dec 2026, 19:53 Madrid"
   },
   "positions": [],
-  "pl": -11.088231999999998,
+  "pl": -10.806819,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -180,11 +180,11 @@
       "decimals": 6
     }
   ],
-  "last_check": "13 Dec 2026, 19:38 Madrid",
+  "last_check": "13 Dec 2026, 19:53 Madrid",
   "last_fill": {
     "time": "13 Dec 17:09 Madrid",
     "side": "sell",
-    "symbol": "CALYPSO",
+    "symbol": "HSvdX4",
     "usd": 0.75
   }
 }
