@@ -784,6 +784,90 @@
       "rpc_slot": 480773883,
       "price_source": "https://lite-api.jup.ag/price/v3",
       "source": "solana RPC + Jupiter lite v3"
+    },
+    {
+      "date": "2026-12-13",
+      "checked_at": "2026-12-13T23:25:50+01:00",
+      "checked_at_madrid": "13 Dec 2026, 23:25 Madrid",
+      "sol": 0.00407856,
+      "usdc": 8.264973,
+      "sol_price": 57.296666940201014,
+      "usdc_price": 0.9997104946560317,
+      "sol_usd": 0.23368789391562625,
+      "usdc_usd": 8.262580246148746,
+      "tokens": [
+        {
+          "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
+          "symbol": "INSCRIBOOR",
+          "name": "INSCRIBOOR",
+          "amount": 12528.310589,
+          "usd_price": 0.00016185825082491842,
+          "usd": 2.0278104377268433,
+          "bought_after_start": true
+        },
+        {
+          "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
+          "symbol": "SHRINCS",
+          "name": "SHRINCS",
+          "amount": 26170.994038,
+          "usd_price": 0.000011294643990083047,
+          "usd": 0.29559206052579595,
+          "bought_after_start": true
+        }
+      ],
+      "excluded_prestart_tokens": [
+        {
+          "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+          "symbol": "ZEC",
+          "name": "Zcash",
+          "amount": 0.00001866,
+          "usd_price": 720.5343353936412,
+          "usd": 0.013445170698445346,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump",
+          "symbol": "PUMPCHAN",
+          "name": "PumpChan",
+          "amount": 39.157551,
+          "usd_price": 0.000002182974769243297,
+          "usd": 0.00008547994585835763,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "3sHVVD6VQ15hzYp2pgURmF2V1FRBV4nm4fvK5SnEpump",
+          "symbol": "SWARMCHASERS",
+          "name": "SWARMCHASERS",
+          "amount": 153289.283695,
+          "usd_price": "unknown",
+          "usd": "unknown",
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        }
+      ],
+      "account_value": 10.81967063831701,
+      "deposited_total": 21.02,
+      "pl_since_start": -10.20032936168299,
+      "pl_since_start_pct": -48.52678097851089,
+      "pl_today": -2.5781806967227965,
+      "best_day": {
+        "date": "2026-12-10",
+        "pl_today": 4.608533417847655,
+        "account_value": 16.204947987852822
+      },
+      "fills_today": [
+        "13 Dec 2026, 02:15 Madrid: ACTION: paused @0xHT in Dawn (Mirror Sells ON, 0 live of 29) after >24h without a $100+ swap (last $100+ swap 12 Dec 01:51 Madrid); 0 fills taken while copying @0xHT. Mirror Sells stays ON for the open moonbags INSCRIBOOR & SHRINCS. Live leader: Paused. Scanned Dawn fomo 7D+30D boards (150 each) and vetted 4 fresh active candidates on-chain: @pointfarmcap (closed-trade record not verifiable in the ~33h RPC window; recent buys are adds to existing STONK/ZCAT/STONKS bags), @rockycrypto (cycle win rate 60% but realized only +1.4%, losses briefed -23.5% and Moe -48%, 2 of 6 tokens below MC/liq filters), @IceSlayerMan (median buy $50, 0 buys in 24h, tokens at ~$1-3K MC), @DOGLOVERs (median buy $50, no $100+ buys, SUPERDOG liquidity ~$3K). 0/4 passed on-chain vetting; keeping copying paused rather than copy a low-edge or unverified wallet. Recovery safety floor $10.00.",
+        "13 Dec 2026, 13:01 Madrid: ACTION: @rockycrypto (5ef41XWpXgT6WhhLgfutMmuoMNCPnyyjuKTwxBoKX8Zr) now LIVE in Dawn (1 live of 30 tasks). Dawn fomo 7D +$3.9K (71% win), 30D +$13.3K (60% win). Settings: Fixed $4, First Buys Only ON, −35% SL, Mirror Sells ON, TP +50%/50% & +100%/50%, Buy Min $100 / MC Min $50K / Liq Min $15K. Live leader: @rockycrypto.",
+        "13 Dec 2026, 13:04 Madrid: New copied buy detected on-chain: CONCENTRIC (AejoXuZM…pump) ~$4.04, wallet tx Q4NRmgfhFZW3apvMpUPK at 13:04 Madrid; cash USDC 11.67 -> 7.32. Restored coin labels INSCRIBOOR & SHRINCS (and labelled CONCENTRIC) after monitor refresh fell back to mint prefixes.",
+        "13 Dec 2026, 17:12 Madrid: ACTION: @rockycrypto closed 3 copied trades at a loss: CONCENTRIC −$1.13, CALYPSO −$1.00, Punch −$1.28. Account value ~$9.62 (vs $21.02 baseline), below the $10.00 recovery safety floor. Paused @rockycrypto in Dawn at the $10.00 safety floor (Mirror Sells ON, 0 live of 30). Mirror Sells stays ON for the open moonbags INSCRIBOOR & SHRINCS. Live leader: Paused."
+      ],
+      "fills_note": "4 copied fill line(s) in today's log.",
+      "rpc": "https://api.mainnet-beta.solana.com",
+      "rpc_slot": 481174702,
+      "price_source": "https://lite-api.jup.ag/price/v3",
+      "source": "solana RPC + Jupiter lite v3"
     }
   ]
 }
