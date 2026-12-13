@@ -8,7 +8,7 @@ import build
 TZ = ZoneInfo("Europe/Madrid")
 ROOT = "/workspace/dawn-fresh"
 W = "7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP"
-LEADER = "GkEg3cEW2V1RmvuM2CuhJGJmgBRbyyC5dNvBt5KGuxPy"
+LEADER = ""  # no active leader (copying paused 13 Dec 02:15 Madrid); set to leader wallet when a vetted trader goes live
 WSOL = "So11111111111111111111111111111111111111112"
 STABLE = {"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB"}
 BASE = 21.02
@@ -117,9 +117,9 @@ idle_h = (now - lr) / 3600 if (lr and LEADER) else None
 if idle_h is not None and idle_h >= 24 and now - (st.get("idle_flag_ts") or 0) > 6 * 3600:
     st["idle_flag_ts"] = now
     ev.append(f"SWITCH_RULE leader idle: no $100+ swap for {idle_h:.0f}h (last {mad(lr)} Madrid) -> vet replacement or pause")
-if value <= 14.71 and not st.get("stop_hit"):
+if value <= 10.00 and not st.get("stop_hit"):
     st["stop_hit"] = True
-    ev.append(f"STOP_LOSS value ${value:.2f} <= $14.71 -> pause copy task (Mirror Sells ON) and message Tor once")
+    ev.append(f"SAFETY_FLOOR value ${value:.2f} <= $10.00 recovery safety floor -> pause copy task (Mirror Sells ON) and message Tor once")
 ms = st.get("milestones") or []
 for p in (25, 50, 100):
     if plpct >= p and p not in ms:
@@ -135,11 +135,15 @@ build.DATA_PATH.write_text(json.dumps(data, indent=2) + "\n")
 r = subprocess.run(["python3", f"{ROOT}/build.py"], capture_output=True, text=True)
 if r.returncode: errs.append("build: " + r.stderr[-300:])
 lt = st.get("leader_last_tx_ts")
-lt_txt = f"{(now - lt) / 60:.0f}m ago" if lt else "unknown"
-lr_txt = (mad(lr) + " Madrid") if lr else "none seen in scan"
+if not LEADER:
+    leader_txt = "Leader: none (copying paused)"
+else:
+    lt_txt = f"{(now - lt) / 60:.0f}m ago" if lt else "unknown"
+    lr_txt = (mad(lr) + " Madrid") if lr else "none seen in scan"
+    leader_txt = f"Leader {LEADER[:6]} last tx {lt_txt}, last $100+ swap {lr_txt}"
 nf = sum(1 for e in ev if e.startswith("NEW_FILL"))
 line = (f"- {stamp}: cash ${float(fb.get('balance_usd') or 0):.2f}, coins {len(coins)} (${coins_usd:.2f}), value ${value:.2f}, "
-        f"P/L {pl:+.2f} ({plpct:+.1f}%). New fills: {nf}. Leader Red last tx {lt_txt}, last $100+ swap {lr_txt}. Scripted run."
+        f"P/L {pl:+.2f} ({plpct:+.1f}%). New fills: {nf}. {leader_txt}. Scripted run."
         + (f" Errors: {'; '.join(errs)}" if errs else ""))
 with open(f"{ROOT}/challenge-log.md", "a") as fh: fh.write(line + "\n")
 def g(*a): return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True)
