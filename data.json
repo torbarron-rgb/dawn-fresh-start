@@ -38,17 +38,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 8.264973,
-    "sol_price": 57.73122122036298,
-    "usdc_price": 0.9996925342098355,
-    "balance_usd": 8.497892,
-    "checked_at": "13 Dec 2026, 20:05 Madrid",
-    "checked_at_iso": "2026-12-13T20:05:54+01:00",
+    "sol_price": 57.864436222547745,
+    "usdc_price": 0.9997366566195328,
+    "balance_usd": 8.4988,
+    "checked_at": "13 Dec 2026, 20:16 Madrid",
+    "checked_at_iso": "2026-12-13T20:16:33+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "13 Dec 2026, 20:05 Madrid",
+  "updated": "13 Dec 2026, 20:17 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 8.497892,
+    "cash_usd": 8.4988,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -77,7 +77,7 @@
     "checked_at": "13 Dec 2026, 20:05 Madrid"
   },
   "positions": [],
-  "pl": -10.795907999999999,
+  "pl": -10.79503,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -180,7 +180,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "13 Dec 2026, 20:05 Madrid",
+  "last_check": "13 Dec 2026, 20:17 Madrid",
   "last_fill": {
     "time": "13 Dec 17:09 Madrid",
     "side": "sell",
