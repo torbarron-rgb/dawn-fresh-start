@@ -93,14 +93,15 @@ if len(recent_buys) > 3 and now - (st.get("burst_flag_ts") or 0) > 1800:
     ev.append(f"SWITCH_RULE burst: {len(recent_buys)} copied buys in 30 min")
 try:
     if not LEADER: raise StopIteration
-    ls = rpc("getSignaturesForAddress", [LEADER, {"limit": 40}]) or []
+    ls = rpc("getSignaturesForAddress", [LEADER, {"limit": 15}]) or []
     if ls: st["leader_last_tx_ts"] = ls[0].get("blockTime")
-    checked = 0
+    checked = 0; t0 = time.time()
     for s in ls:
-        if s["signature"] == st.get("leader_sig") or checked >= 25: break
+        if s["signature"] == st.get("leader_sig") or checked >= 6 or time.time() - t0 > 25: break
         if s.get("err"): continue
         checked += 1
-        tx = gettx(s["signature"])
+        try: tx = build.rpc_call(build.RPCS[0], "getTransaction", [s["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}], timeout=8)
+        except Exception: tx = None
         time.sleep(0.3)
         if not tx: continue
         sol, stab, tok = deltas(tx, LEADER)
