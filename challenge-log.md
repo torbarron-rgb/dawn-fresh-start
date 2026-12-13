@@ -1464,3 +1464,4 @@
 - 13 Dec 2026, 23:02 Madrid: cash $8.50, coins 2 ($2.39), value $10.88, P/L -10.14 (-48.2%). New fills: 33. Leader: none (copying paused). Scripted run.
 - 13 Dec 23:08 Madrid: ramp-up per Tor. Fresh fomo scan found no trader active in the last 12h. Partial on-chain re-vet of @LookingForward (3uySfv…): swap 22:58, 16 swaps in 24h, median buy about $1K, burst 2, high-MC tokens, 1 closed trip +76 SOL. Launched live at $4 fixed with standard rails (TP L2 sells 50% of the original bag). Dawn shows $8.26 ready plus $2.85 in positions.
 - 13 Dec 2026, 23:14 Madrid: cash $8.50, coins 2 ($2.45), value $10.95, P/L -10.07 (-47.9%). New fills: 35. Leader 3uySfv last tx 15m ago, last $100+ swap 13 Dec 22:58 Madrid. Scripted run.
+- 13 Dec 2026, 23:18 Madrid: cash $8.50, coins 2 ($2.32), value $10.82, P/L -10.20 (-48.5%). New fills: 37. Leader 3uySfv last tx 19m ago, last $100+ swap 13 Dec 22:58 Madrid. Scripted run.
