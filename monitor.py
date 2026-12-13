@@ -8,7 +8,7 @@ import build
 TZ = ZoneInfo("Europe/Madrid")
 ROOT = "/workspace/dawn-fresh"
 W = "7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP"
-LEADER = ""  # copying paused: @rockycrypto paused 13 Dec 2026, 17:12 Madrid at $10.00 recovery safety floor (Mirror Sells ON, 0 live of 30)
+LEADER = "3uySfvaLzfp2w7zD47BGmoWXaU5GRCEpJLTPnzVsosak"  # @LookingForward live 13 Dec 2026 23:08 Madrid, $4 fixed, 1 live of 31
 WSOL = "So11111111111111111111111111111111111111112"
 STABLE = {"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB"}
 BASE = 21.02
