@@ -37,17 +37,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 11.672968,
-    "sol_price": 57.42611856349426,
-    "usdc_price": 0.9997811836245707,
-    "balance_usd": 11.90463,
-    "checked_at": "13 Dec 2026, 13:03 Madrid",
-    "checked_at_iso": "2026-12-13T13:03:44+01:00",
+    "sol_price": 57.435090782805624,
+    "usdc_price": 0.99977948515815,
+    "balance_usd": 11.904646,
+    "checked_at": "13 Dec 2026, 13:02 Madrid",
+    "checked_at_iso": "2026-12-13T13:02:43+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "13 Dec 2026, 13:03 Madrid",
+  "updated": "13 Dec 2026, 13:04 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 11.90463,
+    "cash_usd": 11.904646,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -73,10 +73,10 @@
     ],
     "empty": "No coins yet. Waiting for @rockycrypto's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "13 Dec 2026, 13:03 Madrid"
+    "checked_at": "13 Dec 2026, 13:02 Madrid"
   },
   "positions": [],
-  "pl": -7.757168999999999,
+  "pl": -7.7572019999999995,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -149,6 +149,11 @@
       "decimals": 6
     },
     {
+      "pubkey": "6vwrMJ26wZPPzAs326ef8VYCiPeB8ZrQXiLwDN95BnWL",
+      "mint": "AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump",
+      "decimals": 6
+    },
+    {
       "pubkey": "7Xg7GEGRyQkJnpUdZSRsGMY5wuAfARvPW2noMzVmCgTe",
       "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
       "decimals": 6
@@ -179,7 +184,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "13 Dec 2026, 13:03 Madrid",
+  "last_check": "13 Dec 2026, 13:04 Madrid",
   "last_fill": {
     "time": "12 Dec 09:26 Madrid",
     "side": "sell",
