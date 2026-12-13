@@ -1434,3 +1434,4 @@
 - 13 Dec 2026, 18:02 Madrid: cash $8.50, coins 2 ($1.30), value $9.80, P/L -11.22 (-53.4%). New fills: 38. Leader: none (copying paused). Scripted run.
 - 13 Dec 2026, 18:13 Madrid: cash $8.50, coins 2 ($1.31), value $9.81, P/L -11.21 (-53.3%). New fills: 36. Leader: none (copying paused). Scripted run.
 - 13 Dec 2026, 18:25 Madrid: cash $8.50, coins 2 ($1.31), value $9.81, P/L -11.21 (-53.3%). New fills: 37. Leader: none (copying paused). Scripted run.
+- 13 Dec 2026, 18:29 Madrid: cash $8.50, coins 2 ($1.33), value $9.83, P/L -11.19 (-53.3%). New fills: 38. Leader: none (copying paused). Scripted run.
