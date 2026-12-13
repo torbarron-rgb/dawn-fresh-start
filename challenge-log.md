@@ -1403,3 +1403,4 @@
 - 13 Dec 2026, 13:04 Madrid: New copied buy detected on-chain: CONCENTRIC (AejoXuZM…pump) ~$4.04, wallet tx Q4NRmgfhFZW3apvMpUPK at 13:04 Madrid; cash USDC 11.67 -> 7.32. Restored coin labels INSCRIBOOR & SHRINCS (and labelled CONCENTRIC) after monitor refresh fell back to mint prefixes.
 - 13 Dec 2026, 13:10 Madrid: cash $10.78, coins 2 ($1.29), value $12.07, P/L -8.95 (-42.6%). New fills: 32. Leader 5ef41X last tx 1m ago, last $100+ swap 13 Dec 13:08 Madrid. Scripted run.
 - 13 Dec 2026, 13:26 Madrid: cash $10.78, coins 2 ($1.26), value $12.04, P/L -8.98 (-42.7%). New fills: 31. Leader 5ef41X last tx 7m ago, last $100+ swap 13 Dec 13:19 Madrid. Scripted run.
+- 13 Dec 2026, 13:33 Madrid: cash $10.78, coins 2 ($1.26), value $12.04, P/L -8.98 (-42.7%). New fills: 33. Leader 5ef41X last tx 13m ago, last $100+ swap 13 Dec 13:19 Madrid. Scripted run.
