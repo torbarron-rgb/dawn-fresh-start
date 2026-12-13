@@ -36,37 +36,27 @@
   },
   "fallback": {
     "sol": 0.00407856,
-    "usdc": 7.322968,
-    "sol_price": 57.41865756179567,
-    "usdc_price": 0.9997786692515702,
-    "balance_usd": 7.555533,
-    "checked_at": "13 Dec 2026, 13:04 Madrid",
-    "checked_at_iso": "2026-12-13T13:04:32+01:00",
+    "usdc": 10.546207,
+    "sol_price": 57.34104586275981,
+    "usdc_price": 0.9998047750924991,
+    "balance_usd": 10.778017,
+    "checked_at": "13 Dec 2026, 13:10 Madrid",
+    "checked_at_iso": "2026-12-13T13:10:04+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "13 Dec 2026, 13:04 Madrid",
+  "updated": "13 Dec 2026, 13:10 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 7.555533,
+    "cash_usd": 10.778017,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
-        "mint": "AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump",
-        "symbol": "CONCENTRIC",
-        "name": "CONCENTRIC",
-        "amount": 16653.273543,
-        "usd": 4.037173,
-        "change_24h": 7712.5782,
-        "icon": "",
-        "url": "https://dexscreener.com/solana/AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump"
-      },
-      {
         "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
-        "symbol": "INSCRIBOOR",
-        "name": "INSCRIBOOR",
+        "symbol": "3WYm\u2026",
+        "name": "",
         "amount": 12528.310589,
-        "usd": 1.132239,
-        "change_24h": -42.9487,
+        "usd": 1.063809,
+        "change_24h": -45.8505,
         "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -77,16 +67,16 @@
         "amount": 26170.994038,
         "usd": 0.225913,
         "change_24h": 2.8905,
-        "icon": "",
+        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @rockycrypto's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "13 Dec 2026, 13:04 Madrid"
+    "checked_at": "13 Dec 2026, 13:10 Madrid"
   },
   "positions": [],
-  "pl": -7.757168999999999,
+  "pl": -8.952242,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -159,11 +149,6 @@
       "decimals": 6
     },
     {
-      "pubkey": "6vwrMJ26wZPPzAs326ef8VYCiPeB8ZrQXiLwDN95BnWL",
-      "mint": "AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump",
-      "decimals": 6
-    },
-    {
       "pubkey": "7Xg7GEGRyQkJnpUdZSRsGMY5wuAfARvPW2noMzVmCgTe",
       "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
       "decimals": 6
@@ -194,11 +179,11 @@
       "decimals": 6
     }
   ],
-  "last_check": "13 Dec 2026, 13:04 Madrid",
+  "last_check": "13 Dec 2026, 13:10 Madrid",
   "last_fill": {
-    "time": "12 Dec 09:26 Madrid",
+    "time": "13 Dec 13:07 Madrid",
     "side": "sell",
-    "symbol": "BRO",
-    "usd": 2.07
+    "symbol": "CONCENTRIC",
+    "usd": 3.22
   }
 }
