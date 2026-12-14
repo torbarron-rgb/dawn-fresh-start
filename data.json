@@ -38,17 +38,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 7.305641,
-    "sol_price": 55.31386326307319,
-    "usdc_price": 0.9997078295452503,
-    "balance_usd": 7.529107,
-    "checked_at": "14 Dec 2026, 23:34 Madrid",
-    "checked_at_iso": "2026-12-14T23:34:30+01:00",
+    "sol_price": 55.167010420803656,
+    "usdc_price": 0.9997155857778921,
+    "balance_usd": 7.528565,
+    "checked_at": "14 Dec 2026, 23:46 Madrid",
+    "checked_at_iso": "2026-12-14T23:46:09+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "14 Dec 2026, 23:34 Madrid",
+  "updated": "14 Dec 2026, 23:46 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 7.529107,
+    "cash_usd": 7.528565,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -56,8 +56,8 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 1.613954,
-        "change_24h": -6.8147,
+        "usd": 1.167771,
+        "change_24h": -35.8512,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -74,10 +74,10 @@
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "14 Dec 2026, 23:34 Madrid"
+    "checked_at": "14 Dec 2026, 23:46 Madrid"
   },
   "positions": [],
-  "pl": -11.509877,
+  "pl": -11.956603999999999,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -180,11 +180,11 @@
       "decimals": 6
     }
   ],
-  "last_check": "14 Dec 2026, 23:34 Madrid",
+  "last_check": "14 Dec 2026, 23:46 Madrid",
   "last_fill": {
     "time": "29 Oct 22:49 Madrid",
     "side": "sell",
-    "symbol": "6GmAFS",
+    "symbol": "STONK",
     "usd": 5.54
   }
 }
