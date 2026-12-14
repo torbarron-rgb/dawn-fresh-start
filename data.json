@@ -38,17 +38,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 8.264973,
-    "sol_price": 58.086402731356,
-    "usdc_price": 0.99971166807167,
-    "balance_usd": 8.499499,
-    "checked_at": "14 Dec 2026, 07:28 Madrid",
-    "checked_at_iso": "2026-12-14T07:28:41+01:00",
+    "sol_price": 58.06096440564542,
+    "usdc_price": 0.999720741299575,
+    "balance_usd": 8.49947,
+    "checked_at": "14 Dec 2026, 07:40 Madrid",
+    "checked_at_iso": "2026-12-14T07:40:12+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "14 Dec 2026, 07:28 Madrid",
+  "updated": "14 Dec 2026, 07:40 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 8.499499,
+    "cash_usd": 8.49947,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -56,8 +56,8 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 2.106636,
-        "change_24h": 42.3421,
+        "usd": 2.117347,
+        "change_24h": 42.8148,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -74,10 +74,10 @@
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "14 Dec 2026, 07:28 Madrid"
+    "checked_at": "14 Dec 2026, 07:40 Madrid"
   },
   "positions": [],
-  "pl": -10.066196,
+  "pl": -10.123401000000001,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -180,11 +180,11 @@
       "decimals": 6
     }
   ],
-  "last_check": "14 Dec 2026, 07:28 Madrid",
+  "last_check": "14 Dec 2026, 07:40 Madrid",
   "last_fill": {
-    "time": "13 Dec 17:09 Madrid",
+    "time": "10 Dec 15:47 Madrid",
     "side": "sell",
-    "symbol": "HSvdX4",
-    "usd": 0.75
+    "symbol": "INSCRIBOOR",
+    "usd": 3.41
   }
 }
