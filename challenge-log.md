@@ -1573,3 +1573,5 @@
 - 14 Dec 2026, 15:55 Madrid: cash $7.54, coins 2 ($2.73), value $10.27, P/L -10.75 (-51.2%). New fills: 39. Leader 3uySfv last tx -0m ago, last $100+ swap 14 Dec 15:55 Madrid. Scripted run.
 - 14 Dec 2026, 16:01 Madrid: cash $7.54, coins 2 ($2.74), value $10.28, P/L -10.74 (-51.1%). New fills: 38. Leader 3uySfv last tx 2m ago, last $100+ swap 14 Dec 15:57 Madrid. Scripted run.
 - 14 Dec 2026, 16:17 Madrid: cash $7.54, coins 2 ($2.50), value $10.04, P/L -10.98 (-52.2%). New fills: 38. Leader 3uySfv last tx 8m ago, last $100+ swap 14 Dec 15:57 Madrid. Scripted run.
+
+- 14 Dec 2026 16:23 Madrid: BROK closed at a loss ($4.00 in, $3.39 back, realised -$0.61), the first losing close for @LookingForward. Per the first-loss rule, paused the LookingForward task in Dawn (Mirror Sells ON). 0 of 31 tasks live. Value about $10.04, above the $10 floor. Next leader only after a full re-vet.
