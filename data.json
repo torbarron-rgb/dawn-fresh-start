@@ -38,17 +38,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 8.264973,
-    "sol_price": 57.520241703070205,
-    "usdc_price": 0.9997150574015149,
-    "balance_usd": 8.497218,
-    "checked_at": "14 Dec 2026, 09:34 Madrid",
-    "checked_at_iso": "2026-12-14T09:34:13+01:00",
+    "sol_price": 57.31051076050251,
+    "usdc_price": 0.9997230921160695,
+    "balance_usd": 8.496429,
+    "checked_at": "14 Dec 2026, 09:43 Madrid",
+    "checked_at_iso": "2026-12-14T09:43:51+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "14 Dec 2026, 09:34 Madrid",
+  "updated": "14 Dec 2026, 09:43 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 8.497218,
+    "cash_usd": 8.496429,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -57,7 +57,7 @@
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
         "usd": 2.26107,
-        "change_24h": 79.8261,
+        "change_24h": 91.9597,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -74,10 +74,10 @@
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "14 Dec 2026, 09:34 Madrid"
+    "checked_at": "14 Dec 2026, 09:43 Madrid"
   },
   "positions": [],
-  "pl": -9.957806,
+  "pl": -9.958609,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -180,11 +180,11 @@
       "decimals": 6
     }
   ],
-  "last_check": "14 Dec 2026, 09:34 Madrid",
+  "last_check": "14 Dec 2026, 09:43 Madrid",
   "last_fill": {
-    "time": "13 Dec 13:04 Madrid",
-    "side": "buy",
-    "symbol": "CONCENTRIC",
-    "usd": 4.35
+    "time": "13 Dec 17:09 Madrid",
+    "side": "sell",
+    "symbol": "CALYPSO",
+    "usd": 0.75
   }
 }
