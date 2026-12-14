@@ -1534,3 +1534,4 @@
 - Live leader @LookingForward (3uySfv…, live since 13 Dec 23:08): last $100+ swap 13 Dec 22:58 Madrid (~11h, within 24h rule); 0 follower fills/closed trades yet, so no net-negative follower result. Account value ~$11.06 (−47.4% vs $21.02), cash $8.50 idle + INSCRIBOOR/SHRINCS moonbags.
 - Switch conditions not met (no vetting failure, no >24h gap, no negative follower closes). No change; no files rebuilt/pushed. Re-check at next scripted run if leader passes 24h without a $100+ swap.
 - 14 Dec 2026, 09:43 Madrid: cash $8.50, coins 2 ($2.56), value $11.06, P/L -9.96 (-47.4%). New fills: 38. Leader 3uySfv last tx 10m ago, last $100+ swap 13 Dec 22:58 Madrid. Scripted run.
+- 14 Dec 2026, 09:57 Madrid: cash $8.50, coins 2 ($2.56), value $11.06, P/L -9.96 (-47.4%). New fills: 38. Leader 3uySfv last tx 23m ago, last $100+ swap 13 Dec 22:58 Madrid. Scripted run.
