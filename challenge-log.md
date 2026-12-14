@@ -1558,3 +1558,4 @@
 - 14 Dec 2026, 13:24 Madrid: cash $4.15, coins 3 ($6.37), value $10.51, P/L -10.51 (-50.0%). New fills: 36. Leader 3uySfv last tx 33m ago, last $100+ swap 14 Dec 12:51 Madrid. Scripted run.
 - 14 Dec 2026, 13:27 Madrid: cash $4.15, coins 3 ($6.29), value $10.44, P/L -10.58 (-50.3%). New fills: 36. Leader 3uySfv last tx 36m ago, last $100+ swap 14 Dec 12:51 Madrid. Scripted run.
 - 14 Dec 2026, 13:37 Madrid: cash $4.15, coins 3 ($6.30), value $10.45, P/L -10.57 (-50.3%). New fills: 38. Leader 3uySfv last tx 46m ago, last $100+ swap 14 Dec 12:51 Madrid. Scripted run.
+- 14 Dec 2026, 13:56 Madrid: cash $4.15, coins 3 ($6.80), value $10.95, P/L -10.07 (-47.9%). New fills: 38. Leader 3uySfv last tx 64m ago, last $100+ swap 14 Dec 12:51 Madrid. Scripted run.
