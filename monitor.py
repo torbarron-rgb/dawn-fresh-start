@@ -20,7 +20,7 @@ def rpc(m, p):
     last = None
     for url in build.RPCS[:2]:
         for _ in range(2):
-            try: return build.rpc_call(url, m, p, timeout=20)
+            try: return build.rpc_call(url, m, p, timeout=10)
             except Exception as e: last = e; time.sleep(1.2)
     raise RuntimeError(f"{m}: {last}")
 def gettx(sig): return rpc("getTransaction", [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}])
@@ -54,7 +54,8 @@ try:
     for s in sigs:
         if s["signature"] == st.get("sig"): break
         new.append(s)
-    for s in reversed(new):
+    for s in reversed(new[-12:]):
+        if time.time() - now > 40: errs.append("wallet scan cut short (time budget)"); break
         if s.get("err"): continue
         tx = gettx(s["signature"])
         if not tx: continue
@@ -147,7 +148,9 @@ line = (f"- {stamp}: cash ${float(fb.get('balance_usd') or 0):.2f}, coins {len(c
         f"P/L {pl:+.2f} ({plpct:+.1f}%). New fills: {nf}. {leader_txt}. Scripted run."
         + (f" Errors: {'; '.join(errs)}" if errs else ""))
 with open(f"{ROOT}/challenge-log.md", "a") as fh: fh.write(line + "\n")
-def g(*a): return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True)
+def g(*a):
+    try: return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True, timeout=30)
+    except subprocess.TimeoutExpired: return subprocess.CompletedProcess(a, 1, "", "git timeout")
 g("pull", "--rebase", "--autostash", "-q")
 g("add", "-A")
 g("-c", "user.name=torbarron-rgb", "-c", "user.email=torbarron-rgb@users.noreply.github.com", "commit", "-qm", f"Monitor update {stamp}")
