@@ -1523,3 +1523,4 @@
 - 14 Dec 2026, 08:14 Madrid: cash $8.50, coins 2 ($2.66), value $11.16, P/L -9.86 (-46.9%). New fills: 38. Leader 3uySfv last tx 554m ago, last $100+ swap 13 Dec 22:58 Madrid. Scripted run.
 - 14 Dec 2026, 08:22 Madrid: cash $8.50, coins 2 ($2.91), value $11.41, P/L -9.61 (-45.7%). New fills: 11. Leader 3uySfv last tx 563m ago, last $100+ swap 13 Dec 22:58 Madrid. Scripted run. Errors: wallet sigs: getTransaction: The read operation timed out
 - 14 Dec 2026, 08:32 Madrid: cash $8.50, coins 2 ($2.89), value $11.39, P/L -9.63 (-45.8%). New fills: 13. Leader 3uySfv last tx 573m ago, last $100+ swap 13 Dec 22:58 Madrid. Scripted run. Errors: wallet sigs: getTransaction: The read operation timed out
+- 14 Dec 2026, 08:46 Madrid: cash $8.50, coins 2 ($2.70), value $11.20, P/L -9.82 (-46.7%). New fills: 13. Leader 3uySfv last tx 587m ago, last $100+ swap 13 Dec 22:58 Madrid. Scripted run. Errors: wallet sigs: getTransaction: The read operation timed out
