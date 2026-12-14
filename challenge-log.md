@@ -1576,3 +1576,4 @@
 
 - 14 Dec 2026 16:23 Madrid: BROK closed at a loss ($4.00 in, $3.39 back, realised -$0.61), the first losing close for @LookingForward. Per the first-loss rule, paused the LookingForward task in Dawn (Mirror Sells ON). 0 of 31 tasks live. Value about $10.04, above the $10 floor. Next leader only after a full re-vet.
 - 14 Dec 2026, 16:26 Madrid: cash $7.54, coins 2 ($2.45), value $9.99, P/L -11.03 (-52.5%). New fills: 38. Leader: none (copying paused). Scripted run.
+- 14 Dec 2026, 16:37 Madrid: cash $7.54, coins 2 ($2.50), value $10.04, P/L -10.98 (-52.2%). New fills: 38. Leader: none (copying paused). Scripted run.
