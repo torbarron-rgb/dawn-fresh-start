@@ -38,17 +38,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 3.914973,
-    "sol_price": 57.50324309837086,
-    "usdc_price": 0.9997380062027387,
-    "balance_usd": 4.148478,
-    "checked_at": "14 Dec 2026, 14:45 Madrid",
-    "checked_at_iso": "2026-12-14T14:45:50+01:00",
+    "sol_price": 57.616192787908396,
+    "usdc_price": 0.9997196853534085,
+    "balance_usd": 4.148867,
+    "checked_at": "14 Dec 2026, 14:52 Madrid",
+    "checked_at_iso": "2026-12-14T14:52:07+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "14 Dec 2026, 14:46 Madrid",
+  "updated": "14 Dec 2026, 14:52 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 4.148478,
+    "cash_usd": 4.148867,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -56,8 +56,8 @@
         "symbol": "BROK",
         "name": "Brok",
         "amount": 3340.085209,
-        "usd": 3.271991,
-        "change_24h": 4949.1663,
+        "usd": 3.577541,
+        "change_24h": 5420.862,
         "icon": "https://static.datapi.jup.ag/token-icons/621c4accec6be13bcc8cbf0b45f8dadf5e04585d1d61d199e1481d160dc99c83.webp",
         "url": "https://dexscreener.com/solana/2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH"
       },
@@ -66,8 +66,8 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 2.322634,
-        "change_24h": 153.2962,
+        "usd": 2.116667,
+        "change_24h": 142.1962,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -84,10 +84,10 @@
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "14 Dec 2026, 14:45 Madrid"
+    "checked_at": "14 Dec 2026, 14:52 Madrid"
   },
   "positions": [],
-  "pl": -10.881468,
+  "pl": -10.881198,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -195,7 +195,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "14 Dec 2026, 14:46 Madrid",
+  "last_check": "14 Dec 2026, 14:52 Madrid",
   "last_fill": {
     "time": "14 Dec 12:51 Madrid",
     "side": "buy",
