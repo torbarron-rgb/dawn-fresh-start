@@ -868,6 +868,87 @@
       "rpc_slot": 481174702,
       "price_source": "https://lite-api.jup.ag/price/v3",
       "source": "solana RPC + Jupiter lite v3"
+    },
+    {
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14T23:28:47+01:00",
+      "checked_at_madrid": "14 Dec 2026, 23:28 Madrid",
+      "sol": 0.00407856,
+      "usdc": 7.305641,
+      "sol_price": 56.077426859034624,
+      "usdc_price": 0.9997275138164206,
+      "sol_usd": 0.22871515009018425,
+      "usdc_usd": 7.303650313765308,
+      "tokens": [
+        {
+          "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
+          "symbol": "INSCRIBOOR",
+          "name": "INSCRIBOOR",
+          "amount": 12528.310589,
+          "usd_price": 0.00012881284938090742,
+          "usd": 1.6138073848980845,
+          "bought_after_start": true
+        },
+        {
+          "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
+          "symbol": "SHRINCS",
+          "name": "SHRINCS",
+          "amount": 26170.994038,
+          "usd_price": 0.000014025521937942463,
+          "usd": 0.3670618510177304,
+          "bought_after_start": true
+        }
+      ],
+      "excluded_prestart_tokens": [
+        {
+          "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+          "symbol": "ZEC",
+          "name": "Zcash",
+          "amount": 0.00001866,
+          "usd_price": 653.8979200513643,
+          "usd": 0.012201735188158458,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump",
+          "symbol": "PUMPCHAN",
+          "name": "PumpChan",
+          "amount": 39.157551,
+          "usd_price": 0.000002194005738177508,
+          "usd": 0.00008591189158697841,
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        },
+        {
+          "mint": "3sHVVD6VQ15hzYp2pgURmF2V1FRBV4nm4fvK5SnEpump",
+          "symbol": "SWARMCHASERS",
+          "name": "SWARMCHASERS",
+          "amount": 153289.283695,
+          "usd_price": "unknown",
+          "usd": "unknown",
+          "bought_after_start": false,
+          "reason": "bought before 14:40 on 3 Dec 2026 (pre-start leftover)"
+        }
+      ],
+      "account_value": 9.513234699771306,
+      "deposited_total": 21.02,
+      "pl_since_start": -11.506765300228693,
+      "pl_since_start_pct": -54.7419852532288,
+      "pl_today": -1.3064359385457038,
+      "best_day": {
+        "date": "2026-12-10",
+        "pl_today": 4.608533417847655,
+        "account_value": 16.204947987852822
+      },
+      "fills_today": [
+        "14 Dec 2026 16:23 Madrid: BROK closed at a loss ($4.00 in, $3.39 back, realised -$0.61), the first losing close for @LookingForward. Per the first-loss rule, paused the LookingForward task in Dawn (Mirror Sells ON). 0 of 31 tasks live. Value about $10.04, above the $10 floor. Next leader only after a full re-vet."
+      ],
+      "fills_note": "1 copied fill line(s) in today's log.",
+      "rpc": "https://api.mainnet-beta.solana.com",
+      "rpc_slot": 481575401,
+      "price_source": "https://lite-api.jup.ag/price/v3",
+      "source": "solana RPC + Jupiter lite v3"
     }
   ]
 }
