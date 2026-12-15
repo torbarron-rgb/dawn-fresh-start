@@ -38,17 +38,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 7.305641,
-    "sol_price": 55.84141148353207,
-    "usdc_price": 0.9997279335139234,
-    "balance_usd": 7.531406,
-    "checked_at": "15 Dec 2026, 01:05 Madrid",
-    "checked_at_iso": "2026-12-15T01:05:04+01:00",
+    "sol_price": 55.842071476672,
+    "usdc_price": 0.9997202085954879,
+    "balance_usd": 7.531352,
+    "checked_at": "15 Dec 2026, 01:13 Madrid",
+    "checked_at_iso": "2026-12-15T01:13:59+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "15 Dec 2026, 01:05 Madrid",
+  "updated": "15 Dec 2026, 01:13 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 7.531406,
+    "cash_usd": 7.531352,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -57,7 +57,7 @@
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
         "usd": 1.339263,
-        "change_24h": -17.5258,
+        "change_24h": -17.5333,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -74,10 +74,10 @@
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "15 Dec 2026, 01:05 Madrid"
+    "checked_at": "15 Dec 2026, 01:13 Madrid"
   },
   "positions": [],
-  "pl": -11.764757,
+  "pl": -11.764678,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -180,7 +180,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "15 Dec 2026, 01:05 Madrid",
+  "last_check": "15 Dec 2026, 01:13 Madrid",
   "last_fill": {
     "time": "29 Oct 22:49 Madrid",
     "side": "sell",
