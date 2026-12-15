@@ -1681,3 +1681,5 @@
 - 15 Dec 2026, 09:22 Madrid: cash $7.53, coins 2 ($1.40), value $8.93, P/L -12.09 (-57.5%). New fills: 7. Leader: none (copying paused). Scripted run.
 - 15 Dec 2026, 09:41 Madrid: cash $7.53, coins 2 ($1.76), value $9.28, P/L -11.74 (-55.8%). New fills: 2. Leader: none (copying paused). Scripted run.
 - 15 Dec 2026, 09:42 Madrid: cash $7.53, coins 2 ($1.74), value $9.27, P/L -11.75 (-55.9%). New fills: 0. Leader: none (copying paused). Scripted run.
+
+- 15 Dec 2026 10:08 Madrid: Tor (via King Julian, 09:38: "might as well risk it") authorized resuming below the old floor. Re-vetted fomo/pump.fun boards; none of sernimazaki, chiefdom28, tibbiracer, inyourwalls fully passed. Went live with @tibbiracer (9eeQ2g...) as best copyable option (swing holds, $50K+ MC coins, 94% 7D win rate; Dawn $100 trader-buy filter skips its small buys). $3.50 per buy. New hard floor $2.00 total: pause and do not resume. Switch on first losing close.

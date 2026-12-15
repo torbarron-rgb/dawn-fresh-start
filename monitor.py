@@ -8,7 +8,7 @@ import build
 TZ = ZoneInfo("Europe/Madrid")
 ROOT = "/workspace/dawn-fresh"
 W = "7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP"
-LEADER = None  # paused 14 Dec 16:23 after first losing close
+LEADER = "9eeQ2gtHWJesWRbQWpiQM43RQny46TBC6qJrJFDL73BD"  # @tibbiracer live 15 Dec 10:08
 WSOL = "So11111111111111111111111111111111111111112"
 STABLE = {"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB"}
 BASE = 21.02
@@ -119,9 +119,9 @@ idle_h = (now - lr) / 3600 if (lr and LEADER) else None
 if idle_h is not None and idle_h >= 24 and now - (st.get("idle_flag_ts") or 0) > 6 * 3600:
     st["idle_flag_ts"] = now
     ev.append(f"SWITCH_RULE leader idle: no $100+ swap for {idle_h:.0f}h (last {mad(lr)} Madrid) -> vet replacement or pause")
-if value <= 10.00 and not st.get("stop_hit"):
-    st["stop_hit"] = True
-    ev.append(f"SAFETY_FLOOR value ${value:.2f} <= $10.00 recovery safety floor -> pause copy task (Mirror Sells ON) and message Tor once")
+if value <= 2.00 and not st.get("stop_hit2"):
+    st["stop_hit2"] = True
+    ev.append(f"SAFETY_FLOOR value ${value:.2f} <= $2.00 hard floor -> pause copy task (Mirror Sells ON) and message Tor once")
 ms = st.get("milestones") or []
 for p in (25, 50, 100):
     if plpct >= p and p not in ms:
