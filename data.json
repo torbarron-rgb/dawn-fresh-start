@@ -38,27 +38,27 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 7.305641,
-    "sol_price": 56.267663721985365,
-    "usdc_price": 0.9994125587031678,
-    "balance_usd": 7.53084,
-    "checked_at": "18 Dec 2026, 02:43 Madrid",
-    "checked_at_iso": "2026-12-18T02:43:15+01:00",
+    "sol_price": 55.15650616169466,
+    "usdc_price": 0.9993709156194146,
+    "balance_usd": 7.526004,
+    "checked_at": "18 Dec 2026, 03:43 Madrid",
+    "checked_at_iso": "2026-12-18T03:43:13+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "18 Dec 2026, 02:43 Madrid",
+  "updated": "18 Dec 2026, 03:43 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 7.53084,
+    "cash_usd": 7.526004,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
         "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
-        "symbol": "INSCRIBOOR",
-        "name": "INSCRIBOOR",
+        "symbol": "3WYm\u2026",
+        "name": "",
         "amount": 12528.310589,
-        "usd": 2.710943,
-        "change_24h": 14.7394,
-        "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
+        "usd": 3.202723,
+        "change_24h": 37.2947,
+        "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
@@ -74,10 +74,10 @@
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "18 Dec 2026, 02:43 Madrid"
+    "checked_at": "18 Dec 2026, 03:43 Madrid"
   },
   "positions": [],
-  "pl": -10.541125,
+  "pl": -10.054208999999998,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -180,7 +180,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "18 Dec 2026, 02:43 Madrid",
+  "last_check": "18 Dec 2026, 03:43 Madrid",
   "last_fill": {
     "time": "29 Oct 22:49 Madrid",
     "side": "sell",
