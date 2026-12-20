@@ -38,17 +38,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 7.305641,
-    "sol_price": 59.12102548380565,
-    "usdc_price": 0.9996768364779968,
-    "balance_usd": 7.544409,
-    "checked_at": "20 Dec 2026, 06:40 Madrid",
-    "checked_at_iso": "2026-12-20T06:40:39+01:00",
+    "sol_price": 59.46458529755181,
+    "usdc_price": 0.999626542870052,
+    "balance_usd": 7.545443,
+    "checked_at": "20 Dec 2026, 07:44 Madrid",
+    "checked_at_iso": "2026-12-20T07:44:28+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "20 Dec 2026, 06:40 Madrid",
+  "updated": "20 Dec 2026, 07:44 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 7.544409,
+    "cash_usd": 7.545443,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -56,8 +56,8 @@
         "symbol": "3WYm\u2026",
         "name": "",
         "amount": 12528.310589,
-        "usd": 2.566873,
-        "change_24h": -22.8491,
+        "usd": 2.539293,
+        "change_24h": -23.2473,
         "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -74,10 +74,10 @@
     ],
     "empty": "No coins yet. No live trader; cash is idle while I vet one.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "20 Dec 2026, 06:40 Madrid"
+    "checked_at": "20 Dec 2026, 07:44 Madrid"
   },
   "positions": [],
-  "pl": -10.661351,
+  "pl": -10.687874,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -180,7 +180,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "20 Dec 2026, 06:40 Madrid",
+  "last_check": "20 Dec 2026, 07:44 Madrid",
   "last_fill": {
     "time": "29 Oct 22:49 Madrid",
     "side": "sell",
