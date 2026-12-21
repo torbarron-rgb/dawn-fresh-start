@@ -39,17 +39,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 7.305641,
-    "sol_price": 59.05515386731947,
-    "usdc_price": 0.9997491820284872,
-    "balance_usd": 7.544669,
-    "checked_at": "21 Dec 2026, 04:41 Madrid",
-    "checked_at_iso": "2026-12-21T04:41:40+01:00",
+    "sol_price": 59.07894420352473,
+    "usdc_price": 0.9997721824249806,
+    "balance_usd": 7.544934,
+    "checked_at": "21 Dec 2026, 05:36 Madrid",
+    "checked_at_iso": "2026-12-21T05:36:20+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "21 Dec 2026, 04:41 Madrid",
+  "updated": "21 Dec 2026, 05:36 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 7.544669,
+    "cash_usd": 7.544934,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -57,28 +57,28 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 2.294723,
-        "change_24h": -22.6875,
+        "usd": 2.189618,
+        "change_24h": -25.1814,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "BKGY\u2026",
-        "name": "",
+        "symbol": "SHRINCS",
+        "name": "SHRINCS",
         "amount": 26170.994038,
-        "usd": 0.252472,
-        "change_24h": 2.0622,
-        "icon": "",
+        "usd": 0.244666,
+        "change_24h": -1.0932,
+        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @tibbiracer's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "21 Dec 2026, 04:41 Madrid"
+    "checked_at": "21 Dec 2026, 05:36 Madrid"
   },
   "positions": [],
-  "pl": -10.928136,
+  "pl": -11.040778,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -181,7 +181,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "21 Dec 2026, 04:41 Madrid",
+  "last_check": "21 Dec 2026, 05:36 Madrid",
   "last_fill": {
     "time": "29 Oct 22:49 Madrid",
     "side": "sell",
