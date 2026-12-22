@@ -46,7 +46,7 @@
     "checked_at_iso": "2026-12-22T00:41:21+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "22 Dec 2026, 00:41 Madrid",
+  "updated": "22 Dec 2026, 01:40 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
     "cash_usd": 5.965223,
@@ -98,7 +98,7 @@
     "checked_at": "22 Dec 2026, 00:41 Madrid"
   },
   "positions": [],
-  "pl": -10.876468,
+  "pl": -10.876513,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -206,7 +206,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "22 Dec 2026, 00:41 Madrid",
+  "last_check": "22 Dec 2026, 01:40 Madrid",
   "last_fill": {
     "time": "21 Dec 17:11 Madrid",
     "side": "sell",
