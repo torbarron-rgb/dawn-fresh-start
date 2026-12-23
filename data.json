@@ -38,37 +38,27 @@
   },
   "fallback": {
     "sol": 0.00407856,
-    "usdc": 5.731073,
-    "sol_price": 58.91260040044691,
-    "usdc_price": 0.9994905418878899,
-    "balance_usd": 5.968432,
-    "checked_at": "23 Dec 2026, 18:39 Madrid",
-    "checked_at_iso": "2026-12-23T18:39:57+01:00",
+    "usdc": 6.506356,
+    "sol_price": 59.56261725894479,
+    "usdc_price": 0.9995443413375811,
+    "balance_usd": 6.746321,
+    "checked_at": "23 Dec 2026, 19:42 Madrid",
+    "checked_at_iso": "2026-12-23T19:42:28+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "23 Dec 2026, 18:39 Madrid",
+  "updated": "23 Dec 2026, 19:42 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 5.968432,
+    "cash_usd": 6.746321,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
-      {
-        "mint": "HkybU71JS65BjYd9iMXykkjzhi2xo5uAQD9pAM1EETCH",
-        "symbol": "SAYLORMOON",
-        "name": "Saylor Moon",
-        "amount": 13039.727718,
-        "usd": 1.597712,
-        "change_24h": 8.1232,
-        "icon": "https://static.datapi.jup.ag/token-icons/a4cf72832c8d1e2eb959c0267e15de38bea38b5cc40954c0d966d0e6e81196d3.webp",
-        "url": "https://dexscreener.com/solana/HkybU71JS65BjYd9iMXykkjzhi2xo5uAQD9pAM1EETCH"
-      },
       {
         "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 1.094649,
-        "change_24h": 4.9164,
+        "usd": 1.096419,
+        "change_24h": -8.7245,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -85,10 +75,10 @@
     ],
     "empty": "No coins yet. Waiting for @tibbiracer's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "23 Dec 2026, 18:39 Madrid"
+    "checked_at": "23 Dec 2026, 19:42 Madrid"
   },
   "positions": [],
-  "pl": -12.109735,
+  "pl": -12.927691,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -161,11 +151,6 @@
       "decimals": 6
     },
     {
-      "pubkey": "7NBx7HrLyj2HCYTK1KGoA7NjaMuCW5B79wwWeXb1Qso3",
-      "mint": "HkybU71JS65BjYd9iMXykkjzhi2xo5uAQD9pAM1EETCH",
-      "decimals": 6
-    },
-    {
       "pubkey": "7Xg7GEGRyQkJnpUdZSRsGMY5wuAfARvPW2noMzVmCgTe",
       "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
       "decimals": 6
@@ -196,11 +181,11 @@
       "decimals": 6
     }
   ],
-  "last_check": "23 Dec 2026, 18:39 Madrid",
+  "last_check": "23 Dec 2026, 19:42 Madrid",
   "last_fill": {
-    "time": "21 Dec 17:11 Madrid",
+    "time": "23 Dec 18:55 Madrid",
     "side": "sell",
-    "symbol": "SAYLORMOON",
-    "usd": 2.28
+    "symbol": "HkybU7",
+    "usd": 0.78
   }
 }
