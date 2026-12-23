@@ -39,17 +39,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 5.731073,
-    "sol_price": 58.389486407587945,
-    "usdc_price": 0.999526194472396,
-    "balance_usd": 5.966503,
-    "checked_at": "23 Dec 2026, 03:41 Madrid",
-    "checked_at_iso": "2026-12-23T03:41:47+01:00",
+    "sol_price": 58.38036723576084,
+    "usdc_price": 0.999494496742225,
+    "balance_usd": 5.966284,
+    "checked_at": "23 Dec 2026, 04:37 Madrid",
+    "checked_at_iso": "2026-12-23T04:37:30+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "23 Dec 2026, 03:41 Madrid",
+  "updated": "23 Dec 2026, 04:37 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 5.966503,
+    "cash_usd": 5.966284,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -57,19 +57,19 @@
         "symbol": "Hkyb\u2026",
         "name": "",
         "amount": 13039.727718,
-        "usd": 1.740032,
-        "change_24h": 4.8058,
+        "usd": 1.744799,
+        "change_24h": -5.0044,
         "icon": "",
         "url": "https://dexscreener.com/solana/HkybU71JS65BjYd9iMXykkjzhi2xo5uAQD9pAM1EETCH"
       },
       {
         "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
-        "symbol": "INSCRIBOOR",
-        "name": "INSCRIBOOR",
+        "symbol": "3WYm\u2026",
+        "name": "",
         "amount": 12528.310589,
-        "usd": 1.115539,
-        "change_24h": -36.8647,
-        "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
+        "usd": 1.091539,
+        "change_24h": -35.5498,
+        "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
@@ -77,28 +77,18 @@
         "symbol": "BKGY\u2026",
         "name": "",
         "amount": 26170.994038,
-        "usd": 0.278694,
-        "change_24h": 48.1681,
+        "usd": 0.284221,
+        "change_24h": 53.8295,
         "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
-      },
-      {
-        "mint": "3sHVVD6VQ15hzYp2pgURmF2V1FRBV4nm4fvK5SnEpump",
-        "symbol": "3sHV\u2026",
-        "name": "",
-        "amount": 153289.283695,
-        "usd": 0.200455,
-        "change_24h": -2.5497,
-        "icon": "",
-        "url": "https://dexscreener.com/solana/3sHVVD6VQ15hzYp2pgURmF2V1FRBV4nm4fvK5SnEpump"
       }
     ],
     "empty": "No coins yet. Waiting for @tibbiracer's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "23 Dec 2026, 03:41 Madrid"
+    "checked_at": "23 Dec 2026, 04:37 Madrid"
   },
   "positions": [],
-  "pl": -11.718777,
+  "pl": -11.933160999999998,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -206,7 +196,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "23 Dec 2026, 03:41 Madrid",
+  "last_check": "23 Dec 2026, 04:37 Madrid",
   "last_fill": {
     "time": "21 Dec 17:11 Madrid",
     "side": "sell",
