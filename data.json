@@ -39,17 +39,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 6.506356,
-    "sol_price": 60.32884613146524,
-    "usdc_price": 0.9996825900197397,
-    "balance_usd": 6.750346,
-    "checked_at": "24 Dec 2026, 12:43 Madrid",
-    "checked_at_iso": "2026-12-24T12:43:54+01:00",
+    "sol_price": 60.450664696788714,
+    "usdc_price": 0.9996607723878396,
+    "balance_usd": 6.750701,
+    "checked_at": "24 Dec 2026, 13:39 Madrid",
+    "checked_at_iso": "2026-12-24T13:39:02+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "24 Dec 2026, 12:43 Madrid",
+  "updated": "24 Dec 2026, 13:39 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 6.750346,
+    "cash_usd": 6.750701,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -57,8 +57,8 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 1.556406,
-        "change_24h": 77.4804,
+        "usd": 1.257348,
+        "change_24h": 24.1264,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -68,14 +68,14 @@
         "name": "SHRINCS",
         "amount": 26170.994038,
         "usd": 0.248837,
-        "change_24h": -6.0253,
+        "change_24h": -5.1936,
         "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @tibbiracer's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "24 Dec 2026, 12:43 Madrid"
+    "checked_at": "24 Dec 2026, 13:39 Madrid"
   },
   "positions": [],
   "pl": -12.464410999999998,
@@ -181,7 +181,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "24 Dec 2026, 12:43 Madrid",
+  "last_check": "24 Dec 2026, 13:39 Madrid",
   "last_fill": {
     "time": "23 Dec 18:55 Madrid",
     "side": "sell",
