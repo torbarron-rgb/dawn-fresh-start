@@ -39,27 +39,27 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 6.506356,
-    "sol_price": 60.1393789362315,
-    "usdc_price": 0.9996919994434608,
-    "balance_usd": 6.749634,
-    "checked_at": "27 Dec 2026, 22:45 Madrid",
-    "checked_at_iso": "2026-12-27T22:45:56+01:00",
+    "sol_price": 59.88777032295372,
+    "usdc_price": 0.9997254206699403,
+    "balance_usd": 6.748825,
+    "checked_at": "27 Dec 2026, 23:39 Madrid",
+    "checked_at_iso": "2026-12-27T23:39:14+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "27 Dec 2026, 22:46 Madrid",
+  "updated": "27 Dec 2026, 23:39 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 6.749634,
+    "cash_usd": 6.748825,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
         "mint": "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH",
-        "symbol": "INSCRIBOOR",
-        "name": "INSCRIBOOR",
+        "symbol": "3WYm\u2026",
+        "name": "",
         "amount": 12528.310589,
-        "usd": 1.565918,
-        "change_24h": 9.0298,
-        "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
+        "usd": 1.403834,
+        "change_24h": -19.2848,
+        "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
@@ -75,10 +75,10 @@
     ],
     "empty": "No coins yet. Waiting for @tibbiracer's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "27 Dec 2026, 22:45 Madrid"
+    "checked_at": "27 Dec 2026, 23:39 Madrid"
   },
   "positions": [],
-  "pl": -12.469318,
+  "pl": -12.632275,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -181,7 +181,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "27 Dec 2026, 22:46 Madrid",
+  "last_check": "27 Dec 2026, 23:39 Madrid",
   "last_fill": {
     "time": "23 Dec 18:55 Madrid",
     "side": "sell",
