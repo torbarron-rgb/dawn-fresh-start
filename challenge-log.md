@@ -1994,3 +1994,4 @@
 - 28 Dec 2026, 04:43 Madrid: cash $6.75, coins 2 ($1.55), value $8.29, P/L -12.73 (-60.6%). New fills: 0. Leader 9eeQ2g last tx 247m ago, last $100+ swap 21 Dec 16:49 Madrid. Scripted run.
 - 28 Dec 2026, 05:36 Madrid: cash $6.75, coins 2 ($1.46), value $8.20, P/L -12.82 (-61.0%). New fills: 0. Leader 9eeQ2g last tx 48m ago, last $100+ swap 21 Dec 16:49 Madrid. Scripted run.
 - 28 Dec 2026, 06:03 Madrid: Tor said to risk everything to get back to $21.02. $2.00 floor removed. @tibbiracer paused (idle since 21 Dec). @GerardGamba (AjkTR1...) live at $5.00/buy, SL -35%, TP +100% sell 25% and +250% sell 50%, Pause After Losses 2.
+- 28 Dec 2026, 06:40 Madrid: cash $6.74, coins 2 ($1.44), value $8.18, P/L -12.84 (-61.1%). New fills: 0. Leader AjkTR1 last tx 148m ago, last $100+ swap 28 Dec 06:40 Madrid. Scripted run.
