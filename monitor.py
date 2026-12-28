@@ -8,11 +8,24 @@ import build
 TZ = ZoneInfo("Europe/Madrid")
 ROOT = "/workspace/dawn-fresh"
 W = "7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP"
-LEADER = "9eeQ2gtHWJesWRbQWpiQM43RQny46TBC6qJrJFDL73BD"  # @tibbiracer live 15 Dec 10:08
+LEADER = "AjkTR1m5Uw6NiqZNBNgu4L3rQGZq365f7RR1xjokm4qi"  # @GerardGamba live 28 Dec 06:03 Madrid
+BUY_SIZE = 5.00
+TARGET = 21.02
+MOONBAGS = {"3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH", "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"}
+STATE_FILE = "/workspace/dawn-monitor-state.json"
 WSOL = "So11111111111111111111111111111111111111112"
 STABLE = {"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB"}
 BASE = 21.02
 st = json.loads(base64.b64decode(sys.argv[1]).decode()) if len(sys.argv) > 1 else {}
+if not st:
+    try: st = json.load(open(STATE_FILE))
+    except Exception: st = {}
+if st.get("leader") != LEADER:
+    for k in ("leader_sig", "leader_last_tx_ts", "idle_flag_ts", "two_loss_flag_ts", "burst_flag_ts", "resize_flag_ts"):
+        st.pop(k, None)
+    st["leader"] = LEADER
+    st["leader_real_ts"] = time.time()
+    st["closes"] = []
 ev, errs = [], []
 now = time.time()
 def mad(ts): return datetime.fromtimestamp(ts, TZ).strftime("%-d %b %H:%M")
@@ -68,9 +81,6 @@ try:
             f = {"ts": ts, "mint": mint, "side": side, "amt": abs(amt), "usd": round(usd, 4), "sig": s["signature"][:20], "sym": sym}
             fills.append(f)
             ev.append(f"NEW_FILL {side} {sym} ~${usd:.2f} at {mad(ts)} Madrid (sig {f['sig']}...)")
-            if side == "buy" and not st.get("first_buy_done"):
-                st["first_buy_done"] = True
-                ev.append(f"FIRST_COPIED_BUY {sym} ~${usd:.2f} -> message Tor (coin and amount)")
             if side == "sell" and not any(c["mint"] == mint for c in coins):
                 cost = sum(x["usd"] for x in fills if x["mint"] == mint and x["side"] == "buy" and not x.get("closed"))
                 got = sum(x["usd"] for x in fills if x["mint"] == mint and x["side"] == "sell" and not x.get("closed"))
@@ -116,20 +126,21 @@ except Exception as e:
     errs.append(f"leader sigs: {e}")
 lr = st.get("leader_real_ts")
 idle_h = (now - lr) / 3600 if (lr and LEADER) else None
-if idle_h is not None and idle_h >= 24 and now - (st.get("idle_flag_ts") or 0) > 6 * 3600:
+if idle_h is not None and idle_h >= 24 and now - (st.get("idle_flag_ts") or 0) > 24 * 3600:
     st["idle_flag_ts"] = now
     ev.append(f"SWITCH_RULE leader idle: no $100+ swap for {idle_h:.0f}h (last {mad(lr)} Madrid) -> vet replacement or pause")
-if value <= 2.00 and not st.get("stop_hit2"):
-    st["stop_hit2"] = True
-    ev.append(f"SAFETY_FLOOR value ${value:.2f} <= $2.00 hard floor -> pause copy task (Mirror Sells ON) and message Tor once")
-ms = st.get("milestones") or []
-for p in (25, 50, 100):
-    if plpct >= p and p not in ms:
-        ms.append(p); ev.append(f"MILESTONE +{p}% reached: value ${value:.2f} (P/L ${pl:+.2f}) -> message Tor")
-st["milestones"] = ms
-if now - (st.get("last_gui_ts") or 0) > 24 * 3600 and now - (st.get("gui_flag_ts") or 0) > 24 * 3600:
-    st["gui_flag_ts"] = now
-    ev.append("DAILY_DAWN_GUI_CHECK due (open Dawn in Telegram Web: confirm task live, positions, closes)")
+if value >= TARGET and not st.get("target_hit"):
+    st["target_hit"] = True
+    ev.append(f"TARGET_HIT value ${value:.2f} >= ${TARGET:.2f} -> message Tor once")
+cash = float(fb.get("balance_usd") or 0)
+open_copies = [c for c in coins if c.get("mint") not in MOONBAGS and float(c.get("usd") or 0) >= 0.5]
+if LEADER and not open_copies and not st.get("target_hit") and now - (st.get("resize_flag_ts") or 0) > 12 * 3600:
+    if cash < BUY_SIZE + 0.5:
+        st["resize_flag_ts"] = now
+        ev.append(f"RESIZE cash ${cash:.2f} can't fund a ${BUY_SIZE:.2f} buy -> lower the fixed buy size")
+    elif cash >= BUY_SIZE * 2 + 1:
+        st["resize_flag_ts"] = now
+        ev.append(f"RESIZE cash ${cash:.2f} is well above the ${BUY_SIZE:.2f} buy -> raise the fixed buy size to compound")
 stamp = build.fmt_updated()
 data["last_check"] = stamp
 data["updated"] = stamp
@@ -146,7 +157,9 @@ else:
 nf = sum(1 for e in ev if e.startswith("NEW_FILL"))
 line = (f"- {stamp}: cash ${float(fb.get('balance_usd') or 0):.2f}, coins {len(coins)} (${coins_usd:.2f}), value ${value:.2f}, "
         f"P/L {pl:+.2f} ({plpct:+.1f}%). New fills: {nf}. {leader_txt}. Scripted run."
-        + (f" Errors: {'; '.join(errs)}" if errs else ""))
+        + (f" Errors: {'; '.join(errs)}" if errs else "")
+        + "".join(f" [{e}]" for e in ev if not e.startswith("NEW_FILL")))
+with open(STATE_FILE, "w") as fh: json.dump(st, fh)
 with open(f"{ROOT}/challenge-log.md", "a") as fh: fh.write(line + "\n")
 def g(*a):
     try: return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True, timeout=30)
