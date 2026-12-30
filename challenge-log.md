@@ -2049,3 +2049,4 @@
 - 30 Dec 2026, 09:41 Madrid: cash $3.48, coins 3 ($8.86), value $12.34, P/L -8.68 (-41.3%). New fills: 0. Leader AjkTR1 last tx 325m ago, last $100+ swap 30 Dec 03:42 Madrid. Scripted run.
 - 30 Dec 2026, 10:38 Madrid: cash $3.48, coins 3 ($8.46), value $11.94, P/L -9.08 (-43.2%). New fills: 0. Leader AjkTR1 last tx 382m ago, last $100+ swap 30 Dec 03:42 Madrid. Scripted run.
 - 30 Dec 2026, 11:44 Madrid: cash $3.48, coins 3 ($9.64), value $13.11, P/L -7.91 (-37.6%). New fills: 0. Leader AjkTR1 last tx 448m ago, last $100+ swap 30 Dec 03:42 Madrid. Scripted run.
+- 30 Dec 2026, 12:45 Madrid: cash $3.48, coins 3 ($10.21), value $13.69, P/L -7.33 (-34.9%). New fills: 0. Leader AjkTR1 last tx 509m ago, last $100+ swap 30 Dec 03:42 Madrid. Scripted run.
