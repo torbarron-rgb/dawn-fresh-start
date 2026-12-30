@@ -40,17 +40,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 3.230572,
-    "sol_price": 60.07240929943179,
-    "usdc_price": 0.9997203407477312,
-    "balance_usd": 3.474677,
-    "checked_at": "30 Dec 2026, 07:37 Madrid",
-    "checked_at_iso": "2026-12-30T07:37:22+01:00",
+    "sol_price": 59.95394397047084,
+    "usdc_price": 0.99971228682556,
+    "balance_usd": 3.474168,
+    "checked_at": "30 Dec 2026, 08:37 Madrid",
+    "checked_at_iso": "2026-12-30T08:37:37+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "30 Dec 2026, 07:37 Madrid",
+  "updated": "30 Dec 2026, 08:37 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 3.474677,
+    "cash_usd": 3.474168,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -58,8 +58,8 @@
         "symbol": "INFR",
         "name": "Inferon AI",
         "amount": 57647.561587165,
-        "usd": 7.423302,
-        "change_24h": 82.0602,
+        "usd": 8.189703,
+        "change_24h": 79.0862,
         "icon": "https://static.datapi.jup.ag/token-icons/cb2687c13b235510480a858330bf4bdf3c9f6aba7895e1c87ccf0b115f85ccb5.webp",
         "url": "https://dexscreener.com/solana/AHAsanvQ4MmWPKdTpiY3rCRPU7JejMfC3SFeqZCAtech"
       },
@@ -68,28 +68,28 @@
         "symbol": "3WYm\u2026",
         "name": "",
         "amount": 12528.310589,
-        "usd": 0.990822,
-        "change_24h": 3.4661,
+        "usd": 0.995208,
+        "change_24h": -4.9861,
         "icon": "",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
       {
         "mint": "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T",
-        "symbol": "SHRINCS",
-        "name": "SHRINCS",
+        "symbol": "BKGY\u2026",
+        "name": "",
         "amount": 26170.994038,
         "usd": 0.213442,
         "change_24h": -1.9132,
-        "icon": "https://static.datapi.jup.ag/token-icons/107d8e183970b0e768b1ed2d1d6e2e651c73b00649fded627e15e412ed1fedd4.webp",
+        "icon": "",
         "url": "https://dexscreener.com/solana/BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T"
       }
     ],
     "empty": "No coins yet. Waiting for @GerardGamba's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "30 Dec 2026, 07:37 Madrid"
+    "checked_at": "30 Dec 2026, 08:37 Madrid"
   },
   "positions": [],
-  "pl": -8.917743,
+  "pl": -8.147485,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -197,7 +197,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "30 Dec 2026, 07:37 Madrid",
+  "last_check": "30 Dec 2026, 08:37 Madrid",
   "last_fill": {
     "time": "29 Dec 23:42 Madrid",
     "side": "sell",
