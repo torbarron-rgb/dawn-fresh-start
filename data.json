@@ -40,17 +40,17 @@
   "fallback": {
     "sol": 0.00407856,
     "usdc": 3.230572,
-    "sol_price": 60.474120971832946,
-    "usdc_price": 0.9998243937712268,
-    "balance_usd": 3.476652,
-    "checked_at": "1 Jan 2027, 21:37 Madrid",
-    "checked_at_iso": "2027-01-01T21:37:24+01:00",
+    "sol_price": 59.19049783012913,
+    "usdc_price": 0.9997781536481114,
+    "balance_usd": 3.471267,
+    "checked_at": "1 Jan 2027, 22:39 Madrid",
+    "checked_at_iso": "2027-01-01T22:39:59+01:00",
     "source": "solana RPC + Jupiter lite v3"
   },
-  "updated": "1 Jan 2027, 21:37 Madrid",
+  "updated": "1 Jan 2027, 22:39 Madrid",
   "notes": "Set baseline_deposit and deposited_total to the first confirmed deposit after 3 Dec 2026. Add later deposits to deposits[] and increase deposited_total. Deposits never count as profit. Count USDC + native SOL only; ignore old token dust. Do not invent figures.",
   "holdings": {
-    "cash_usd": 3.476652,
+    "cash_usd": 3.471267,
     "cash_label": "Cash (USDC + SOL)",
     "coins": [
       {
@@ -58,8 +58,8 @@
         "symbol": "INFR",
         "name": "Inferon AI",
         "amount": 57647.561587165,
-        "usd": 9.014324,
-        "change_24h": 65.0065,
+        "usd": 8.966627,
+        "change_24h": 45.8234,
         "icon": "https://static.datapi.jup.ag/token-icons/cb2687c13b235510480a858330bf4bdf3c9f6aba7895e1c87ccf0b115f85ccb5.webp",
         "url": "https://dexscreener.com/solana/AHAsanvQ4MmWPKdTpiY3rCRPU7JejMfC3SFeqZCAtech"
       },
@@ -68,8 +68,8 @@
         "symbol": "INSCRIBOOR",
         "name": "INSCRIBOOR",
         "amount": 12528.310589,
-        "usd": 1.129492,
-        "change_24h": 39.2737,
+        "usd": 1.0018,
+        "change_24h": 24.9112,
         "icon": "https://static.datapi.jup.ag/token-icons/24c063f3ae14daa238dd64e99e41a8ce25f9772053620fbd4bfb0e532faee9bc.webp",
         "url": "https://dexscreener.com/solana/3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH"
       },
@@ -86,10 +86,10 @@
     ],
     "empty": "No coins yet. Waiting for @GerardGamba's first buy.",
     "solscan": "https://solscan.io/account/7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP",
-    "checked_at": "1 Jan 2027, 21:37 Madrid"
+    "checked_at": "1 Jan 2027, 22:39 Madrid"
   },
   "positions": [],
-  "pl": -7.190545999999999,
+  "pl": -7.371305999999999,
   "token_accounts": [
     {
       "pubkey": "ZB3rWZiYc8rUoDWCsVArKdsHcziQ3GsBkeBmEWQbFfF",
@@ -197,7 +197,7 @@
       "decimals": 6
     }
   ],
-  "last_check": "1 Jan 2027, 21:37 Madrid",
+  "last_check": "1 Jan 2027, 22:39 Madrid",
   "last_fill": {
     "time": "29 Dec 23:42 Madrid",
     "side": "sell",
