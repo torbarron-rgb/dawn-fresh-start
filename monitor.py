@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dawn fresh-start monitor. Usage: python3 monitor.py <base64 state json>. Prints one JSON line."""
-import sys, json, base64, time, subprocess
+import sys, json, base64, time, subprocess, contextlib, io
 from datetime import datetime
 from zoneinfo import ZoneInfo
 sys.path.insert(0, "/workspace/dawn-fresh")
@@ -52,7 +52,24 @@ def deltas(tx, owner):
     stab = sum(tok.pop(s) for s in list(tok) if s in STABLE)
     return sol, stab, {k: v for k, v in tok.items() if abs(v) > 0}
 data = build.load()
-data = build.refresh_token_accounts(data); data = build.refresh_fallback(data); data = build.refresh_holdings(data)
+initial_data = json.loads(json.dumps(data))
+
+def refresh_snapshot(d):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        d = build.refresh_token_accounts(d); d = build.refresh_fallback(d); d = build.refresh_holdings(d)
+    warnings = []
+    for w in buf.getvalue().splitlines():
+        if w.startswith("warning: could not refresh "):
+            warnings.append(w)
+        elif w.strip():
+            print(w)
+    return d, warnings
+
+data, refresh_warnings = refresh_snapshot(data)
+if refresh_warnings:
+    time.sleep(3)
+    data, refresh_warnings = refresh_snapshot(initial_data)
 data.pop("_token_balances", None)
 fb = data["fallback"]; solp = float(fb.get("sol_price") or 0)
 coins = (data.get("holdings") or {}).get("coins") or []
@@ -147,6 +164,33 @@ data["updated"] = stamp
 build.DATA_PATH.write_text(json.dumps(data, indent=2) + "\n")
 r = subprocess.run(["python3", f"{ROOT}/build.py"], capture_output=True, text=True)
 if r.returncode: errs.append("build: " + r.stderr[-300:])
+if refresh_warnings:
+    build_warnings = [w for w in (r.stdout or "").splitlines() + (r.stderr or "").splitlines() if w.startswith("warning: could not refresh ")]
+    if not build_warnings and r.returncode == 0:
+        # The dashboard build recovered; base value-dependent events on its fresh balances.
+        fresh = build.load()
+        fb = fresh.get("fallback") or fb
+        coins = (fresh.get("holdings") or {}).get("coins") or []
+        cash = float(fb.get("balance_usd") or 0)
+        coins_usd = sum(float(c.get("usd") or 0) for c in coins)
+        value = cash + coins_usd
+        pl = value - BASE; plpct = pl / BASE * 100
+        if value >= TARGET and not st.get("target_hit"):
+            st["target_hit"] = True
+            ev.append(f"TARGET_HIT value ${value:.2f} >= ${TARGET:.2f} -> message Tor once")
+        cash = float(fb.get("balance_usd") or 0)
+        open_copies = [c for c in coins if c.get("mint") not in MOONBAGS and float(c.get("usd") or 0) >= 0.5]
+        if LEADER and not open_copies and not st.get("target_hit") and now - (st.get("resize_flag_ts") or 0) > 12 * 3600:
+            if cash < BUY_SIZE + 0.5:
+                st["resize_flag_ts"] = now
+                ev.append(f"RESIZE cash ${cash:.2f} can't fund a ${BUY_SIZE:.2f} buy -> lower the fixed buy size")
+            elif cash >= BUY_SIZE * 2 + 1:
+                st["resize_flag_ts"] = now
+                ev.append(f"RESIZE cash ${cash:.2f} is well above the ${BUY_SIZE:.2f} buy -> raise the fixed buy size to compound")
+        fresh["pl"] = pl
+        build.DATA_PATH.write_text(json.dumps(fresh, indent=2) + "\n")
+    else:
+        errs.extend("balance refresh: " + w for w in (build_warnings or refresh_warnings))
 lt = st.get("leader_last_tx_ts")
 if not LEADER:
     leader_txt = "Leader: none (copying paused)"
