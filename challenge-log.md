@@ -2115,3 +2115,4 @@
 - 2 Jan 2027, 12:42 Madrid: cash $3.46, coins 3 ($8.04), value $11.50, P/L -9.52 (-45.3%). New fills: 0. Leader AjkTR1 last tx 612m ago, last $100+ swap 2 Jan 02:22 Madrid. Scripted run.
 - 2 Jan 2027, 13:45 Madrid: cash $3.46, coins 3 ($7.55), value $11.01, P/L -10.01 (-47.6%). New fills: 0. Leader AjkTR1 last tx 675m ago, last $100+ swap 2 Jan 02:22 Madrid. Scripted run.
 - 2 Jan 2027, 14:43 Madrid: cash $3.46, coins 3 ($7.53), value $11.00, P/L -10.02 (-47.7%). New fills: 0. Leader AjkTR1 last tx 733m ago, last $100+ swap 2 Jan 02:22 Madrid. Scripted run.
+- 2 Jan 2027, 15:36 Madrid: cash $3.46, coins 3 ($7.88), value $11.35, P/L -9.67 (-46.0%). New fills: 0. Leader AjkTR1 last tx 786m ago, last $100+ swap 2 Jan 02:22 Madrid. Scripted run.
